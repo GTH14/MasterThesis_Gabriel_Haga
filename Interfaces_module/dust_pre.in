@@ -1,4 +1,4 @@
-comp_name = blade1 
-geo_file = parametric_test.in 
+comp_name = right_wing 
+geo_file = wing.in 
 ref_tag = Right 
-file_name = geo_input.h5 
+file_name = geo_input.h5  

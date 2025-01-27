@@ -1,106 +1,16 @@
-import subprocess
-
-dict_pre = {"comp_name" : "blade1",
- "geo_file" : "wing.in", 
- "ref_tag" : "Right",
- "file_name" : "geo_input.h5", 
- "tol_se_wing" : "", 
- "inner_product_te" : ""
- }
+from interface import interface
+from write_file_inputs import write_file_inputs, modify_reference
+from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference
+# Interface main script
+# First define the dictionaries then create the files using the write_file_inputs function
+# the required values for the dict are marked as r. Obs.: all the files should be written with its extension e.g.: .in or .h5
 
 
-dict_geo = {"mesh_file" : "",
- "mesh_file_type" : "",
- "el_type" : "",
- "mesh_symmetry" : "",
- "symmetry_point" : "",
- "symmetry_normal" : "",
- "mesh_mirror" : "",
- "mirror_point" : "",
- "mirror_normal" : "",
- "tol_se_wing" : "",
- "inner_product_te:" : "",
- "proj_te" : "",
- "proj_te_dir" : "",
- "proj_te_dir" : "",
- "suppress_te" : "",
- "scale_te" : "",
- "section_name" : "",
- "offset" : "",
- "scaling_factor" : ""
-}
-
-dict_solver = {"basename" : "",
- "basename_debug" : "",
- "debug_level" : "",
- "tstart" : "",
- "tend" : "",
- "timesteps" : "",
- "dt" : "",
- "dt_out" : "",
- "dt_debug_out" : "",
- "output_start" : "",
- "output_detailed_geo" : "",
- "restart_from_file" : "",
- "restart_file" : "",
- "reset_time" : "",
- "reference_file" : "",
- "geometry_file" : "",
- "u_inf" : "",
- "u_ref" : "",
- "P_inf" : "",
- "rho_inf" : "",
- "a_inf" : "",
- "mu_inf" : "",
- "rho_inf" : "",
- "n_wake_panels" : "",
- "n_wake_particles" : "",
- "ndt_update_wake" : "",
- "particles_box_min" : "",
- "particles_box_max" : "",
- "implicit_panel_scale" : "",
- "implicit_panel_min_vel" : "",
- "rigid_wake" : "",
- "rigid_wake_vel" : "",
- "join_te" : "", 
- "join_te_factor" : "",
- "refine_wake" : "",
- "k_refine" : "",
- "autoscale_te" : "",
- "far_field_ratio_doublet" : "",
- "far_field_ratio_source" : "",
- "doublet_threshold" : "",
- "rankine_rad" : "",
- "vortex_rad" : "",
- "k_vortex_rad" : "",
- "cutoff_rad" : "",
- "vortstretch" : "",
- "vortstretch_from_elems" : "",
- "diffusion" : "",
- "turbulent_viscosity" : "",
- "penetration_avoidance" : "",
- "penetration_avoidance_check_radius" : "",
- "penetration_avoidance_element_radius" : "",
- "divergence_filtering" : "",
- "filter_time_scale" : "",
- "fmm" : "",
- "fmm_panels" : "",
- "viscosity_effects" : "",
- "particles_redistribution" : "",
- "particles_redistribution_ratio" : "",
- "octree_level_solid" : "",
- "HCAS" : "",
- "HCAS_time" : "",
- "HCAS_velocity" : "",
- "box_length" : "",
- "n_box" : "",
- "octree_origin" : "",
- "n_octree_levels" : "",
- "min_octree_part" : "",
- "multipole_degree" : "",
- "dyn_layers" : "",
- "nmax_octree_levels" : "",
- "leaves_time_ratio" : "" 
-}
-
-
+# Creating the input files
+modify_reference("References", dict_reference)
+#write_file_inputs("geom", dict_geo)
+write_file_inputs("pre", dict_pre)
+write_file_inputs("solver", dict_solver)
+write_file_inputs("post", dict_post)
+# running the interface function
+interface()
