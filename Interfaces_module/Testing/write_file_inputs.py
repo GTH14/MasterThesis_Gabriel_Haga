@@ -24,7 +24,7 @@ def write_file_inputs(file_type, dict_config):
                 if analysis_var[opt_analysis] == "":
                     continue
                 f.write(f"{opt_analysis} = {analysis_var[opt_analysis]} \n")
-                f.write("}"+ "\n")	
+            f.write("}"+ "\n")	
         else:
             f.write(f"{opt} = {dict_config[opt]} \n")
             

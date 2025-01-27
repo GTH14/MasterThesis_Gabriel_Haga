@@ -34,8 +34,8 @@ dict_solver = {"basename" : "./dust_out/sim", #r
  "tstart" : "0.0", #r
  "tend" : "2.6", #r
  "timesteps" : "", #r if dt not defined
- "dt" : "0.00065", #r if timesteps not defined
- "dt_out" : "0.00065", #r
+ "dt" : "0.05", #r if timesteps not defined
+ "dt_out" : "0.05", #r
  "dt_debug_out" : "",
  "output_start" : "T", 
  "output_detailed_geo" : "T",
@@ -72,9 +72,9 @@ dict_solver = {"basename" : "./dust_out/sim", #r
  "vortex_rad" : "",
  "k_vortex_rad" : "",
  "cutoff_rad" : "",
- "vortstretch" : "F",
+ "vortstretch" : "",
  "vortstretch_from_elems" : "",
- "diffusion" : "F",
+ "diffusion" : "",
  "turbulent_viscosity" : "",
  "penetration_avoidance" : "",
  "penetration_avoidance_check_radius" : "",
@@ -113,7 +113,7 @@ dict_post = {"data_basename" : "./dust_out/sim", #r
  {"type" : "viz" , #r
  "name" : "visual_pressure", #r
  "start_res" : "1", #r
- "end_res" : "4000", #r
+ "end_res" : "313", #r
  "step_res" : "1", #r
  "format" : "tecplot", #r
  "variable" : "pressure", #r
@@ -128,7 +128,7 @@ dict_post = {"data_basename" : "./dust_out/sim", #r
  {"type" : "integral_loads" , #r
  "name" : "tec_loads", #r
  "start_res" : "1", #r
- "end_res" : "4000", #r
+ "end_res" : "313", #r
  "step_res" : "1", #r
  "format" : "tecplot", #r
  "component" : "blade", #r
@@ -140,7 +140,7 @@ dict_post = {"data_basename" : "./dust_out/sim", #r
  {"type" : "integral_loads" , #r
  "name" : "dat_loads", #r
  "start_res" : "1", #r
- "end_res" : "4000", #r
+ "end_res" : "313", #r
  "step_res" : "1", #r
  "format" : "dat", #r
  "component" : "blade", #r
@@ -149,5 +149,5 @@ dict_post = {"data_basename" : "./dust_out/sim", #r
  }  
 }
  
-dict_reference = {"n_blades" : "5"
+dict_reference = {"n_blades" : "2"
 }
