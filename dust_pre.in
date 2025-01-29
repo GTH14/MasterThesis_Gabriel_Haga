@@ -1,0 +1,4 @@
+comp_name = blade1 
+geo_file = wing.in 
+ref_tag = Right 
+file_name = geo_input.h5 
