@@ -103,13 +103,17 @@ def class_shape(w, x, N1, N2, dz):
 
     return y
 
-# Example usage
+## Example usage
 if __name__ == "__main__":
+    
+    
     wl = [-0.1294, -0.0036, -0.0666]
     wu = [0.206 ,0.2728, 0.2292]
     dz = 0
     N = 26
-    coordinates, index = cst_airfoil(wl, wu, dz, N)
+    zeta = np.linspace(0, 2 * np.pi, 2*N + 1)
+    chord_pos = 0.5 * (np.cos(zeta) + 1)
+    lower_surf1, upper_surf1 = cst_airfoil(wl, wu, dz, chord_pos)
 #    print("Airfoil coordinates:")
 #    print(coordinates)
     
@@ -118,39 +122,38 @@ if __name__ == "__main__":
 # =============================================================================
     wl2 = [-1, -1, -1]
     wu2 = [1, 1, 1]
-    coordinates2, index2 = cst_airfoil(wl2, wu2, dz, N)
+    lower_surf2, upper_surf2 = cst_airfoil(wl2, wu2, dz, chord_pos)
     
     wl3 = [-0.14, -0.005, -0.0566]
     wu3 = [0.306 ,0.2, 0.3]
-    coordinates3, index = cst_airfoil(wl3, wu3, dz, N)
+    lower_surf3, upper_surf3 = cst_airfoil(wl3, wu3, dz, chord_pos)
     
     span_wise = [0, 0.2, 0.6]
-    zeta = np.linspace(0, 2 * np.pi, N + 1)
-    chord_pos = 0.5 * (np.cos(zeta) + 1)
-    chord_pos_upper = chord_pos[index:]
-    chord_pos_lower = chord_pos[:index]
     
+    zerind = np.where(chord_pos == 0)[0][0]
+    chord_pos_upper = chord_pos[zerind:]
+    chord_pos_lower = chord_pos[:zerind]
     chord_pos_lower = chord_pos_lower[::-1]
     
-    lower_surf = np.column_stack((coordinates[:index,1], coordinates2[:index,1], coordinates3[:index,1]))
-    upper_surf =  np.column_stack((coordinates[index:,1], coordinates2[index:,1], coordinates3[index:,1]))
+    lower_surf = np.column_stack((lower_surf1, lower_surf2, lower_surf3))
+    upper_surf =  np.column_stack((upper_surf1, upper_surf2, upper_surf3))
     
     lower_surf = lower_surf[::-1]
     
-    span_points = np.linspace(0.01, 0.59, 10)
-    chord_points = np.linspace(np.min(chord_pos_lower)+0.01,0.999, 10)
+    span_points = np.linspace(0, 0.6, 10)
+    chord_points = np.linspace(np.min(chord_pos_lower),1, 10)
     points = (chord_pos_lower, span_wise)
     chord_points, span_points = np.meshgrid(chord_points, span_points)
-    chord_points = np.reshape(chord_points, (chord_points.size,1))
-    span_points = np.reshape(span_points, (chord_points.size,1))
-    points_interp = np.column_stack((chord_points,span_points))
-    interp_res_lower = interpn(points, lower_surf,  points_interp)
+#    chord_points = np.reshape(chord_points, (chord_points.size,1))
+#    span_points = np.reshape(span_points, (chord_points.size,1))
+#    points_interp = np.column_stack((chord_points,span_points))
+    interp_res_lower = interpn(points, lower_surf,  (chord_points, span_points))
     
     
 # =============================================================================
 #     Testing N1 and N2 to get good results for the spanwise cst method
 # =============================================================================
-    weights_chord = [0.3, 0.5, 0.4, 0.2, 0.2]
+    weights_chord = [0.3, 0.3, 0.3, 0.3, 0.3]
     span_dist = np.linspace(0, 1, 100)
     chord_tip = 0
     N1 = 0.00
@@ -158,11 +161,16 @@ if __name__ == "__main__":
     number_points = 100
     plt.figure(1)
 #    plt.hold(True)
-    coord_chord = cst_spanwise_dist(weights_chord, number_points, N1, N2)
+    N = 26
+    zeta = np.linspace(0, 2 * np.pi, 2*N + 1)
+    chord_pos = 0.5 * (np.cos(zeta) + 1)
+    
+    coord_chord = cst_spanwise_dist(weights_chord, chord_pos, N1, N2)
     
     weights_pos = [3/4*coord_chord[0,1], 0.25, 0.2, 0.1, 0.1]
     span_for_weights = np.linspace(0, 1, len(weights_pos))
-    coord_quarter_chord = cst_spanwise_dist(weights_pos, number_points, N1, N2)
+    
+    coord_quarter_chord = cst_spanwise_dist(weights_pos, chord_pos, N1, N2)
     coord_le = coord_chord[:,1]*1/4 + coord_quarter_chord[:,1]
     coord_le = np.column_stack((coord_chord[:,0], coord_le))
     
