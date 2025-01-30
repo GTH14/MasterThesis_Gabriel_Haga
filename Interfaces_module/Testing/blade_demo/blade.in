@@ -1,0 +1,38 @@
+! General
+mesh_file_type = parametric
+el_type = p
+airfoil_table_correction: F
+twist_linear_interpolation = T
+starting_point = (/0.0, 0.284, 0.0/)
+reference_chord_fraction = 0.25
+nelem_chord = 10
+type_chord = cosineLE
+
+! Section 1
+chord = 0.1
+twist = 0.0
+airfoil = NACA23012
+
+! Region 1
+span = 0.74
+sweep = 0
+dihed = 0
+nelem_span = 8
+type_span = uniform
+
+! Section 2
+chord = 0.1
+twist = -5.28571429
+airfoil = NACA23012
+
+! Region 2
+span = 0.66
+sweep = -0.8680514497
+dihed = 0
+nelem_span = 8
+type_span = uniform
+
+! Section 3
+chord = 0.06
+twist = -10.0
+airfoil = NACA23012

@@ -1,0 +1,4 @@
+comp_name = right_wing 
+geo_file = wing.in 
+ref_tag = Right 
+file_name = geo_input.h5  
