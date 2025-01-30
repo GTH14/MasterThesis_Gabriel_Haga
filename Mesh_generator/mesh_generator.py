@@ -1,23 +1,26 @@
 import numpy as np
 from scipy.interpolate import interpn
-from cst_function_from_matlab import cst_airfoil, cst_spanwise_dist
-from auxiliary_functions import rotate_function
+from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist
 from matplotlib import pyplot as plt
 
 def mesh_generator(params):
 # =============================================================================
 #     Function mesh generator:
-#    Using parameters within a dictionary
-#    Inputs:
-#    -params: dictionary
-#       contains the parameters needed to create the mesh
-#    Outputs:
-#    -mesh_final: list or numpy array
-#       it contains the position at the standard coordinates and following the 
-#       format to create the rr.dat file
-#    -mesh_final_grid_format: list or numpy array
-#       it contains the position at the standard coordinates and following the
-#       meshgrid format, so it is possible to plot and visualize it
+#     Using parameters within a dictionary
+#         Inputs:
+#             -params: dictionary
+#             contains the parameters needed to create the mesh
+    
+#         Outputs:
+#             -mesh_final: list or numpy array
+#                 it contains the position at the standard coordinates and following the 
+#                 format to create the rr.dat file
+    
+#             -mesh_final_grid_format: list or numpy array
+#                 it contains the position at the standard coordinates and following the
+#                 meshgrid format, so it is possible to plot and visualize it
+# 
+#        
 # =============================================================================
 # =============================================================================
 #     Defining the parameters using the dictionary input
