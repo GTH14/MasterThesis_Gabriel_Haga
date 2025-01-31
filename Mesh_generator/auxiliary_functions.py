@@ -146,7 +146,7 @@ def class_shape(w, x, N1, N2, dz):
 def create_connectivity_matrix(number_points_chord, number_points_radial):
     number_points_per_sec = 2*number_points_chord + 1
     index_connectivity = -1
-    connectivity_matrix = np.zeros(((number_points_radial-1)*(number_points_per_sec), 4))
+    connectivity_matrix = np.zeros(((number_points_radial-1)*(number_points_per_sec-1), 4))
     
     for index_section in range(1,number_points_radial):
         for index_point in range(1, number_points_per_sec):

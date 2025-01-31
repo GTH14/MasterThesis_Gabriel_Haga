@@ -4,9 +4,9 @@ from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 from auxiliary_functions import create_connectivity_matrix
 mesh_params = {
-        "chords" : [0.3, 0.3, 0.3, 0.3],
-        "twists" : [0, 0.01, 0.03, 0.05],
-#        "twists" : [0, 0, 0, 0],
+        "chords" : [0.3, 0.25, 0.2, 0.15],
+#        "twists" : [0, 0.01, 0.03, 0.05],
+        "twists" : [0, 0, 0, 0],
         "sweeps" : [0, 0.05, 0.1, 0.15],
         "anhedral" : [0, 0, 0, 0],
         "airfoils_upper" : [[0.206, 0.2728, 0.2292], 
@@ -18,7 +18,7 @@ mesh_params = {
                             [-0.1294, -0.0036, -0.0666],
                             [-0.1294, -0.0036, -0.0666]],
         "number_points_chord" : 5,
-        "number_points_radial" : 20,
+        "number_points_radial" : 10,
         "total_radius" : 2
         }
 mesh_res, mesh_res_grid_format = mesh_generator(mesh_params)
