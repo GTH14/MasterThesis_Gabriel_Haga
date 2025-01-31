@@ -2,7 +2,6 @@ import numpy as np
 from scipy.interpolate import interpn
 from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist
 from matplotlib import pyplot as plt
-
 def mesh_generator(params):
 # =============================================================================
 #     Function mesh generator:
@@ -58,6 +57,8 @@ def mesh_generator(params):
     chord_dist = cst_spanwise_dist(chord_control_points, radius_normalized_pos, N1, N2)
     twist_dist = -cst_spanwise_dist(twist_control_points, radius_normalized_pos, N1, N2)
     quarter_chord_pos = cst_spanwise_dist(quarter_pos_control_points, radius_normalized_pos, N1, N2)
+#    quarter_chord_pos = np.concatenate(([0], quarter_chord_pos[1::]))
+    
     anhedral_dist = cst_spanwise_dist(anhedral_control_points, radius_normalized_pos, N1, N2)
     
     twist_dist = twist_dist*180/(np.pi)
@@ -69,10 +70,14 @@ def mesh_generator(params):
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
 # =============================================================================
+#    plt.figure(1)
 #    plt.plot(radius_normalized_pos,chord_dist)
+#    plt.figure(2)
 #    plt.plot(radius_normalized_pos,twist_dist)
-#    plt.plot(radius_normalized_pos,quarter_chord_pos)
-#    plt.plot(radius_normalized_pos,quarter_chord_pos)
+    plt.figure(3)
+    plt.plot(radius_normalized_pos,quarter_chord_pos)
+#    plt.figure(4)
+#    plt.plot(radius_normalized_pos,anhedral_dist)
 # =============================================================================
 # Interpolating the points to generate the mesh in the nondimensional unrotated
 # coordinates (x/c, y/R)       
@@ -109,8 +114,6 @@ def mesh_generator(params):
 # =============================================================================
 # Application of transformations to the mesh, so represents the real mesh    
 # =============================================================================
-#    The displacement is applied to make the quarter chord position at the root the origin
-    displacement_chordwise = quarter_chord_pos - chord_dist*3/4 - quarter_chord_pos[0]
     
     chord_lower_mesh = chord_lower_interp
     chord_upper_mesh = chord_upper_interp
@@ -119,8 +122,8 @@ def mesh_generator(params):
         lower_surf_mesh[radial_index, :] = chord_dist[radial_index]*lower_surf_mesh[radial_index,:]
         upper_surf_mesh[radial_index, :] = chord_dist[radial_index]*upper_surf_mesh[radial_index,:]
         
-        chord_lower_mesh[radial_index, :]= chord_lower_mesh[radial_index, :] + displacement_chordwise[radial_index]
-        chord_upper_mesh[radial_index, :]= chord_upper_mesh[radial_index, :] + displacement_chordwise[radial_index]
+        chord_lower_mesh[radial_index, :]= chord_dist[radial_index]*(chord_lower_mesh[radial_index, :] - 1/4) + quarter_chord_pos[radial_index] 
+        chord_upper_mesh[radial_index, :]= chord_dist[radial_index]*(chord_upper_mesh[radial_index, :] - 1/4) + quarter_chord_pos[radial_index]
     
     radius_upper_mesh = radius_upper_interp
     radius_lower_mesh = np.flip(radius_lower_interp, axis = 1)
