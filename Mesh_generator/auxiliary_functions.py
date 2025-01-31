@@ -2,7 +2,8 @@ import numpy as np
 from scipy.special import comb
 from scipy.spatial.transform import Rotation as R
 
-def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per_section):
+def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per_section,
+                    *quarter_pos):
 
 # =============================================================================
 #     Rotate the mesh using the angle distribution (e.g. twist or anhedral)
@@ -17,7 +18,8 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
 #     number_points_per_section : int
 #         number of points per section, which means the number of points that defines
 #         the airfoil.
-# 
+#     Optional: quarter_pos: list or numpy array
+#         position of the quarter chord line along the span
 #     Returns:
 #     mesh_rotated : list or numpy array
 #         mesh with the rotational transformation applied
@@ -30,11 +32,16 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
     rotational_matrices = rotation_object.as_dcm()
     
     mesh_rotated = mesh_unrotated
-    
+    if type_rotation == "twist":
+        add_term = quarter_pos[0]
+    else:
+        add_term = np.zeros((1, len(angle_dist)))
     for index_rot in range(len(angle_dist)):
+        mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
         
         mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
-                rotational_matrices[index_rot], mesh_unrotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+                rotational_matrices[index_rot], mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+        mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term[index_rot]
     return mesh_rotated
 
 def cst_airfoil(weights_lower, weights_upper, te_thickness, chord_pos):
@@ -144,6 +151,27 @@ def class_shape(w, x, N1, N2, dz):
     return y
 
 def create_connectivity_matrix(number_points_chord, number_points_radial):
+# =============================================================================
+# 
+#     Compute the Class-Shape Function (CSF) y-coordinates.
+# 
+#     Parameters:
+#     w : list or numpy array
+#         CST weights for the shape function
+#     x : numpy array
+#         x-coordinates
+#     N1 : float
+#         Parameter for the Class function
+#     N2 : float
+#         Parameter for the Class function
+#     dz : float
+#         Trailing edge thickness
+# 
+#     Returns:
+#     y : numpy array
+#         y-coordinates computed using CST method
+# 
+# =============================================================================
     number_points_per_sec = 2*number_points_chord + 1
     index_connectivity = -1
     connectivity_matrix = np.zeros(((number_points_radial-1)*(number_points_per_sec-1), 4))
@@ -151,10 +179,10 @@ def create_connectivity_matrix(number_points_chord, number_points_radial):
     for index_section in range(1,number_points_radial):
         for index_point in range(1, number_points_per_sec):
             index_connectivity += 1
-            connectivity_matrix[index_connectivity, :] = np.array([index_section*number_points_per_sec+index_point,
-                               index_section*number_points_per_sec+index_point+1,
+            connectivity_matrix[index_connectivity, :] = np.array([(index_section-1)*number_points_per_sec+index_point,
                                (index_section-1)*number_points_per_sec+index_point+1,
-                               (index_section-1)*number_points_per_sec+index_point])
+                               index_section*number_points_per_sec+index_point+1,
+                               index_section*number_points_per_sec+index_point])
             
     return connectivity_matrix
 

@@ -1,7 +1,8 @@
 import numpy as np
 from scipy.interpolate import interpn
 from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist
-from matplotlib import pyplot as plt
+#from matplotlib import pyplot as plt
+
 def mesh_generator(params):
 # =============================================================================
 #     Function mesh generator:
@@ -74,8 +75,8 @@ def mesh_generator(params):
 #    plt.plot(radius_normalized_pos,chord_dist)
 #    plt.figure(2)
 #    plt.plot(radius_normalized_pos,twist_dist)
-    plt.figure(3)
-    plt.plot(radius_normalized_pos,quarter_chord_pos)
+#    plt.figure(3)
+#    plt.plot(radius_normalized_pos,quarter_chord_pos)
 #    plt.figure(4)
 #    plt.plot(radius_normalized_pos,anhedral_dist)
 # =============================================================================
@@ -142,16 +143,16 @@ def mesh_generator(params):
     mesh_unrotated = np.row_stack((chord_mesh, radius_mesh, surf_mesh))
     
     mesh_with_twist = rotate_function(mesh_unrotated, twist_dist, 'twist', 
-                                      2*number_points_chord+1)
+                                      2*number_points_chord+1, quarter_chord_pos)
     
-    mesh_with_anhedral = rotate_function(mesh_with_twist, anhedral_dist, 'anhedral',
-                                 2*number_points_chord+1)
-    mesh_final = mesh_with_anhedral
+#    mesh_with_anhedral = rotate_function(mesh_with_twist, anhedral_dist, 'anhedral',
+#                                 2*number_points_chord+1)
+    mesh_final = mesh_with_twist
     mesh_final[1,:] = mesh_final[1,:]*total_radius
     
     mesh_final_grid_format = (np.reshape(mesh_final[0,:], (number_points_radial,2*number_points_chord+1)),
                               np.reshape(mesh_final[1,:], (number_points_radial,2*number_points_chord+1)),
                               np.reshape(mesh_final[2,:], (number_points_radial,2*number_points_chord+1)),)
-#    mesh_final = np.transpose(mesh_final)
+    mesh_final = np.transpose(mesh_final)
     return mesh_final, mesh_final_grid_format
 
