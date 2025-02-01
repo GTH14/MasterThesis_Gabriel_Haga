@@ -1,4 +1,4 @@
-from interface import interface
+# from interface import interface
 from write_file_inputs import write_file_inputs, modify_reference
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference
 # Interface main script
@@ -7,10 +7,10 @@ from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_refer
 
 
 # Creating the input files
-modify_reference("References", dict_reference)
+# modify_reference("References", dict_reference)
 #write_file_inputs("geom", dict_geo)
 write_file_inputs("pre", dict_pre)
 write_file_inputs("solver", dict_solver)
 write_file_inputs("post", dict_post)
 # running the interface function
-interface()
+# interface()
