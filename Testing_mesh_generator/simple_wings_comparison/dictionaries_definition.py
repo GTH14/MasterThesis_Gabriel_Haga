@@ -2,7 +2,7 @@ dict_pre = {
     "File names definition" : 
     {
         "comp_name" : "right_wing" , #r
-        "geo_file" : "wing.in", #r  
+        "geo_file" : "wing_mesh.in", #r  
         "ref_tag" : "Right", #r
         "file_name" : "geo_input.h5 " #r 
     },
@@ -13,10 +13,30 @@ dict_pre = {
     }
  }
 
+mesh_params = {
+       "chords" : [0.4, 0.4, 0.4, 0.4],
+
+       "twists" : [8*3.14/180, 8*3.14/180, 8*3.14/180, 8*3.14/180],
+    #    "twists" : [0, 30*3.14/180, 60*3.14/180, 90*3.14/180],
+       "sweeps" : [0, 0, 0, 0],
+    #    "anhedral" : [3.14*45/180, 3.14*45/180, 3.14*45/180, 3.14*45/180],
+       "anhedral" : [0, 0, 0, 0],
+       "airfoils_upper" : [[0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433], 
+                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433],
+                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433],
+                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433]],
+       "airfoils_lower" : [[-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433], 
+                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
+                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
+                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433]],
+       "number_points_chord" : 8,
+       "number_points_radial" : 20,
+       "total_radius" : 5
+       }
 
 dict_geo = {"Mesh information" : 
-            {"mesh_file" : "", #r
-             "mesh_file_type" : "", #r
+            {"mesh_file" : "wing_mesh", #r
+             "mesh_file_type" : "basic", #r
              "el_type" : "p"  #r
              },
              "Mesh symmetry options" :
@@ -51,7 +71,7 @@ dict_geo = {"Mesh information" :
 
 dict_solver =  {
     "execution_parameters": {
-        "basename" : "./Outputs/wing", #r
+        "basename" : "./Testing_mesh_generator/simple_wings_comparison/Outputs/wing_mesh", #r
         "basename_debug" : "",
         "debug_level" : ""
     },
@@ -62,7 +82,7 @@ dict_solver =  {
         "dt" : "0.5", #r if timesteps not defined
         "dt_out" : "0.5", #r
         "dt_debug_out" : "",
-        "output_start" : "",
+        "output_start" : "T",
         "output_detailed_geo" : ""
     },
     "restart_parameters": {
@@ -74,10 +94,10 @@ dict_solver =  {
         "reference_file" : "References.in", #r obs.: this file 
 # should be written manually according to the references frames you want to define
 # a default file was written previously based on the most cases
-        "geometry_file" : ""
+        "geometry_file" : "geo_input.h5"
     },
     "stream_parameters": {
-        "u_inf" : "",
+        "u_inf" : "(/0.1, 0.0, 0.0/)",
         "u_ref" : "",
         "P_inf" : "",
         "rho_inf" : "",
@@ -85,8 +105,8 @@ dict_solver =  {
         "mu_inf" : ""
     },
     "wake_parameters": {
-        "n_wake_panels" : "",
-        "n_wake_particles" : "",
+        "n_wake_panels" : "65",
+        "n_wake_particles" : "10000000",
         "ndt_update_wake" : "",
         "particles_box_min" : "",
         "particles_box_max" : "",
@@ -110,9 +130,9 @@ dict_solver =  {
         "cutoff_rad" : ""
     },
     "additional_models_to_use": {
-        "vortstretch" : "",
+        "vortstretch" : "F",
         "vortstretch_from_elems" : "",
-        "diffusion" : "",
+        "diffusion" : "F",
         "turbulent_viscosity" : "",
         "penetration_avoidance" : "",
         "penetration_avoidance_check_radius" : "",
@@ -121,7 +141,7 @@ dict_solver =  {
         "filter_time_scale" : ""
     },
     "Fast_multipole_parameters": {
-        "fmm" : "",
+        "fmm" : "F",
         "fmm_panels" : "",
         "viscosity_effects" : "",
         "particles_redistribution" : "",
@@ -222,8 +242,8 @@ dict_solver =  {
 
 dict_post = {
     "Data name information" : {
-        "data_basename" : "./Outputs/wing", #r
-        "basename" : "./Post_processing/post", #r
+        "data_basename" : "./Testing_mesh_generator/simple_wings_comparison/Outputs/wings_mesh", #r
+        "basename" : "./Testing_mesh_generator/simple_wings_comparison/Post_processing/post", #r
     },
     "Model parameters" : {
         "far_field_ratio_doublet" : "",

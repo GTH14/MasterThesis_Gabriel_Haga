@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.interpolate import interpn
 from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist
-#from matplotlib import pyplot as plt
+from matplotlib import pyplot as plt
 
 def mesh_generator(params):
 # =============================================================================
@@ -43,7 +43,8 @@ def mesh_generator(params):
     N1 = 0
     N2 = 0
     
-    radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
+    # radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
+    radius_normalized_pos = np.linspace(0, 1, number_points_radial)
     zeta = np.linspace(0, 2 * np.pi, 2*number_points_chord + 1)
     chord_normalized_pos = 0.5 * (np.cos(zeta) + 1)
     
@@ -71,14 +72,14 @@ def mesh_generator(params):
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
 # =============================================================================
-#    plt.figure(1)
-#    plt.plot(radius_normalized_pos,chord_dist)
-#    plt.figure(2)
-#    plt.plot(radius_normalized_pos,twist_dist)
-#    plt.figure(3)
-#    plt.plot(radius_normalized_pos,quarter_chord_pos)
-#    plt.figure(4)
-#    plt.plot(radius_normalized_pos,anhedral_dist)
+    plt.figure(1)
+    plt.plot(radius_normalized_pos,chord_dist)
+    plt.figure(2)
+    plt.plot(radius_normalized_pos,twist_dist)
+    plt.figure(3)
+    plt.plot(radius_normalized_pos,quarter_chord_pos)
+    plt.figure(4)
+    plt.plot(radius_normalized_pos,anhedral_dist)
 # =============================================================================
 # Interpolating the points to generate the mesh in the nondimensional unrotated
 # coordinates (x/c, y/R)       
@@ -145,9 +146,9 @@ def mesh_generator(params):
     mesh_with_twist = rotate_function(mesh_unrotated, twist_dist, 'twist', 
                                       2*number_points_chord+1, quarter_chord_pos)
     
-#    mesh_with_anhedral = rotate_function(mesh_with_twist, anhedral_dist, 'anhedral',
-#                                 2*number_points_chord+1)
-    mesh_final = mesh_with_twist
+    mesh_with_anhedral = rotate_function(mesh_with_twist, anhedral_dist, 'anhedral',
+                                2*number_points_chord+1)
+    mesh_final = mesh_with_anhedral
     mesh_final[1,:] = mesh_final[1,:]*total_radius
     
     mesh_final_grid_format = (np.reshape(mesh_final[0,:], (number_points_radial,2*number_points_chord+1)),

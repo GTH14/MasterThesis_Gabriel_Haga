@@ -1,0 +1,6 @@
+! File names definition 
+comp_name = right_wing 
+geo_file = wing_mesh.in 
+ref_tag = Right 
+file_name = geo_input.h5  
+

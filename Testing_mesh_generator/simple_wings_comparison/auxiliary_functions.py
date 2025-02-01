@@ -29,13 +29,13 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
     dict_rotation = {"anhedral" : "x", "twist" : "y"}
     
     rotation_object = R.from_euler(dict_rotation[type_rotation], angle_dist, degrees = True)
-    rotational_matrices = rotation_object.as_dcm()
+    rotational_matrices = rotation_object.as_matrix()
     
     mesh_rotated = mesh_unrotated
     if type_rotation == "twist":
         add_term = quarter_pos[0]
     else:
-        add_term = np.zeros((1, len(angle_dist)))
+        add_term = np.zeros((len(angle_dist),1))
     for index_rot in range(len(angle_dist)):
         mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
         

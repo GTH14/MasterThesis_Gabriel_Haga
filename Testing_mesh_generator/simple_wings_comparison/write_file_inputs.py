@@ -65,7 +65,7 @@ def write_geom_file(geom_name, dict_config):
         f.write(f"! {head_sec} \n")
         for opt in dict_config[head_sec]:
             current_sec = dict_config[head_sec]
-            if current_sec[head_sec] == "":
+            if current_sec[opt] == "":
                 continue
             f.write(f"{opt} = {current_sec[opt]} \n")
     # for opt in dict_config:
