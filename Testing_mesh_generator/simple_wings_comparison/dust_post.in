@@ -1,0 +1,28 @@
+! Data name information 
+data_basename = ./Outputs/wings_mesh 
+basename = ./Post_processing/post 
+
+! Analysis definitions 
+analysis= { 
+type = viz 
+name = v1 
+start_res = 1 
+end_res = 61 
+step_res = 1 
+format = vtk 
+variable = Vorticity 
+wake = T 
+}
+
+! Analysis definitions 
+analysis= { 
+type = integral_loads 
+name = loads_right 
+start_res = 1 
+end_res = 61 
+step_res = 1 
+format = dat 
+component = right_wing 
+reference_tag = 0 
+}
+

@@ -2,6 +2,13 @@ from write_file_inputs import write_file_inputs, modify_reference,interface,writ
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, mesh_params, dict_geo
 #from dictionaries_definition import *
 from mesh_main import mesh_files
+import os
+
+dir = '/home/haga/MA/master_thesis_gabriel_haga/Testing_mesh_generator/simple_wings_comparison'
+current_dir = os.getcwd()
+if current_dir != dir:
+    os.chdir(dir)
+
 # =============================================================================
 #  Interface main script
 # 
@@ -17,7 +24,7 @@ mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
 ## =============================================================================
 ##  Creating the input files
 ## =============================================================================
-modify_reference("./Testing_mesh_generator/simple_wings_comparison/References", dict_reference)
+modify_reference("./References", dict_reference)
 write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
 write_file_inputs("pre", dict_pre)
 write_file_inputs("solver", dict_solver)

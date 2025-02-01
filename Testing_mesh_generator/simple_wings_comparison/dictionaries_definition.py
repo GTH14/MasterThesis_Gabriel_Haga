@@ -29,7 +29,7 @@ mesh_params = {
                            [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
                            [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
                            [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433]],
-       "number_points_chord" : 8,
+       "number_points_chord" : 5,
        "number_points_radial" : 20,
        "total_radius" : 5
        }
@@ -71,7 +71,7 @@ dict_geo = {"Mesh information" :
 
 dict_solver =  {
     "execution_parameters": {
-        "basename" : "./Testing_mesh_generator/simple_wings_comparison/Outputs/wing_mesh", #r
+        "basename" : "./Outputs/wings_mesh", #r
         "basename_debug" : "",
         "debug_level" : ""
     },
@@ -242,8 +242,8 @@ dict_solver =  {
 
 dict_post = {
     "Data name information" : {
-        "data_basename" : "./Testing_mesh_generator/simple_wings_comparison/Outputs/wings_mesh", #r
-        "basename" : "./Testing_mesh_generator/simple_wings_comparison/Post_processing/post", #r
+        "data_basename" : "./Outputs/wings_mesh", #r
+        "basename" : "./Post_processing/post", #r
     },
     "Model parameters" : {
         "far_field_ratio_doublet" : "",
