@@ -1,0 +1,8 @@
+! Mesh information 
+mesh_file = wing_mesh 
+mesh_file_type = basic 
+el_type = p 
+! Mesh symmetry options 
+! Mesh mirror options 
+! Trailing edge options 
+! Additional options 

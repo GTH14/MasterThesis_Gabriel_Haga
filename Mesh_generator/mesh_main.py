@@ -4,8 +4,8 @@ from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 from auxiliary_functions import create_connectivity_matrix
 mesh_params = {
-        "chords" : [0.3, 0.3, 0.3, 0.3],
-        "twists" : [0, 3.14/6, 3.14/3, 3.14/2],
+        "chords" : [0.3, 0.2, 0.1, 0.05],
+        "twists" : [0, 0, 0,0 ],
 #        "twists" : [0, 0, 0, 0],
         "sweeps" : [0, 0.0, 0., 0.],
         "anhedral" : [0, 0, 0, 0],
