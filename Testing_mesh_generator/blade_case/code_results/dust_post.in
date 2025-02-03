@@ -1,0 +1,28 @@
+! Data name information 
+data_basename = ./dust_out/sim 
+basename = ./dust_post_out/post 
+
+! Analysis definitions 
+analysis= { 
+type = viz 
+name = visual_pressure_mesh 
+start_res = 1 
+end_res = 102 
+step_res = 1 
+format = vtk 
+variable = Pressure 
+wake = T 
+}
+
+! Analysis definitions 
+analysis= { 
+type = integral_loads 
+name = dat_loads_base 
+start_res = 1 
+end_res = 102 
+step_res = 1 
+format = dat 
+component = blade 
+reference_tag = 0 
+}
+

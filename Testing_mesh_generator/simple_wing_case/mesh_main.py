@@ -36,8 +36,8 @@ def mesh_files(params, name_file):
     mesh_res, mesh_res_grid_format = mesh_generator(params)
     connectivty_matrix = create_connectivity_matrix(params["number_points_chord"],
                                                 params["number_points_radial"])
-#    ax = plt.figure().add_subplot(projection='3d')
-#    ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
+    ax = plt.figure().add_subplot(projection='3d')
+    ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     np.savetxt(f"{name_file}rr.dat", mesh_res, fmt=['%.3f', '%.3f', '%.3f'])

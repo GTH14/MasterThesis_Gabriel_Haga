@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.special import comb
 from scipy.spatial.transform import Rotation as R
-
+from matplotlib import pyplot as plt
 def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per_section,
                     *quarter_pos):
 
@@ -185,6 +185,25 @@ def create_connectivity_matrix(number_points_chord, number_points_radial):
                                index_section*number_points_per_sec+index_point])
             
     return connectivity_matrix
+
+
+
+def verify_te(mesh_res_grid_format):
+    z_direction = mesh_res_grid_format[2]
+    z_te_upper = z_direction[:,0]
+    z_te_lower = z_direction[:,-1]
+    
+    te_thickness = z_te_lower - z_te_upper
+    radial_dir = np.linspace(0,1,len(te_thickness))
+    plt.figure(2)
+    plt.plot(radial_dir, te_thickness)
+    
+    return te_thickness
+
+
+
+
+
 
 
 

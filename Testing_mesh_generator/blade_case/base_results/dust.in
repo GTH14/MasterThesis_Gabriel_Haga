@@ -1,0 +1,41 @@
+! Files
+basename = ./dust_out/sim
+basename_debug = ./dust_out/debug_sim
+debug_level = 3
+
+! Time
+tstart = 0.0
+tend = 0.26
+dt = 0.0026
+dt_out = 0.0026
+
+! Output
+output_start = T
+output_detailed_geo = T
+
+! Input
+reference_file = reference.in
+geometry_file = blade_geometry.h5
+
+! Free Stream
+u_inf = (/0.0, 0.0, 0.0/)
+u_ref = 1.0
+P_inf = 96260.0
+a_inf = 342.029 
+mu_inf = 0.00001827 
+rho_inf = 1.1518
+
+! Particles
+n_wake_panels = 1
+n_wake_particles = 1000000
+particles_box_min = (/-20.0, -20.0, -1.669/)
+particles_box_max = (/20.0, 20.0, 0.01/)
+
+! FMM Octree
+fmm = T
+box_length = 20.0
+n_box = (/2, 2, 2/)
+octree_origin = (/-20.0, -20.0, -20.0/)
+n_octree_levels = 5
+min_octree_part = 5
+multipole_degree = 2

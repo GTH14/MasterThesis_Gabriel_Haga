@@ -43,10 +43,10 @@ def mesh_generator(params):
     N1 = 0
     N2 = 0
     
-    # radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
-    radius_normalized_pos = np.linspace(0, 1, number_points_radial)
+    radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
+#    radius_normalized_pos = np.linspace(0, 1, number_points_radial)
     zeta = np.linspace(0, 2 * np.pi, 2*number_points_chord + 1)
-    chord_normalized_pos =  (np.cos(zeta)**2)
+    chord_normalized_pos = 0.5 * (np.cos(zeta) + 1)
     
     lower_surf = np.ones((number_points_chord, len(airfoils_lower)))
     upper_surf = np.ones((number_points_chord+1, len(airfoils_upper)))

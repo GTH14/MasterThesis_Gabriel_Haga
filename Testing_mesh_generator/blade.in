@@ -1,3 +1,0 @@
-mesh_file = ./mesh/blade 
-mesh_file_type = basic 
-el_type = p 

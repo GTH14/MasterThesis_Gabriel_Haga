@@ -1,0 +1,48 @@
+! General
+data_basename = ./dust_out/sim
+basename = ./dust_post_out/post
+
+! Analysis
+analysis = {
+  type = viz
+  name = visual_pressure_base
+  start_res = 1
+  end_res = 102
+  step_res = 1
+  format = vtk
+  wake = T
+  variable = pressure
+}
+
+analysis = {
+  type = viz
+  name = visual_pressure_no_wake_base
+  start_res = 1
+  end_res = 102
+  step_res = 1
+  format = vtk
+  wake = F
+  variable = pressure
+}
+!analysis = {
+  type = integral_loads
+  name = tec_loads
+  start_res = 1
+  end_res = 102
+  step_res = 1
+  format = tecplot
+  component = blade
+  reference_tag = 0
+}
+
+analysis = {
+  type = integral_loads
+  name = dat_loads_base
+  start_res = 1
+  end_res = 102
+  step_res = 1
+  format = dat
+  component = blade
+  reference_tag = 0
+}
+
