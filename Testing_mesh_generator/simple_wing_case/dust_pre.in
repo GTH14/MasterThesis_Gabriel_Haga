@@ -4,3 +4,6 @@ geo_file = wing_mesh.in
 ref_tag = Right 
 file_name = geo_input.h5  
 
+! Trailing edge options 
+tol_se_wing = 0 
+

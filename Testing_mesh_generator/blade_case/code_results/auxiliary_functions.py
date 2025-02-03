@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.special import comb
 from scipy.spatial.transform import Rotation as R
-from matplotlib import pyplot as plt
+#from matplotlib import pyplot as plt
 
 def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per_section,
                     *quarter_pos):
@@ -196,14 +196,22 @@ def verify_te(mesh_res_grid_format):
     z_te_lower = z_direction[:,-1]
     
     te_thickness = z_te_lower - z_te_upper
-    radial_dir = np.linspace(0,1,len(te_thickness))
-    plt.figure(2)
-    plt.plot(radial_dir, te_thickness)
+#    radial_dir = np.linspace(0,1,len(te_thickness))
+#    plt.figure(2)
+#    plt.plot(radial_dir, te_thickness)
     
     return te_thickness
 
 
-
+#import numpy as np
+#def dist_chord_for_airfoil(number_points_chord):
+#    zeta_upper_le = np.linspace(0, np.pi/2, 1/2*number_points_chord+1)
+#    upper_le = 0.5*(np.sin(zeta_upper_le) + 1)
+#    zeta_lower_le = np.linspace(3*np.pi/2, 2*np.pi, 1/2*number_points_chord)
+#    lower_le = 0.5*(np.sin(zeta_lower_le) + 1)
+#    
+#    
+#    return chord_dist
 
 
 

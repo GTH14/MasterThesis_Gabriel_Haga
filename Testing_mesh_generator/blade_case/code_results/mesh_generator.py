@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.interpolate import interpn
 from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist
-from matplotlib import pyplot as plt
+#from matplotlib import pyplot as plt
 
 def mesh_generator(params):
 # =============================================================================
@@ -93,11 +93,16 @@ def mesh_generator(params):
     points_ref_lower = (chord_normalized_pos_lower, radial_section_pos)
     points_ref_upper = (chord_normalized_pos_upper, radial_section_pos)
     
-    chord_lower_interp = chord_normalized_pos_lower
+#    chord_lower_interp = chord_normalized_pos_lower
+#    
+#    chord_upper_interp = chord_normalized_pos_upper
+    chord_lower_interp = np.linspace(np.min(chord_normalized_pos_lower),1, number_points_chord)
     
-    chord_upper_interp = chord_normalized_pos_upper
+    chord_upper_interp = np.linspace(0,1,number_points_chord+1)
     
-    radius_interp = np.log10(np.linspace(1, 10, number_points_radial))
+#    radius_interp = np.log10(np.linspace(1, 10, number_points_radial))
+    
+    radius_interp = 1/np.log10(1.8)*np.log10(np.linspace(1,1.8, number_points_radial))
     
     chord_lower_interp, radius_lower_interp = np.meshgrid(chord_lower_interp, radius_interp)
     chord_upper_interp, radius_upper_interp = np.meshgrid(chord_upper_interp, radius_interp)   

@@ -16,8 +16,8 @@ def interface():
 #    dust_post = "dust_post"
 
     subprocess.run(dust_pre)
-    subprocess.run(dust)
-    subprocess.run(dust_post)
+#    subprocess.run(dust)
+#    subprocess.run(dust_post)
 
 def write_file_inputs(file_type, dict_config):
 # This function reads a dictionary containing the configuration parameters of 

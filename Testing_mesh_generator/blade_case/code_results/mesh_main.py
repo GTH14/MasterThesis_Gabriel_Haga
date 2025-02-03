@@ -1,7 +1,7 @@
 import numpy as np
 from mesh_generator import mesh_generator
-from matplotlib import pyplot as plt
-from mpl_toolkits.mplot3d import axes3d
+#from matplotlib import pyplot as plt
+#from mpl_toolkits.mplot3d import axes3d
 from auxiliary_functions import create_connectivity_matrix
 #mesh_params = {
 #        "chords" : [0.3, 0.25, 0.2, 0.15],
@@ -36,8 +36,6 @@ def mesh_files(params, name_file):
     mesh_res, mesh_res_grid_format = mesh_generator(params)
     connectivty_matrix = create_connectivity_matrix(params["number_points_chord"],
                                                 params["number_points_radial"])
-    ax = plt.figure().add_subplot(projection='3d')
-    ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     np.savetxt(f"{name_file}rr.dat", mesh_res, fmt=['%.3f', '%.3f', '%.3f'])

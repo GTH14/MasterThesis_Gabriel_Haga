@@ -29,6 +29,9 @@ n_wake_particles = 1000000
 particles_box_min = (/-20.0, -20.0, -1.669/) 
 particles_box_max = (/20.0, 20.0, 0.01/) 
 
+! Fast_multipole_parameters 
+fmm = T 
+
 ! box_length_parameters 
 box_length = 20.0 
 n_box = (/2, 2, 2/) 

@@ -1,5 +1,6 @@
 import os
-
+from matplotlib import pyplot as plt
+from mpl_toolkits.mplot3d import axes3d
 run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/Testing_mesh_generator/blade_case/code_results'
 current_dir = os.getcwd()
 if current_dir != run_dir:
@@ -18,11 +19,12 @@ from auxiliary_functions import verify_te
 # =============================================================================
 
 # =============================================================================
-# Creating the mesh files (.dat)
+# Creating the mesh files (.dat) 
 # =============================================================================
 
 mesh_res, mesh_res_grid_format, connectivty_matrix = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
-
+ax = plt.figure().add_subplot(projection='3d')
+ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
 te_thickness = verify_te(mesh_res_grid_format)
 ## =============================================================================
 ##  Creating the input files
