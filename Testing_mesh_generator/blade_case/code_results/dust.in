@@ -5,7 +5,7 @@ debug_level = 3
 
 ! time_parameters 
 tstart = 0.0 
-tend = 0.52 
+tend = 0.26   
 dt = 0.0026 
 dt_out = 0.0026 
 output_start = T 
@@ -13,11 +13,11 @@ output_detailed_geo = T
 
 ! input_files 
 reference_file = reference.in 
-geometry_file = geo_input.h5 
+geometry_file = blade_input.h5 
 
 ! stream_parameters 
 u_inf = (/0.0, 0.0, 0.0/) 
-u_ref = 1 
+u_ref = 1.0   
 P_inf = 96260.0 
 rho_inf = 1.1518 
 a_inf = 342.029 

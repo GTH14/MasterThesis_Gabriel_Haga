@@ -1,0 +1,16 @@
+! Data name information 
+data_basename = /home/HT/ge92sos/Results/dust_out_2/sim 
+basename = /home/HT/ge92sos/Results/dust_post_out2/post 
+
+! Analysis definitions 
+analysis= { 
+type = integral_loads 
+name = dat_loads_base_2 
+start_res = 1 
+end_res = 101 
+step_res = 1 
+format = dat 
+component = blade 
+reference_tag = 0 
+}
+

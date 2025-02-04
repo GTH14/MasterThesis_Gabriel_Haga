@@ -10,7 +10,7 @@ start_res = 1
 end_res = 102 
 step_res = 1 
 format = vtk 
-variable = Pressure 
+variable = pressure 
 wake = T 
 }
 ! Analysis definitions 
@@ -21,7 +21,7 @@ start_res = 1
 end_res = 102 
 step_res = 1 
 format = vtk 
-variable = Pressure 
+variable = pressure 
 wake = F 
 }
 

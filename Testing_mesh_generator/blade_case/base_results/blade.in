@@ -1,4 +1,4 @@
-! General
+ General
 mesh_file_type = parametric
 el_type = p
 airfoil_table_correction: F

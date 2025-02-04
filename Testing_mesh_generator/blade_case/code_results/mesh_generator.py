@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.interpolate import interpn
 from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist, dist_chord_for_airfoil
-#from matplotlib import pyplot as plt
+from matplotlib import pyplot as plt
 
 def mesh_generator(params):
 # =============================================================================
@@ -46,8 +46,8 @@ def mesh_generator(params):
     N1 = 0
     N2 = 0
     
-    radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
-#    radius_normalized_pos = np.linspace(0, 1, number_points_radial)
+#    radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
+    radius_normalized_pos = np.linspace(0, 1, number_points_radial)
     zeta = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
     chord_normalized_pos = (-np.cos(zeta) + 1)
     
@@ -68,7 +68,7 @@ def mesh_generator(params):
     anhedral_dist = anhedral_dist*180/(np.pi)
     
     for section in range(len(radial_section_pos)):
-        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0,  chord_normalized_pos)
+        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.0001,  chord_normalized_pos)
     
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
@@ -110,8 +110,10 @@ def mesh_generator(params):
     
 #    radius_interp = np.log10(np.linspace(1, 10, number_points_radial))
     
-    radius_interp = 1/np.log10(1.8)*np.log10(np.linspace(1,1.8, number_points_radial))
+#    radius_interp = 1/np.log10(1.8)*np.log10(np.linspace(1,1.8, number_points_radial))
     
+    
+    radius_interp = np.linspace(0, 1, number_points_radial)
     chord_lower_interp, radius_lower_interp = np.meshgrid(chord_lower_interp, radius_interp)
     chord_upper_interp, radius_upper_interp = np.meshgrid(chord_upper_interp, radius_interp)   
     

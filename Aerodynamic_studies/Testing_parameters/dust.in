@@ -1,0 +1,26 @@
+! execution_parameters 
+basename = /home/HT/ge92sos/Results/dust_out_2/sim 
+
+! time_parameters 
+tstart = 0.0 
+tend = 0.6   
+dt = 0.006 
+dt_out = 0.006 
+output_start = T 
+output_detailed_geo = T 
+
+! input_files 
+reference_file = reference.in 
+geometry_file = blade_input.h5 
+
+! stream_parameters 
+u_inf = (/1.0, 0.0, 0.0/) 
+u_ref = 1.0   
+
+! wake_parameters 
+n_wake_panels = 1 
+n_wake_particles = 1000000 
+
+! Fast_multipole_parameters 
+fmm = F 
+

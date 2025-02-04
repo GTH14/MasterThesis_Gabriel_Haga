@@ -1,0 +1,33 @@
+! Inertial
+reference_tag = inertial
+parent_tag = 0
+origin = (/0.0, 0.0, 0.0/)
+orientation = (/1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0/)
+multiple = F
+moving = F
+
+! Rotor
+reference_tag = rotor
+parent_tag = inertial
+origin = (/0.0, 0.0, 0.0/)
+orientation = (/1.0,0.0,0.0, 0.0,1.0,0.0, 0.0,0.0,1.0/)
+moving = F
+
+multiple = T
+multiplicity = {
+  mult_type = rotor
+  n_blades = 2
+  rot_axis = (/0.0, 0.0, 1.0/)
+  rot_rate = 10
+  psi_0 = 0.0
+  hub_offset = 0.0
+  
+  n_dofs = 1
+  dof = {
+    hinge_type = Pitch
+    hinge_offset = (/0.0, 0.0, 0.0/)
+    collective = 2.0
+    cyclic_ampl = 0.0
+    cycl_phas = 0.0
+  }
+}
