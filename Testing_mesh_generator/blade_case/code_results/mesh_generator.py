@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.interpolate import interpn
-from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist
+from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist, dist_chord_for_airfoil
 #from matplotlib import pyplot as plt
 
 def mesh_generator(params):
@@ -48,11 +48,11 @@ def mesh_generator(params):
     
     radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
 #    radius_normalized_pos = np.linspace(0, 1, number_points_radial)
-    zeta = np.linspace(0, 2 * np.pi, 2*number_points_chord + 1)
-    chord_normalized_pos = 0.5 * (np.cos(zeta) + 1)
+    zeta = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
+    chord_normalized_pos = (-np.cos(zeta) + 1)
     
     lower_surf = np.ones((number_points_chord, len(radial_section_pos)))
-    upper_surf = np.ones((number_points_chord+1,len(radial_section_pos)))
+    upper_surf = np.ones((number_points_chord +1,len(radial_section_pos)))
     
 # =============================================================================
 # Calculating the distributions and the airfoil shape
@@ -93,12 +93,20 @@ def mesh_generator(params):
     points_ref_lower = (chord_normalized_pos_lower, radial_section_pos)
     points_ref_upper = (chord_normalized_pos_upper, radial_section_pos)
     
-#    chord_lower_interp = chord_normalized_pos_lower
-#    
-#    chord_upper_interp = chord_normalized_pos_upper
-    chord_lower_interp = np.linspace(np.min(chord_normalized_pos_lower),1, number_points_chord)
+    chord_lower_interp = chord_normalized_pos_lower
+    chord_upper_interp = chord_normalized_pos_upper
     
-    chord_upper_interp = np.linspace(0,1,number_points_chord+1)
+#    chord_lower_interp = np.linspace(np.min(chord_normalized_pos_lower),1, number_points_chord)
+#    
+#    chord_upper_interp = 0.5*(np.cos(np.linspace(np.pi, 2 * np.pi,number_points_chord+1))+1)
+    
+#    chord_interp = dist_chord_for_airfoil(number_points_chord)
+#    zero_index_interp = np.where(chord_interp == 0)[0][0]
+#    
+#    chord_lower_interp = chord_interp[:zero_index_interp]
+#    chord_lower_interp = chord_lower_interp[::-1]
+    
+#    chord_upper_interp = chord_interp[zero_index_interp:]
     
 #    radius_interp = np.log10(np.linspace(1, 10, number_points_radial))
     
@@ -156,7 +164,7 @@ def mesh_generator(params):
                                 2*number_points_chord+1)
     mesh_final = mesh_with_anhedral
     mesh_final[1,:] = mesh_final[1,:]*total_radius + offset_radial
-    mesh_final[0,:] = mesh_final[0,:] + chord_dist[0]*1/4
+#    mesh_final[0,:] = mesh_final[0,:] + chord_dist[0]*1/4
     
     mesh_final_grid_format = (np.reshape(mesh_final[0,:], (number_points_radial,2*number_points_chord+1)),
                               np.reshape(mesh_final[1,:], (number_points_radial,2*number_points_chord+1)),

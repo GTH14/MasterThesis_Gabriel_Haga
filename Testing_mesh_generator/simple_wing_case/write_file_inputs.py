@@ -3,10 +3,14 @@
 import re
 import subprocess
 
-def interface():
-    # interface() function runs the executables of DUST using the subprocess library after the input file creation
-    # inputs: none
-    # outputs: files with the solver and post-processing executables
+def interface(options):
+# =============================================================================
+#      interface() function runs the executables of DUST using the subprocess library after the input file creation
+#      inputs:
+#     - options: string
+#         Defines which executables should be run
+#      outputs: files with the solver and post-processing executables
+# =============================================================================
   
     dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
     dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
@@ -14,10 +18,16 @@ def interface():
 #    dust_pre = "dust_pre"
 #    dust = "dust"
 #    dust_post = "dust_post"
-
-    subprocess.run(dust_pre)
-    subprocess.run(dust)
-    subprocess.run(dust_post)
+    if options == "all":
+        subprocess.run(dust_pre)
+        subprocess.run(dust)
+        subprocess.run(dust_post)
+    elif options == "pre":
+        subprocess.run(dust_pre)
+    elif options == "solver":
+        subprocess.run(dust)
+    elif options == "post":
+        subprocess.run(dust_post)
 
 def write_file_inputs(file_type, dict_config):
 # This function reads a dictionary containing the configuration parameters of 
@@ -42,7 +52,21 @@ def write_file_inputs(file_type, dict_config):
                 if analysis_var[opt_analysis] == "":
                     continue
                 f.write(f"{opt_analysis} = {analysis_var[opt_analysis]} \n")
-            f.write("}"+ "\n")	
+            f.write("}"+ "\n")
+            if analysis_var["type"] != "integral_loads":
+                f.write(f"! Analysis definitions \n")
+                f.write(f"analysis" + "= { \n")
+                for opt_analysis in analysis_var:
+                    if analysis_var[opt_analysis] == "":
+                        continue
+                    elif opt_analysis == "wake":
+                        f.write(f"{opt_analysis} = F \n")
+                    elif opt_analysis == "name":
+                        f.write(f"{opt_analysis} = {analysis_var[opt_analysis]}_no_wake \n")
+                    else:
+                        f.write(f"{opt_analysis} = {analysis_var[opt_analysis]} \n")
+                f.write("}"+ "\n")
+                
         else:
             wrote_header = False
             for opt in dict_config[head_sec]:

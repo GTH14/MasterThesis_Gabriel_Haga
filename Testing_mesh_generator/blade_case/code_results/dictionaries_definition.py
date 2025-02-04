@@ -14,7 +14,7 @@ dict_pre = {
  }
 
 mesh_params = {
-       "chords" : [0.1, 0.1, 0.1],
+       "chords" : [0.1, 0.1, 0.1, 0.1, 0.06],
 
        "twists" : [0*3.14/180, 5.28571429*3.14/180, 10*3.14/180],
     #    "twists" : [0, 30*3.14/180, 60*3.14/180, 90*3.14/180],
@@ -59,7 +59,7 @@ dict_geo = {"Mesh information" :
              },
              "Trailing edge options" :
              {
-                 "tol_se_wing" : "0.000001",
+                 "tol_se_wing" : "",
                  "inner_product_te:" : "",
                  "proj_te" : "",
                  "proj_te_dir" : "",
@@ -83,7 +83,7 @@ dict_solver =  {
     },
     "time_parameters": {
         "tstart" :  "0.0", #r
-        "tend" : "0.26", #r
+        "tend" : "0.52", #r
         "timesteps" : "", #r if dt not defined
         "dt" : "0.0026", #r if timesteps not defined
         "dt_out" : "0.0026", #r

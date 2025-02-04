@@ -33,11 +33,30 @@ from auxiliary_functions import create_connectivity_matrix
 #ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
 
 def mesh_files(params, name_file):
+# =============================================================================
+#     Runs all the necessary function to define the mesh (rr and ee matrices)
+#    and save them in dat files
+#    Inputs:
+#    -params: dictionary
+#       Contains the parameters necessary to generate the meshgrid
+#    - name_file: string
+#       The name used before the rr.dat and ee.dat
+#    Outputs:
+#    -mesh_res: list or array numpy
+#       Positions of the points that define the mesh
+#    -mesh_res_grid_format: tuple
+#       Contains the mesh informations arranged in the meshgrid format
+#    -connectivity_matrix: list or array numpy
+#       List of the indices that define a element on the mesh
+# =============================================================================
     mesh_res, mesh_res_grid_format = mesh_generator(params)
     connectivty_matrix = create_connectivity_matrix(params["number_points_chord"],
                                                 params["number_points_radial"])
+    #ax = plt.figure().add_subplot(projection='3d')
+    #ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
+    
     np.savetxt(f"{name_file}rr.dat", mesh_res, fmt=['%.3f', '%.3f', '%.3f'])
     np.savetxt(f"{name_file}ee.dat", connectivty_matrix, fmt=['%d', '%d', '%d', '%d'])
     return mesh_res, mesh_res_grid_format, connectivty_matrix

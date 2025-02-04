@@ -73,10 +73,12 @@ def cst_airfoil(weights_lower, weights_upper, te_thickness, chord_pos):
 
     # Find the separation index between lower and upper surfaces
     zerind = np.where(chord_pos == 0)[0][0]
-
+#
     chord_lower = chord_pos[:zerind]  # Lower surface x-coordinates
     chord_upper = chord_pos[zerind:]  # Upper surface x-coordinates
-
+    
+#    chord_lower = np.flip(chord_pos)
+#    chord_upper = chord_pos
     # Call ClassShape function to determine surface y-coordinates
     y_lower = class_shape(weights_lower, chord_lower, N1, N2, -te_thickness)
     y_upper = class_shape(weights_upper, chord_upper, N1, N2, te_thickness)
@@ -203,15 +205,21 @@ def verify_te(mesh_res_grid_format):
     return te_thickness
 
 
-#import numpy as np
-#def dist_chord_for_airfoil(number_points_chord):
-#    zeta_upper_le = np.linspace(0, np.pi/2, 1/2*number_points_chord+1)
-#    upper_le = 0.5*(np.sin(zeta_upper_le) + 1)
-#    zeta_lower_le = np.linspace(3*np.pi/2, 2*np.pi, 1/2*number_points_chord)
-#    lower_le = 0.5*(np.sin(zeta_lower_le) + 1)
-#    
-#    
-#    return chord_dist
+def dist_chord_for_airfoil(number_points_chord):
+    
+#    step_size_rad =  (3*np.pi/2-np.pi/2)/(number_points_chord+1)
+    
+    zeta_le = np.linspace(np.pi/2, 3*np.pi/2, number_points_chord+1)
+    le = 0.5*(np.cos(zeta_le)+1)
+    
+    diff_le = np.diff(le)
+    
+    upper_te = np.linspace(0.5+diff_le[-1], 1 , 1/2*number_points_chord)
+    lower_te = np.flip(np.linspace(0.5+diff_le[-1], 1 ,1/2*number_points_chord))
+    
+    chord_dist = np.concatenate((lower_te, le, upper_te))
+    
+    return chord_dist
 
 
 

@@ -35,5 +35,5 @@ write_file_inputs("post", dict_post)
 ## =============================================================================
 ##  Running the interface function
 ## =============================================================================
-interface()
+interface(options = "solver")
 

@@ -13,11 +13,33 @@ format = vtk
 variable = Pressure 
 wake = T 
 }
+! Analysis definitions 
+analysis= { 
+type = viz 
+name = v1_no_wake 
+start_res = 1 
+end_res = 61 
+step_res = 1 
+format = vtk 
+variable = Pressure 
+wake = F 
+}
 
 ! Analysis definitions 
 analysis= { 
 type = viz 
 name = v1_only_wing 
+start_res = 1 
+end_res = 61 
+step_res = 1 
+format = vtk 
+variable = Pressure 
+wake = F 
+}
+! Analysis definitions 
+analysis= { 
+type = viz 
+name = v1_only_wing_no_wake 
 start_res = 1 
 end_res = 61 
 step_res = 1 

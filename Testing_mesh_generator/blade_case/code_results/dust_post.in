@@ -13,6 +13,17 @@ format = vtk
 variable = Pressure 
 wake = T 
 }
+! Analysis definitions 
+analysis= { 
+type = viz 
+name = visual_pressure_mesh_no_wake 
+start_res = 1 
+end_res = 102 
+step_res = 1 
+format = vtk 
+variable = Pressure 
+wake = F 
+}
 
 ! Analysis definitions 
 analysis= { 
