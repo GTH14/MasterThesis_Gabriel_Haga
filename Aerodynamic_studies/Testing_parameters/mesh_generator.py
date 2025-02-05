@@ -110,10 +110,10 @@ def mesh_generator(params):
     
 #    radius_interp = np.log10(np.linspace(1, 10, number_points_radial))
     
-    radius_interp = 1/np.log10(1.8)*np.log10(np.linspace(1,1.8, number_points_radial))
+#    radius_interp = 1/np.log10(1.8)*np.log10(np.linspace(1,1.8, number_points_radial))
     
     
-#    radius_interp = np.linspace(0, 1, number_points_radial)
+    radius_interp = np.linspace(0, 1, number_points_radial)
     chord_lower_interp, radius_lower_interp = np.meshgrid(chord_lower_interp, radius_interp)
     chord_upper_interp, radius_upper_interp = np.meshgrid(chord_upper_interp, radius_interp)   
     

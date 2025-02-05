@@ -1,11 +1,11 @@
 ! Data name information 
-data_basename = /home/HT/ge92sos/Results/dust_out_2/sim 
-basename = /home/HT/ge92sos/Results/dust_post_out2/post 
+data_basename = /home/HT/ge92sos/Results/Radius3_results/dust_out_7/sim 
+basename = /home/HT/ge92sos/Results/Radius3_results/dust_post_out7/post 
 
 ! Analysis definitions 
 analysis= { 
 type = integral_loads 
-name = dat_loads_base_2 
+name = dat_loads_base_7 
 start_res = 1 
 end_res = 101 
 step_res = 1 

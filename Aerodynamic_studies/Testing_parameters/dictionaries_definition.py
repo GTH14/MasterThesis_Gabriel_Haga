@@ -35,9 +35,9 @@ mesh_params = {
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306]],
-       "number_points_chord" : 1,
-       "number_points_radial" : 16,
-       "total_radius" : 3,
+       "number_points_chord" : 15,
+       "number_points_radial" : 18,
+       "total_radius" : 1,
        "radial_section_pos" : [0, 1/3, 2/3, 1],
        "offset_radial" : 0.284
        }
@@ -105,7 +105,7 @@ dict_solver =  {
         "geometry_file" : "blade_input.h5"
     },
     "stream_parameters": {
-        "u_inf" : "(/1.0, 0.0, 0.0/)",
+        "u_inf" : "(/0, 0.0, 0.0/)",
         "u_ref" : "1.0  ",
         "P_inf" : "",
         "rho_inf" : "",
@@ -113,7 +113,7 @@ dict_solver =  {
         "mu_inf" : ""
     },
     "wake_parameters": {
-        "n_wake_panels" : "1",
+        "n_wake_panels" : "2",
         "n_wake_particles" : "1000000",
         "ndt_update_wake" : "",
         "particles_box_min" : "",
