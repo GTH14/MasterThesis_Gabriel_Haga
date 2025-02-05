@@ -1,7 +1,7 @@
 import os
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
-run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/Testing_mesh_generator/blade_case/code_results'
+run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/Aerodynamic_studies/Testing_parameters'
 current_dir = os.getcwd()
 if current_dir != run_dir:
     os.chdir(run_dir)
@@ -10,7 +10,39 @@ from write_file_inputs import write_file_inputs, modify_reference,interface, wri
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, mesh_params, dict_geo
 #from dictionaries_definition import *
 from mesh_main import mesh_files
-from auxiliary_functions import verify_te
+#from auxiliary_functions import verify_te
+
+# =============================================================================
+# Directory and folder define
+# =============================================================================
+
+save_dir = "/home/HT/ge92sos/Results/Test"
+
+solver_folder = "dust_out"
+solver_files = "sim"
+
+post_folder = "dust_post_out"
+post_files = "post"
+
+if not(os.path.isdir(save_dir+"/"+solver_folder)):
+    os.mkdir(save_dir+"/"+solver_folder)
+if not(os.path.isdir(save_dir+"/"+post_folder)):
+    os.mkdir(save_dir+"/"+post_folder)
+
+
+# =============================================================================
+# Putting in the basename of the dictionaries (solver and post)
+# =============================================================================
+dict_solver["execution_parameters"]["basename"] = (save_dir+"/" + solver_folder
+           + "/" + solver_files)
+
+dict_post["Data name information"]["data_basename"] = (save_dir + "/" + 
+         solver_folder + "/" + solver_files)
+
+dict_post["Data name information"]["basename"] = (save_dir+"/" + post_folder + 
+         "/" + post_files)
+    
+
 # =============================================================================
 #  Interface main script
 # 
@@ -23,8 +55,8 @@ from auxiliary_functions import verify_te
 # =============================================================================
 
 mesh_res, mesh_res_grid_format, connectivty_matrix = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
-ax = plt.figure().add_subplot(projection='3d')
-ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
+#ax = plt.figure().add_subplot(projection='3d')
+#ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
 #te_thickness = verify_te(mesh_res_grid_format)
 ## =============================================================================
 ##  Creating the input files
@@ -37,5 +69,5 @@ write_file_inputs("post", dict_post)
 ## =============================================================================
 ##  Running the interface function
 ## =============================================================================
-interface(options = "pre") 
+interface(options = "post") 
 

@@ -1,7 +1,7 @@
 import numpy as np
 from scipy.interpolate import interpn
-from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist, dist_chord_for_airfoil
-from matplotlib import pyplot as plt
+from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist
+#from matplotlib import pyplot as plt
 
 def mesh_generator(params):
 # =============================================================================

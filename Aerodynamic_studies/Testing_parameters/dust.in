@@ -1,5 +1,5 @@
 ! execution_parameters 
-basename = /home/HT/ge92sos/Results/Radius3_results/dust_out_7/sim 
+basename = /home/HT/ge92sos/Results/Test/dust_out/sim 
 
 ! time_parameters 
 tstart = 0.0 
@@ -18,9 +18,15 @@ u_inf = (/0, 0.0, 0.0/)
 u_ref = 1.0   
 
 ! wake_parameters 
-n_wake_panels = 2 
+n_wake_panels = 5 
 n_wake_particles = 1000000 
 
 ! Fast_multipole_parameters 
-fmm = F 
+fmm = T 
+box_length = 20.0 
+n_box = (/2, 2, 2/) 
+octree_origin = (/-20.0, -20.0, -20.0/) 
+n_octree_levels = 5 
+min_octree_part = 5 
+multipole_degree = 2 
 

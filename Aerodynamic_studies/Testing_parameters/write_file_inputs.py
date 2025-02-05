@@ -53,7 +53,8 @@ def write_file_inputs(file_type, dict_config):
                     continue
                 f.write(f"{opt_analysis} = {analysis_var[opt_analysis]} \n")
             f.write("}"+ "\n")
-            if analysis_var["type"] != "integral_loads":
+            if (analysis_var["type"] != "integral_loads" and 
+                analysis_var["type"] != "aeroacoustics"):
                 f.write(f"! Analysis definitions \n")
                 f.write(f"analysis" + "= { \n")
                 for opt_analysis in analysis_var:
@@ -92,11 +93,6 @@ def write_geom_file(geom_name, dict_config):
             if current_sec[opt] == "":
                 continue
             f.write(f"{opt} = {current_sec[opt]} \n")
-    # for opt in dict_config:
-    #     if dict_config[opt] == "":
-    #         continue
-    #     else:
-    #         f.write(f"{opt} = {dict_config[opt]} \n")
 
 def modify_reference(name_file, dict_config):
 # This function reads and rewrite the reference input file with modified params   

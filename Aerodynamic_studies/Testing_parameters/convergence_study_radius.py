@@ -96,34 +96,3 @@ while np.min(mesh_params["total_radius"])/n_elem_radius > 0.025:
     
     counter += 1
     n_elem_radius += 5
-#counter = 31
-#n_elem_chord = 32
-#force_matrix = np.zeros((counter,3))
-#moment_matrix = np.zeros((counter,3))
-
-#for index in range(1,counter+1):
-#    post_file = "/home/HT/ge92sos/Results/dust_post_out"+str(index)+"/post_dat_loads_base_"+str(index)+".dat"
-#    f = open(post_file, "r")
-#    info = f.read().splitlines(True)
-#    last_line = info[-2]
-##    for line in info[3:]:
-#    last_line_float = list(map(tryFloat, last_line.strip().split()))
-#    force_matrix[index-1, :] = last_line_float[1:4]
-#    moment_matrix[index-1, :] = last_line_float[4:7]
-#    
-#plt.figure(1)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), force_matrix[:,0])
-#plt.figure(2)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), force_matrix[:,1])
-#plt.figure(3)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), force_matrix[:,2])
-#    
-#plt.figure(4)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), moment_matrix[:,0])
-#plt.figure(5)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), moment_matrix[:,1])
-#plt.figure(6)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), moment_matrix[:,2])
-#
-#plt.savefig()
-#plt.show(False)  

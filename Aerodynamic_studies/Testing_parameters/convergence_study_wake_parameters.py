@@ -1,0 +1,99 @@
+import os
+import numpy as np
+from matplotlib import pyplot as plt
+#from mpl_toolkits.mplot3d import axes3d
+        
+from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
+from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, mesh_params, dict_geo
+#from dictionaries_definition import *
+from mesh_main import mesh_files
+
+def tryFloat(text):
+    """Returns either the float(text) or text itself."""
+    try:
+        return float(text)
+    except:
+        return []
+
+#from auxiliary_functions import verify_te
+# =============================================================================
+#  Interface main script
+# 
+#  First define the dictionaries then create the files using the write_file_inputs function
+#  the required values for the dict are marked as r. Obs.: all the files should be written with its extension e.g.: .in or .h5
+# =============================================================================
+
+# =============================================================================
+# Starting parameters
+# Writes the pre and solver input files since they did not change
+# =============================================================================
+n_wake_panels= 1
+counter = 1
+modify_reference("./reference", dict_reference)
+write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
+write_file_inputs("pre", dict_pre)
+mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
+results_folder = "/home/HT/ge92sos/Results"
+# =============================================================================
+# Runs the loop to get the results for the convergence study first it is for 
+# the radius elements
+# =============================================================================
+while n_wake_panels <= 10:
+    
+    solver_folder = results_folder+"/Wake_panels_results/dust_out_"+str(counter)
+    if not(os.path.isdir(solver_folder)):
+        os.mkdir(solver_folder)
+    dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
+    
+    dict_solver["wake_parameters"]["n_wake_panels"] = n_wake_panels
+    write_file_inputs("solver", dict_solver)
+
+    post_folder = results_folder+"/Wake_panels_results/dust_post_out"+str(counter)
+    if not(os.path.isdir(post_folder)):
+        os.mkdir(post_folder)
+    
+    dict_post["Data name information"]["data_basename"] = solver_folder+"/sim"
+    dict_post["Data name information"]["basename"] = post_folder+"/post"
+    dict_post["analysis"]["name"] = "dat_loads_base_"+str(counter)
+    
+    write_file_inputs("post", dict_post)
+    
+    
+    interface(options = "all") 
+    
+    post_file = post_folder+"/post"+"_"+dict_post["analysis"]["name"]+".dat"
+    timesteps = int(dict_post["analysis"]["end_res"])
+    force_matrix = np.zeros((timesteps,3))
+    moment_matrix = np.zeros((timesteps,3))
+    
+    f = open(post_file, "r")
+    info = f.read().splitlines(True)
+    index = 0
+    for line in info[4:-2]:
+        line_float = list(map(tryFloat, line.strip().split()))
+        force_matrix[index,:] = line_float[1:4]
+        moment_matrix[index,:] = line_float[4:7]
+        index += 1
+        
+    plt.figure(1)
+    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,0], label=f"Fx n_elem: {n_wake_panels}")
+    plt.legend()
+    plt.figure(2)
+    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,1], label=f"Fy n_elem: {n_wake_panels}")
+    plt.legend()
+    plt.figure(3)
+    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,2], label=f"Fz n_elem: {n_wake_panels}")
+    plt.legend()
+        
+    plt.figure(4)
+    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,0], label=f"Mx n_elem: {n_wake_panels}")
+    plt.legend()
+    plt.figure(5)
+    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,1], label=f"My n_elem: {n_wake_panels}")
+    plt.legend()
+    plt.figure(6)
+    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,2], label=f"Mz n_elem: {n_wake_panels}")
+    plt.legend()
+    
+    counter += 1
+    n_wake_panels += 1
