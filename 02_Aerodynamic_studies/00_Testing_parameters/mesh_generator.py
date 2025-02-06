@@ -45,14 +45,14 @@ def mesh_generator(params):
 # =============================================================================
     N1 = 0
     N2 = 0
-    
+    number_chords_generate = 150
 #    radius_normalized_pos = np.log10(np.linspace(1, 10, number_points_radial))
     radius_normalized_pos = np.linspace(0, 1, number_points_radial)
-    zeta = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
-    chord_normalized_pos = (-np.cos(zeta) + 1)
+    zeta = np.linspace(0, 2*np.pi, 2*number_chords_generate+1)
+    chord_normalized_pos = 0.5*(np.cos(zeta) + 1)
     
-    lower_surf = np.ones((number_points_chord, len(radial_section_pos)))
-    upper_surf = np.ones((number_points_chord +1,len(radial_section_pos)))
+    lower_surf = np.ones((number_chords_generate, len(radial_section_pos)))
+    upper_surf = np.ones((number_chords_generate +1,len(radial_section_pos)))
     
 # =============================================================================
 # Calculating the distributions and the airfoil shape
@@ -68,7 +68,7 @@ def mesh_generator(params):
     anhedral_dist = anhedral_dist*180/(np.pi)
     
     for section in range(len(radial_section_pos)):
-        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.0001,  chord_normalized_pos)
+        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0,  chord_normalized_pos)
     
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
@@ -93,42 +93,33 @@ def mesh_generator(params):
     points_ref_lower = (chord_normalized_pos_lower, radial_section_pos)
     points_ref_upper = (chord_normalized_pos_upper, radial_section_pos)
     
-    chord_lower_interp = chord_normalized_pos_lower
-    chord_upper_interp = chord_normalized_pos_upper
-    
-#    chord_lower_interp = np.linspace(np.min(chord_normalized_pos_lower),1, number_points_chord)
-#    
-#    chord_upper_interp = 0.5*(np.cos(np.linspace(np.pi, 2 * np.pi,number_points_chord+1))+1)
-    
-#    chord_interp = dist_chord_for_airfoil(number_points_chord)
-#    zero_index_interp = np.where(chord_interp == 0)[0][0]
-#    
-#    chord_lower_interp = chord_interp[:zero_index_interp]
-#    chord_lower_interp = chord_lower_interp[::-1]
-    
-#    chord_upper_interp = chord_interp[zero_index_interp:]
-    
-#    radius_interp = np.log10(np.linspace(1, 10, number_points_radial))
-    
-#    radius_interp = 1/np.log10(1.8)*np.log10(np.linspace(1,1.8, number_points_radial))
+    zeta_interp = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
+    chord_normalized_interp = (-np.cos(zeta_interp) + 1)
+    zero_index_interp = np.where(chord_normalized_interp == 0)[0][0]
+    chord_lower_interp = chord_normalized_interp[:zero_index_interp]
+    chord_lower_interp = np.flip(chord_lower_interp)
+    chord_upper_interp = chord_normalized_interp[zero_index_interp:]
     
     
-    radius_interp = np.linspace(0, 1, number_points_radial)
+    radius_interp = 1/np.log10(5)*np.log10(np.linspace(1,5, number_points_radial))
+#    zeta_radius = np.linspace(0,np.pi/2, number_points_radial)
+#    radius_interp = np.sin(zeta_radius)
+#    index_threshhold = np.where(np.diff(radius_interp) < 0.02)[0]
+#    if index_threshhold.size != 0:
+#        radius_interp[index_threshhold[0]:] = np.arange(
+#                radius_interp[index_threshhold[0]], radius_interp[-1], 0.02)
+#    radius_interp = np.linspace(0, 1, number_points_radial)
     chord_lower_interp, radius_lower_interp = np.meshgrid(chord_lower_interp, radius_interp)
     chord_upper_interp, radius_upper_interp = np.meshgrid(chord_upper_interp, radius_interp)   
     
     lower_surf = np.flip(lower_surf, axis = 0)
-#    chord_lower_interp = np.reshape(chord_lower_interp, (chord_lower_interp.size, 1))
-#    radius_interp_lower = np.reshape(radius_interp_lower, (radius_interp_lower.size,1))
-#    
-#    chord_upper_interp = np.reshape(chord_upper_interp, (chord_upper_interp.size, 1))
-#    radius_interp_upper = np.reshape(radius_interp_upper, (radius_interp_upper.size,1))
-#    
-#    points_interp_lower = np.column_stack((chord_lower_interp, radius_interp_lower))
-#    points_interp_upper = np.column_stack((chord_upper_interp, radius_interp_upper))
-    
-    lower_surf_mesh = interpn(points_ref_lower, lower_surf, (chord_lower_interp, radius_lower_interp))
-    upper_surf_mesh = interpn(points_ref_upper, upper_surf, (chord_upper_interp, radius_upper_interp ))
+
+    lower_surf_mesh = interpn(points_ref_lower, lower_surf,
+                              (chord_lower_interp, radius_lower_interp),
+                              method = 'splinef2d')
+    upper_surf_mesh = interpn(points_ref_upper, upper_surf, 
+                              (chord_upper_interp, radius_upper_interp ),
+                               method = 'splinef2d')
 # =============================================================================
 # Application of transformations to the mesh, so represents the real mesh    
 # =============================================================================
