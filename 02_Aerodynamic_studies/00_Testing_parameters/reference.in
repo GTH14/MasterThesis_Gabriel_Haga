@@ -18,7 +18,7 @@ multiplicity = {
   mult_type = rotor
   n_blades = 2
   rot_axis = (/0.0, 0.0, 1.0/)
-  rot_rate = 10
+  rot_rate = 62.831853
   psi_0 = 0.0
   hub_offset = 0.0
   

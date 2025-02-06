@@ -1,7 +1,8 @@
 import numpy as np
 from scipy.special import comb
 from scipy.spatial.transform import Rotation as R
-#from matplotlib import pyplot as plt
+from matplotlib import pyplot as plt
+from mpl_toolkits.mplot3d import axes3d
 
 def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per_section,
                     *quarter_pos):
@@ -30,9 +31,9 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
     dict_rotation = {"anhedral" : "x", "twist" : "y"}
     
     rotation_object = R.from_euler(dict_rotation[type_rotation], angle_dist, degrees = True)
-    rotational_matrices = rotation_object.as_dcm()
+    rotational_matrices = rotation_object.as_matrix()
     
-    mesh_rotated = mesh_unrotated
+    mesh_rotated = mesh_unrotated.copy()
     if type_rotation == "twist":
         add_term = quarter_pos[0]
     else:
@@ -41,8 +42,11 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
         mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
         
         mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
-                rotational_matrices[index_rot], mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+                rotational_matrices[index_rot], mesh_unrotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
         mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term[index_rot]
+        
+#        ax = plt.figure().add_subplot(projection='3d')
+#        ax.scatter(mesh_rotated[0,:], mesh_rotated[1,:], mesh_rotated[2,:])
     return mesh_rotated
 
 def cst_airfoil(weights_lower, weights_upper, te_thickness, chord_pos):
@@ -222,15 +226,22 @@ def dist_chord_for_airfoil(number_points_chord):
     return chord_dist
 
 
+def connecting_te(mesh_final, number_per_section, number_section):
+    
+    for section_index in range(number_section):
+        mesh_final[:, number_per_section*(section_index+1)-1] = mesh_final[:, number_per_section*section_index]
+    
+    return mesh_final
 
-
-
-
-
-
-
-
-
-
-
-
+def correct_pitch_angle(mesh, twist_dist, radial_dist):
+# =============================================================================
+#     Discover how many degrees of twist the 75% of the blade has and rotates
+#    all the mesh to make it 0
+# =============================================================================
+    index_75 = np.where(np.abs(radial_dist-0.75 ) == np.min(np.abs(radial_dist-0.75)))[0][0]
+    twist_angle = twist_dist[index_75]
+    rotation_object = R.from_euler('y' , -twist_angle, degrees = True)
+    rotation_matrix = rotation_object.as_matrix()
+    mesh_final = np.matmul(rotation_matrix, mesh)
+    
+    return mesh_final

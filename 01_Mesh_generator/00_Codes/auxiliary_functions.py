@@ -182,10 +182,16 @@ def create_connectivity_matrix(number_points_chord, number_points_radial):
     for index_section in range(1,number_points_radial):
         for index_point in range(1, number_points_per_sec):
             index_connectivity += 1
+            if index_point == number_points_per_sec-1:
+                connectivity_matrix[index_connectivity, :] = np.array([(index_section-1)*number_points_per_sec+index_point,
+                                   (index_section-1)*number_points_per_sec+1,
+                                   index_section*number_points_per_sec,
+                                   index_section*number_points_per_sec+index_point])
+                continue
             connectivity_matrix[index_connectivity, :] = np.array([(index_section-1)*number_points_per_sec+index_point,
                                (index_section-1)*number_points_per_sec+index_point+1,
-                               index_section*number_points_per_sec+index_point+1,
-                               index_section*number_points_per_sec+index_point])
+                               index_section*number_points_per_sec+index_point,
+                               index_section*number_points_per_sec+index_point-1])
             
     return connectivity_matrix
 

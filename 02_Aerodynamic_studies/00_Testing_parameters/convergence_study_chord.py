@@ -2,7 +2,7 @@ import os
 import numpy as np
 from matplotlib import pyplot as plt
 #from mpl_toolkits.mplot3d import axes3d
-run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/Aerodynamic_studies/Testing_parameters'
+run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/00_Testing_parameters'
 current_dir = os.getcwd()
 if current_dir != run_dir:
     os.chdir(run_dir)
@@ -31,31 +31,32 @@ def tryFloat(text):
 # Starting parameters
 # Writes the pre and solver input files since they did not change
 # =============================================================================
-n_elem_chord = 7
-counter = 2
+n_elem_chord = 15
+counter = 1
 modify_reference("./reference", dict_reference)
 write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
 write_file_inputs("pre", dict_pre)
 
-results_folder = "/home/HT/ge92sos/Results"
+results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies"
 type_results = "Chord"
 # =============================================================================
 # Runs the loop to get the results for the convergence study first it is for 
 # the chord elements
 # =============================================================================
-while np.min(mesh_params["chords"])/n_elem_chord > 0.009:
+while np.min(mesh_params["chords"])/(2*n_elem_chord) > 0.008:
+#while counter < 8:
     # Redefine the number of points chordwise
     mesh_params["number_points_chord"] = n_elem_chord
     # Recalculate the mesh and save the dat files which define it
-    mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
+    mesh, mesh_grid, connec = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
     
-    solver_folder = results_folder+"/Chord1_results/dust_out_"+str(counter)
+    solver_folder = results_folder+"/Chord3_results/dust_out_"+str(counter)
     if not(os.path.isdir(solver_folder)):
         os.mkdir(solver_folder)
     dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
     write_file_inputs("solver", dict_solver)
 
-    post_folder = results_folder+"/Chord1_results/dust_post_out"+str(counter)
+    post_folder = results_folder+"/Chord3_results/dust_post_out"+str(counter)
     if not(os.path.isdir(post_folder)):
         os.mkdir(post_folder)
     
@@ -63,43 +64,43 @@ while np.min(mesh_params["chords"])/n_elem_chord > 0.009:
     dict_post["Data name information"]["basename"] = post_folder+"/post"
     dict_post["analysis"]["name"] = "dat_loads_base_"+str(counter)
     write_file_inputs("post", dict_post)
-#    interface(options = "all") 
+    interface(options = "all") 
     
     post_file = post_folder+"/post"+"_"+dict_post["analysis"]["name"]+".dat"
-    timesteps = int(dict_post["analysis"]["end_res"])
-    force_matrix = np.zeros((timesteps,3))
-    moment_matrix = np.zeros((timesteps,3))
-    f = open(post_file, "r")
-    info = f.read().splitlines(True)
-    index = 0
-    for line in info[4:-2]:
-        line_float = list(map(tryFloat, line.strip().split()))
-        force_matrix[index,:] = line_float[1:4]
-        moment_matrix[index,:] = line_float[4:7]
-        index += 1
-        
-    plt.figure(1)
-    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,0], label=f"Fx n_elem: {n_elem_chord}")
-    plt.legend()
-    plt.figure(2)
-    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,1], label=f"Fy n_elem: {n_elem_chord}")
-    plt.legend()
-    plt.figure(3)
-    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,2], label=f"Fz n_elem: {n_elem_chord}")
-    plt.legend()
-        
-    plt.figure(4)
-    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,0], label=f"Mx n_elem: {n_elem_chord}")
-    plt.legend()
-    plt.figure(5)
-    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,1], label=f"My n_elem: {n_elem_chord}")
-    plt.legend()
-    plt.figure(6)
-    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,2], label=f"Mz n_elem: {n_elem_chord}")
-    plt.legend()
+#    timesteps = int(dict_post["analysis"]["end_res"])
+#    force_matrix = np.zeros((timesteps,3))
+#    moment_matrix = np.zeros((timesteps,3))
+#    f = open(post_file, "r")
+#    info = f.read().splitlines(True)
+#    index = 0
+#    for line in info[4:-2]:
+#        line_float = list(map(tryFloat, line.strip().split()))
+#        force_matrix[index,:] = line_float[1:4]
+#        moment_matrix[index,:] = line_float[4:7]
+#        index += 1
+#        
+#    plt.figure(1)
+#    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,0], label=f"Fx n_elem: {n_elem_chord}")
+#    plt.legend()
+#    plt.figure(2)
+#    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,1], label=f"Fy n_elem: {n_elem_chord}")
+#    plt.legend()
+#    plt.figure(3)
+#    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,2], label=f"Fz n_elem: {n_elem_chord}")
+#    plt.legend()
+#        
+#    plt.figure(4)
+#    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,0], label=f"Mx n_elem: {n_elem_chord}")
+#    plt.legend()
+#    plt.figure(5)
+#    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,1], label=f"My n_elem: {n_elem_chord}")
+#    plt.legend()
+#    plt.figure(6)
+#    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,2], label=f"Mz n_elem: {n_elem_chord}")
+#    plt.legend()
     
     counter += 1
-    n_elem_chord += 5
+    n_elem_chord += 3
 #counter = 31
 #n_elem_chord = 32
 #force_matrix = np.zeros((counter,3))

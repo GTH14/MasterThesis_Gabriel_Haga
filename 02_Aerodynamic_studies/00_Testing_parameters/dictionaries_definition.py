@@ -21,12 +21,22 @@ mesh_params = {
        "sweeps" : [0, 0, 0, 0],
     #    "anhedral" : [3.14*45/180, 3.14*45/180, 3.14*45/180, 3.14*45/180],
        "anhedral" : [0, 0, 0, 0],
-#       "airfoils_upper" : [[0.243376,0.178466,0.161219,0.180885], 
-#                           [0.243376,0.178466,0.161219,0.180885],
-#                           [0.243376,0.178466,0.161219,0.180885]],
-#       "airfoils_lower" : [[-0.101112,-0.12269,-0.116449,-0.117306], 
-#                           [-0.101112,-0.12269,-0.116449,-0.117306],
-#                           [-0.101112,-0.12269,-0.116449,-0.117306]],
+#       "airfoils_upper" : [[0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433], 
+#                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433],
+#                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433],
+#                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433]],
+#       "airfoils_lower" : [[-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433], 
+#                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
+#                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
+#                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433]],
+#       "airfoils_upper" : [[0.206, 0.2728, 0.2292], 
+#                            [0.206, 0.2728, 0.2292],
+#                            [0.206, 0.2728, 0.2292],
+#                            [0.206, 0.2728, 0.2292]],
+#       "airfoils_lower" : [[-0.1294, -0.0036, -0.0666], 
+#                            [-0.1294, -0.0036, -0.0666],
+#                            [-0.1294, -0.0036, -0.0666],
+#                            [-0.1294, -0.0036, -0.0666]],
        "airfoils_upper" : [[0.244288,0.173541,0.168323,0.165304], 
                            [0.244288,0.173541,0.168323,0.165304],
                            [0.244288,0.173541,0.168323,0.165304],
@@ -35,8 +45,8 @@ mesh_params = {
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306]],
-       "number_points_chord" : 17,
-       "number_points_radial" : 24,
+       "number_points_chord" : 30,
+       "number_points_radial" : 40,
        "total_radius" : 1,
        "radial_section_pos" : [0, 1/3, 2/3, 1],
        "offset_radial" : 0.284
@@ -61,10 +71,9 @@ dict_geo = {"Mesh information" :
              },
              "Trailing edge options" :
              {
-                 "tol_se_wing" : "0.001",
+                 "tol_se_wing" : "0.000001",
                  "inner_product_te:" : "",
                  "proj_te" : "",
-                 "proj_te_dir" : "",
                  "proj_te_dir" : "",
                  "suppress_te" : "",
                  "scale_te" : ""   
@@ -85,10 +94,10 @@ dict_solver =  {
     },
     "time_parameters": {
         "tstart" :  "0.0", #r
-        "tend" : "0.6  ", #r
+        "tend" : "0.008841933", #r
         "timesteps" : "", #r if dt not defined
-        "dt" : "0.006", #r if timesteps not defined
-        "dt_out" : "0.006", #r
+        "dt" : "0.000442", #r if timesteps not defined
+        "dt_out" : "0.000442", #r
         "dt_debug_out" : "",
         "output_start" : "T",
         "output_detailed_geo" : "T"
@@ -113,7 +122,7 @@ dict_solver =  {
         "mu_inf" : ""
     },
     "wake_parameters": {
-        "n_wake_panels" : "5",
+        "n_wake_panels" : "3",
         "n_wake_particles" : "1000000",
         "ndt_update_wake" : "",
         "particles_box_min" : "",
@@ -188,28 +197,28 @@ dict_post = {
         "cutoff_rad" : ""
     },
 # 
-# "analysis" : #r
-#    {
-#        "type" : "viz" , #r
-#        "name" : "visual_pressure_mesh", #r
-#        "start_res" : "1", #r
-#        "end_res" : "102", #r
-#        "step_res" : "1", #r
-#        "format" : "vtk", #r
-#        "variable" : "pressure", #r
-#        "wake" : "T",
-#        "separate_wake" : "",
-#        "average" : "",
-#        "avg_res" : "",
-#        "component" : ""
-#    },
+ "analysis" : #r
+    {
+        "type" : "viz" , #r
+        "name" : "visual_pressure_mesh", #r
+        "start_res" : "1", #r
+        "end_res" : "21", #r
+        "step_res" : "1", #r
+        "format" : "vtk", #r
+        "variable" : "pressure", #r
+        "wake" : "T",
+        "separate_wake" : "",
+        "average" : "",
+        "avg_res" : "",
+        "component" : ""
+    },
 # For integral loads
-"analysis" : #r
+"analysis1" : #r
     {   
         "type" : "integral_loads" , #r
         "name" : "dat_loads_base", #r
         "start_res" : "1", #r
-        "end_res" : "101", #r
+        "end_res" : "21", #r
         "step_res" : "1", #r
         "format" : "dat", #r
         "component" : "blade", #r
@@ -218,17 +227,17 @@ dict_post = {
         "reference_tag" : "0"
     },
      
-"analysis1" : 
-    {
-        "type" : "aeroacoustics",
-        "name" : "dat_acoustic",
-        "start_res" : "1",
-        "end_res" : "101", #r
-        "step_res" : "1", #r
-        "format" : "dat",
-        "component" : "blade"
-    }
+#"analysis1" : 
+#    {
+#        "type" : "aeroacoustics",
+#        "name" : "dat_acoustic",
+#        "start_res" : "1",
+#        "end_res" : "101", #r
+#        "step_res" : "1", #r
+#        "format" : "dat",
+#        "component" : "blade"
+#    }
 }
  
-dict_reference = {"rot_rate" : "10"
+dict_reference = {"rot_rate" : "62.831853"
 }
