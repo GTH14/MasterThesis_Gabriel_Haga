@@ -38,7 +38,7 @@ results_folder = "/home/HT/ge92sos/Results"
 # Runs the loop to get the results for the convergence study first it is for 
 # the radius elements
 # =============================================================================
-while np.min(mesh_params["total_radius"])/n_elem_radius > 0.025:
+while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02:
     # Redefine the number of points chordwise
     mesh_params["number_points_radial"] = n_elem_radius
     # Recalculate the mesh and save the dat files which define it

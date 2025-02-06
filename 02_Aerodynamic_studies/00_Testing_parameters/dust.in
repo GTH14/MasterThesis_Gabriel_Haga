@@ -1,5 +1,5 @@
 ! execution_parameters 
-basename = /home/HT/ge92sos/Results/Test/dust_out/sim 
+basename = /home/HT/ge92sos/Results/Radius3_results/dust_out_9/sim 
 
 ! time_parameters 
 tstart = 0.0 

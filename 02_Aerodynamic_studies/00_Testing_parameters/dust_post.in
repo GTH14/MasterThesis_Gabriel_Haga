@@ -1,11 +1,11 @@
 ! Data name information 
-data_basename = /home/HT/ge92sos/Results/Test/dust_out/sim 
-basename = /home/HT/ge92sos/Results/Test/dust_post_out/post 
+data_basename = /home/HT/ge92sos/Results/Radius3_results/dust_out_9/sim 
+basename = /home/HT/ge92sos/Results/Radius3_results/dust_post_out9/post 
 
 ! Analysis definitions 
 analysis= { 
 type = integral_loads 
-name = dat_loads_base 
+name = dat_loads_base_9 
 start_res = 1 
 end_res = 101 
 step_res = 1 
@@ -18,16 +18,6 @@ reference_tag = 0
 analysis= { 
 type = aeroacoustics 
 name = dat_acoustic 
-start_res = 1 
-end_res = 101 
-step_res = 1 
-format = dat 
-component = blade 
-}
-! Analysis definitions 
-analysis= { 
-type = aeroacoustics 
-name = dat_acoustic_no_wake 
 start_res = 1 
 end_res = 101 
 step_res = 1 
