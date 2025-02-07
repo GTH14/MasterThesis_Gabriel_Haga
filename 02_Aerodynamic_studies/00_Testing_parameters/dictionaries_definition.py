@@ -9,7 +9,7 @@ dict_pre = {
     "Trailing edge options" : 
     {
         "tol_se_wing" : "", 
-        "inner_product_te" : "" 
+        "inner_product_te" : "-0.8" 
     }
  }
 
@@ -45,8 +45,8 @@ mesh_params = {
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306]],
-       "number_points_chord" : 30,
-       "number_points_radial" : 40,
+       "number_points_chord" : 25,
+       "number_points_radial" : 25,
        "total_radius" : 1,
        "radial_section_pos" : [0, 1/3, 2/3, 1],
        "offset_radial" : 0.284
@@ -72,7 +72,7 @@ dict_geo = {"Mesh information" :
              "Trailing edge options" :
              {
                  "tol_se_wing" : "0.000001",
-                 "inner_product_te:" : "",
+                 "inner_product_te:" : "-0.8",
                  "proj_te" : "",
                  "proj_te_dir" : "",
                  "suppress_te" : "",
@@ -94,7 +94,7 @@ dict_solver =  {
     },
     "time_parameters": {
         "tstart" :  "0.0", #r
-        "tend" : "0.008841933", #r
+        "tend" : "0.17683866", #r
         "timesteps" : "", #r if dt not defined
         "dt" : "0.000442", #r if timesteps not defined
         "dt_out" : "0.000442", #r
@@ -202,7 +202,7 @@ dict_post = {
         "type" : "viz" , #r
         "name" : "visual_pressure_mesh", #r
         "start_res" : "1", #r
-        "end_res" : "21", #r
+        "end_res" : "401", #r
         "step_res" : "1", #r
         "format" : "vtk", #r
         "variable" : "pressure", #r
@@ -218,7 +218,7 @@ dict_post = {
         "type" : "integral_loads" , #r
         "name" : "dat_loads_base", #r
         "start_res" : "1", #r
-        "end_res" : "21", #r
+        "end_res" : "401", #r
         "step_res" : "1", #r
         "format" : "dat", #r
         "component" : "blade", #r

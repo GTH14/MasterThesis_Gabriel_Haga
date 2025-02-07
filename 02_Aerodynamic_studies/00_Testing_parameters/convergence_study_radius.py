@@ -27,13 +27,13 @@ def tryFloat(text):
 # Starting parameters
 # Writes the pre and solver input files since they did not change
 # =============================================================================
-n_elem_radius= 10
+n_elem_radius= 15
 counter = 2
 modify_reference("./reference", dict_reference)
 write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
 write_file_inputs("pre", dict_pre)
 
-results_folder = "/home/HT/ge92sos/Results"
+results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies"
 # =============================================================================
 # Runs the loop to get the results for the convergence study first it is for 
 # the radius elements
@@ -44,25 +44,26 @@ while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02:
     # Recalculate the mesh and save the dat files which define it
     mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
     
-    solver_folder = results_folder+"/Radius3_results/dust_out_"+str(counter)
+    solver_folder = results_folder+"/Radius_results/dust_out_"+str(counter)
     if not(os.path.isdir(solver_folder)):
         os.mkdir(solver_folder)
     dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
     write_file_inputs("solver", dict_solver)
 
-    post_folder = results_folder+"/Radius3_results/dust_post_out"+str(counter)
+    post_folder = results_folder+"/Radius_results/dust_post_out"+str(counter)
     if not(os.path.isdir(post_folder)):
         os.mkdir(post_folder)
     
     dict_post["Data name information"]["data_basename"] = solver_folder+"/sim"
     dict_post["Data name information"]["basename"] = post_folder+"/post"
-    dict_post["analysis"]["name"] = "dat_loads_base_"+str(counter)
+    dict_post["analysis"]["name"] = "visual_pressure_mesh"+str(counter)
+    dict_post["analysis1"]["name"] = "dat_loads_base_"+str(counter)
     
     write_file_inputs("post", dict_post)
-#    interface(options = "all") 
+    interface(options = "all") 
     
-    post_file = post_folder+"/post"+"_"+dict_post["analysis"]["name"]+".dat"
-    timesteps = int(dict_post["analysis"]["end_res"])
+    post_file = post_folder+"/post"+"_"+dict_post["analysis1"]["name"]+".dat"
+    timesteps = int(dict_post["analysis1"]["end_res"])
     force_matrix = np.zeros((timesteps,3))
     moment_matrix = np.zeros((timesteps,3))
     f = open(post_file, "r")
