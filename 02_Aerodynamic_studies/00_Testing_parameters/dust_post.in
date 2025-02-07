@@ -1,13 +1,13 @@
 ! Data name information 
-data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/Chord1_results/dust_out/sim 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/Chord1_results/dust_post_out/post 
+data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/Radius_results/dust_out_2/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/Radius_results/dust_post_out2/post 
 
 ! Analysis definitions 
 analysis= { 
 type = viz 
-name = visual_pressure_mesh 
+name = visual_pressure_mesh2 
 start_res = 1 
-end_res = 21 
+end_res = 401 
 step_res = 1 
 format = vtk 
 variable = pressure 
@@ -16,9 +16,9 @@ wake = T
 ! Analysis definitions 
 analysis= { 
 type = viz 
-name = visual_pressure_mesh_no_wake 
+name = visual_pressure_mesh2_no_wake 
 start_res = 1 
-end_res = 21 
+end_res = 401 
 step_res = 1 
 format = vtk 
 variable = pressure 
@@ -28,9 +28,9 @@ wake = F
 ! Analysis definitions 
 analysis= { 
 type = integral_loads 
-name = dat_loads_base 
+name = dat_loads_base_2 
 start_res = 1 
-end_res = 21 
+end_res = 401 
 step_res = 1 
 format = dat 
 component = blade 

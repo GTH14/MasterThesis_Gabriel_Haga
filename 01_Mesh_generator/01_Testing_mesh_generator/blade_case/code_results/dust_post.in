@@ -1,13 +1,13 @@
 ! Data name information 
-data_basename = ./dust_out/sim 
-basename = ./dust_post_out/post 
+data_basename = /home/HT/ge92sos/Results/01_Mesh_generator/Test/dust_out/sim 
+basename = /home/HT/ge92sos/Results/01_Mesh_generator/Test/dust_out_post/post 
 
 ! Analysis definitions 
 analysis= { 
 type = viz 
 name = visual_pressure_mesh 
 start_res = 1 
-end_res = 102 
+end_res = 21 
 step_res = 1 
 format = vtk 
 variable = pressure 
@@ -18,7 +18,7 @@ analysis= {
 type = viz 
 name = visual_pressure_mesh_no_wake 
 start_res = 1 
-end_res = 102 
+end_res = 21 
 step_res = 1 
 format = vtk 
 variable = pressure 
@@ -30,7 +30,7 @@ analysis= {
 type = integral_loads 
 name = dat_loads_base 
 start_res = 1 
-end_res = 102 
+end_res = 21 
 step_res = 1 
 format = dat 
 component = blade 

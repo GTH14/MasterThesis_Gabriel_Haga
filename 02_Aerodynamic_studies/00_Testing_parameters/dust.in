@@ -1,9 +1,9 @@
 ! execution_parameters 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/Chord1_results/dust_out/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/Radius_results/dust_out_2/sim 
 
 ! time_parameters 
 tstart = 0.0 
-tend = 0.008841933 
+tend = 0.17683866 
 dt = 0.000442 
 dt_out = 0.000442 
 output_start = T 

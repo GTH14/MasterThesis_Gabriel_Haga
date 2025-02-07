@@ -1,13 +1,11 @@
 ! execution_parameters 
-basename = ./dust_out/sim 
-basename_debug = ./dust_out/debug_sim 
-debug_level = 3 
+basename = /home/HT/ge92sos/Results/01_Mesh_generator/Test/dust_out/sim 
 
 ! time_parameters 
 tstart = 0.0 
-tend = 0.26   
-dt = 0.0026 
-dt_out = 0.0026 
+tend = 0.04 
+dt = 0.002 
+dt_out = 0.002 
 output_start = T 
 output_detailed_geo = T 
 
@@ -16,23 +14,14 @@ reference_file = reference.in
 geometry_file = blade_input.h5 
 
 ! stream_parameters 
-u_inf = (/0.0, 0.0, 0.0/) 
+u_inf = (/1.0, 0.0, 0.0/) 
 u_ref = 1.0   
-P_inf = 96260.0 
-rho_inf = 1.1518 
-a_inf = 342.029 
-mu_inf = 0.00001827 
 
 ! wake_parameters 
 n_wake_panels = 1 
 n_wake_particles = 1000000 
-particles_box_min = (/-20.0, -20.0, -1.669/) 
-particles_box_max = (/20.0, 20.0, 0.01/) 
 
 ! Fast_multipole_parameters 
-fmm = T 
-
-! box_length_parameters 
 box_length = 20.0 
 n_box = (/2, 2, 2/) 
 octree_origin = (/-20.0, -20.0, -20.0/) 

@@ -4,3 +4,7 @@ geo_file = blade.in
 ref_tag = rotor 
 file_name = blade_input.h5  
 
+! Trailing edge options 
+tol_se_wing = 0.0001 
+inner_product_te = -0.9 
+
