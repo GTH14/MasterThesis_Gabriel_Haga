@@ -3,36 +3,36 @@ from mesh_generator import mesh_generator
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 from auxiliary_functions import create_connectivity_matrix
-mesh_params = {
-        "chords" : [0.1, 0.1, 0.1, 0.1],
-#        "twists" : [0, 0.01, 0.03, 0.05],
-        "twists" : [0*3.14/180, 5*3.14/180, 10*3.14/180, 15*3.14/180],
-        "sweeps" : [0, 0.0, 0, 0],
-        "anhedral" : [0, 0, 0, 0],
-        "airfoils_upper" : [[0.206, 0.2728, 0.2292], 
-                            [0.206, 0.2728, 0.2292],
-                            [0.206, 0.2728, 0.2292],
-                            [0.206, 0.2728, 0.2292]],
-        "airfoils_lower" : [[-0.1294, -0.0036, -0.0666], 
-                            [-0.1294, -0.0036, -0.0666],
-                            [-0.1294, -0.0036, -0.0666],
-                            [-0.1294, -0.0036, -0.0666]],
-        "number_points_chord" : 3,
-        "number_points_radial" : 5,
-        "total_radius" : 1,
-        "radial_section_pos" : [0, 1/3, 2/3, 1],
-        "offset_radial" : 0.284
-        }
-mesh_res, mesh_res_grid_format = mesh_generator(mesh_params)
+#mesh_params = {
+#        "chords" : [0.1, 0.1, 0.1, 0.1],
+##        "twists" : [0, 0.01, 0.03, 0.05],
+#        "twists" : [0*3.14/180, 5*3.14/180, 10*3.14/180, 15*3.14/180],
+#        "sweeps" : [0, 0.0, 0, 0],
+#        "anhedral" : [0, 0, 0, 0],
+#        "airfoils_upper" : [[0.206, 0.2728, 0.2292], 
+#                            [0.206, 0.2728, 0.2292],
+#                            [0.206, 0.2728, 0.2292],
+#                            [0.206, 0.2728, 0.2292]],
+#        "airfoils_lower" : [[-0.1294, -0.0036, -0.0666], 
+#                            [-0.1294, -0.0036, -0.0666],
+#                            [-0.1294, -0.0036, -0.0666],
+#                            [-0.1294, -0.0036, -0.0666]],
+#        "number_points_chord" : 3,
+#        "number_points_radial" : 5,
+#        "total_radius" : 1,
+#        "radial_section_pos" : [0, 1/3, 2/3, 1],
+#        "offset_radial" : 0.284
+#        }
+#mesh_res, mesh_res_grid_format = mesh_generator(mesh_params)
+##
+#connectivty_matrix = create_connectivity_matrix(mesh_params["number_points_chord"],
+#                                                mesh_params["number_points_radial"])
 #
-connectivty_matrix = create_connectivity_matrix(mesh_params["number_points_chord"],
-                                                mesh_params["number_points_radial"])
-
-
-ax = plt.figure().add_subplot(projection='3d')
-ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
+#
+#ax = plt.figure().add_subplot(projection='3d')
+#ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
 #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
-ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
+#ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
 
 def mesh_files(params, name_file):
 # =============================================================================
@@ -59,6 +59,6 @@ def mesh_files(params, name_file):
     #ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     
-    np.savetxt(f"{name_file}rr.dat", mesh_res, fmt=['%.3f', '%.3f', '%.3f'])
+    np.savetxt(f"{name_file}rr.dat", mesh_res, fmt=['%.9f', '%.9f', '%.9f'])
     np.savetxt(f"{name_file}ee.dat", connectivty_matrix, fmt=['%d', '%d', '%d', '%d'])
     return mesh_res, mesh_res_grid_format, connectivty_matrix

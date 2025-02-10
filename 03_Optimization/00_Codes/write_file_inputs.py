@@ -134,17 +134,25 @@ def add_user_variables(user_var, dict_pre, dict_solver, dict_post, dict_ref):
 # =============================================================================
 #     Part to configure the dict_solver
 # =============================================================================
-    dict_solver["u_inf"] = user_var["u_inf"] 
-    dict_solver["P_inf"] = user_var["P_inf"]
-    dict_solver["a_inf"] = user_var["a_inf"]
-    dict_solver["mu_inf"] = user_var["mu_inf"]
-    dict_solver["rho_inf"] = user_var["rho_inf"]
-    dict_solver["basename"] = user_var["results_dir_solver"]
+    dict_solver["stream_parameters"]["u_inf"] = user_var["u_inf"] 
+    dict_solver["stream_parameters"]["P_inf"] = user_var["P_inf"]
+    dict_solver["stream_parameters"]["a_inf"] = user_var["a_inf"]
+    dict_solver["stream_parameters"]["mu_inf"] = user_var["mu_inf"]
+    dict_solver["stream_parameters"]["rho_inf"] = user_var["rho_inf"]
+    
+    dict_solver["time_parameters"]["dt"] = str(user_var["dt_timestep"])
+    dict_solver["time_parameters"]["tend"] = str(user_var["simulation_time"])
+    
+    
+    dict_solver["execution_parameters"]["basename"] = user_var["results_dir_solver"]
 # =============================================================================
 #     Part to configure the dict_post
 # =============================================================================
     dict_post["data_basename"] = user_var["results_dir_solver"]
     dict_post["basename"] = user_var["results_dir_post"]
+    dict_post["analysis_loads"]["name"] = user_var["loads_dat_file_name"]
+    dict_post["analysis_loads"]["end_res"] = str(int(user_var["simulation_time"]/user_var["dt_timestep"])+1)
+    
 # =============================================================================
 #     Part to calculate the axis inclined to use and configure the reference
 # =============================================================================

@@ -38,7 +38,7 @@ results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies"
 # Runs the loop to get the results for the convergence study first it is for 
 # the radius elements
 # =============================================================================
-while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02:
+while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02  :
     # Redefine the number of points chordwise
     mesh_params["number_points_radial"] = n_elem_radius
     # Recalculate the mesh and save the dat files which define it
@@ -60,7 +60,7 @@ while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02:
     dict_post["analysis1"]["name"] = "dat_loads_base_"+str(counter)
     
     write_file_inputs("post", dict_post)
-    interface(options = "all") 
+#    interface(options = "all") 
     
     post_file = post_folder+"/post"+"_"+dict_post["analysis1"]["name"]+".dat"
     timesteps = int(dict_post["analysis1"]["end_res"])
@@ -76,23 +76,23 @@ while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02:
         index += 1
         
     plt.figure(1)
-    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,0], label=f"Fx n_elem: {n_elem_radius}")
+    plt.plot(np.arange(11,timesteps+1, 1), force_matrix[10:,0], label=f"Fx n_elem: {n_elem_radius}")
     plt.legend()
     plt.figure(2)
-    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,1], label=f"Fy n_elem: {n_elem_radius}")
+    plt.plot(np.arange(11,timesteps+1, 1), force_matrix[10:,1], label=f"Fy n_elem: {n_elem_radius}")
     plt.legend()
     plt.figure(3)
-    plt.plot(np.arange(1,timesteps+1, 1), force_matrix[:,2], label=f"Fz n_elem: {n_elem_radius}")
+    plt.plot(np.arange(11,timesteps+1, 1), force_matrix[10:,2], label=f"Fz n_elem: {n_elem_radius}")
     plt.legend()
         
     plt.figure(4)
-    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,0], label=f"Mx n_elem: {n_elem_radius}")
+    plt.plot(np.arange(11,timesteps+1, 1), moment_matrix[10:,0], label=f"Mx n_elem: {n_elem_radius}")
     plt.legend()
     plt.figure(5)
-    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,1], label=f"My n_elem: {n_elem_radius}")
+    plt.plot(np.arange(11,timesteps+1, 1), moment_matrix[10:,1], label=f"My n_elem: {n_elem_radius}")
     plt.legend()
     plt.figure(6)
-    plt.plot(np.arange(1,timesteps+1, 1), moment_matrix[:,2], label=f"Mz n_elem: {n_elem_radius}")
+    plt.plot(np.arange(11,timesteps+1, 1), moment_matrix[10:,2], label=f"Mz n_elem: {n_elem_radius}")
     plt.legend()
     
     counter += 1

@@ -1,5 +1,5 @@
 import numpy as np
-#from scipy.signal import periodogram
+from scipy.signal import find_peaks
 from scipy.signal import welch as periodogram
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
@@ -48,12 +48,14 @@ def tryFloat(text):
 # =============================================================================
 #  Vibration analysis development
 # =============================================================================
-file_path = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/Chord_results/dust_post_out2/post_dat_loads_base_2.dat"
+file_path = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/Chord_results/dust_post_out6/post_dat_loads_base_6.dat"
 data = open(file_path, 'r')
 data = data.read().splitlines(True)
 loads = np.zeros((len(data[50:-50]), 6))    
 t0 = list(map(tryFloat, data[4].strip().split()))[0]
 t1 = list(map(tryFloat, data[5].strip().split()))[0]
+
+time_list = np.arange(list(map(tryFloat, data[50].strip().split()))[0], list(map(tryFloat, data[-50].strip().split()))[0], t1-t0)
 fs = 1/(t1-t0)
 for index, line in enumerate(data[50:-50]):
     line_float = list(map(tryFloat, line.strip().split()))
@@ -67,32 +69,36 @@ frequencies_my, PSD_my = periodogram(loads[:, 4], fs, nfft = 2000)
 frequencies_mz, PSD_mz = periodogram(loads[:, 5], fs, nfft = 2000)
 
 #plt.figure(1)
-#plt.plot(frequencies_fx, PSD_fx)
+#plt.plot(time_list, loads[:, 0])
 #plt.figure(2)
-#plt.plot(frequencies_fy, PSD_fy)
+#plt.plot(time_list, loads[:, 1])
 #plt.figure(3)
-#plt.plot(frequencies_fz, PSD_fz)
+#plt.plot(time_list, loads[:, 2])
 #plt.figure(4)
-#plt.plot(frequencies_mx, PSD_mx)
+#plt.plot(time_list, loads[:, 3])
 #plt.figure(5)
-#plt.plot(frequencies_my, PSD_my)
+#plt.plot(time_list, loads[:, 4])
 #plt.figure(6)
-#plt.plot(frequencies_mz, PSD_mz)
+#plt.plot(time_list, loads[:, 5])
 
 
-peak_fz = max(PSD_fz)
-peak_mz = max(PSD_mz)
+#peak_fz = max(PSD_fz)
+#peak_mz = max(PSD_mz)
 #peak_fz = np.sort(PSD_fz)[-2::]
 #peak_mz = np.sort(PSD_mz)[-2::]
-peak_frequency_fz = frequencies_fz[np.where(PSD_fz == peak_fz)[0][0]]
-peak_frequency_mz = frequencies_mz[np.where(PSD_mz == peak_mz)[0][0]]
+index_peak_fz = find_peaks(PSD_fz)[0][0:9]
+peak_fz = PSD_fz[index_peak_fz]
+peak_frequency_fz1 = frequencies_fz[index_peak_fz]
+index_peak_mz = find_peaks(PSD_mz)[0][0:9]
+peak_mz = PSD_mz[index_peak_mz]
+peak_frequency_mz1 = frequencies_mz[index_peak_mz]
 #peak_frequency_fz1 = frequencies_fz[np.where(PSD_fz == peak_fz[1])[0][0]]
 #peak_frequency_mz1 = frequencies_mz[np.where(PSD_mz == peak_mz[1])[0][0]]
 
 # =============================================================================
 #  Vibration analysis development 1
 # =============================================================================
-file_path = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/Chord_results/dust_post_out3/post_dat_loads_base_3.dat"
+file_path = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/Chord_results/dust_post_out5/post_dat_loads_base_5.dat"
 data = open(file_path, 'r')
 data = data.read().splitlines(True)
 loads3 = np.zeros((len(data[50:-50]), 6))
@@ -111,29 +117,35 @@ frequencies_mx3, PSD_mx3 = periodogram(loads3[:, 3], fs, nfft = 2000)
 frequencies_my3, PSD_my3 = periodogram(loads3[:, 4], fs, nfft = 2000)
 frequencies_mz3, PSD_mz3 = periodogram(loads3[:, 5], fs, nfft = 2000)
 
-plt.figure(1)
+plt.figure(1+6)
 plt.plot(frequencies_fx, PSD_fx)
 plt.plot(frequencies_fx3, PSD_fx3)
-plt.figure(2)
+plt.figure(2+6)
 plt.plot(frequencies_fy, PSD_fy)
 plt.plot(frequencies_fy3, PSD_fy3)
-plt.figure(3)
+plt.figure(3+6)
 plt.plot(frequencies_fz, PSD_fz)
 plt.plot(frequencies_fz3, PSD_fz3)
-plt.figure(4)
+plt.figure(4+6)
 plt.plot(frequencies_mx, PSD_mx)
 plt.plot(frequencies_mx3, PSD_mx3)
-plt.figure(5)
+plt.figure(5+6)
 plt.plot(frequencies_my, PSD_my)
 plt.plot(frequencies_my3, PSD_my3)
-plt.figure(6)
+plt.figure(6+6)
 plt.plot(frequencies_mz, PSD_mz)
 plt.plot(frequencies_mz3, PSD_mz3)
 
 
-peak_fz3 = max(PSD_fz3)
-peak_mz3 = max(PSD_mz3)
+index_peak_fz3 = find_peaks(PSD_fz3)[0][0:9]
+peak_fz3 = PSD_fz[index_peak_fz3]
+peak_frequency_fz3 = frequencies_fz3[index_peak_fz3]
+index_peak_mz3 = find_peaks(PSD_mz3)[0][0:9]
+peak_mz3 = PSD_mz3[index_peak_mz3]
+peak_frequency_mz3 = frequencies_mz3[index_peak_mz3]
+#peak_fz3 = max(PSD_fz3)
+#peak_mz3 = max(PSD_mz3)
 #peak_fz = np.sort(PSD_fz)[-2::]
 #peak_mz = np.sort(PSD_mz)[-2::]
-peak_frequency_fz3 = frequencies_fz[np.where(PSD_fz3 == peak_fz3)[0][0]]
-peak_frequency_mz3 = frequencies_mz[np.where(PSD_mz3 == peak_mz3)[0][0]]
+#peak_frequency_fz3 = frequencies_fz[np.where(PSD_fz3 == peak_fz3)[0][0]]
+#peak_frequency_mz3 = frequencies_mz[np.where(PSD_mz3 == peak_mz3)[0][0]]

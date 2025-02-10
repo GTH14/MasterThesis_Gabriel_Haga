@@ -46,7 +46,7 @@ mesh_params = {
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306]],
        "number_points_chord" : 25,
-       "number_points_radial" : 25,
+       "number_points_radial" : 30,
        "total_radius" : 1,
        "radial_section_pos" : [0, 1/3, 2/3, 1],
        "offset_radial" : 0.284
@@ -71,7 +71,7 @@ dict_geo = {"Mesh information" :
              },
              "Trailing edge options" :
              {
-                 "tol_se_wing" : "0.000001",
+                 "tol_se_wing" : "0.00001",
                  "inner_product_te:" : "-0.8",
                  "proj_te" : "",
                  "proj_te_dir" : "",
@@ -94,10 +94,10 @@ dict_solver =  {
     },
     "time_parameters": {
         "tstart" :  "0.0", #r
-        "tend" : "0.17683866", #r
+        "tend" : "1.6", #r
         "timesteps" : "", #r if dt not defined
-        "dt" : "0.000442", #r if timesteps not defined
-        "dt_out" : "0.000442", #r
+        "dt" : "0.0002778", #r if timesteps not defined
+        "dt_out" : "0.0002778", #r
         "dt_debug_out" : "",
         "output_start" : "T",
         "output_detailed_geo" : "T"
@@ -114,15 +114,15 @@ dict_solver =  {
         "geometry_file" : "blade_input.h5"
     },
     "stream_parameters": {
-        "u_inf" : "(/0, 0.0, 0.0/)",
-        "u_ref" : "1.0  ",
+        "u_inf" : "(/57, 0.0, 0.0/)",
+        "u_ref" : "",
         "P_inf" : "",
         "rho_inf" : "",
         "a_inf" : "",
         "mu_inf" : ""
     },
     "wake_parameters": {
-        "n_wake_panels" : "3",
+        "n_wake_panels" : "5",
         "n_wake_particles" : "1000000",
         "ndt_update_wake" : "",
         "particles_box_min" : "",
@@ -155,12 +155,12 @@ dict_solver =  {
         "penetration_avoidance_check_radius" : "",
         "penetration_avoidance_element_radius" : "",
         "divergence_filtering" : "",
+        "viscosity_effects" : "",
         "filter_time_scale" : ""
     },
     "Fast_multipole_parameters": {
         "fmm" : "T",
         "fmm_panels" : "",
-        "viscosity_effects" : "",
         "particles_redistribution" : "",
         "particles_redistribution_ratio" : "",
         "octree_level_solid" : "",
@@ -202,7 +202,7 @@ dict_post = {
         "type" : "viz" , #r
         "name" : "visual_pressure_mesh", #r
         "start_res" : "1", #r
-        "end_res" : "401", #r
+        "end_res" : "5760 ", #r
         "step_res" : "1", #r
         "format" : "vtk", #r
         "variable" : "pressure", #r
@@ -218,7 +218,7 @@ dict_post = {
         "type" : "integral_loads" , #r
         "name" : "dat_loads_base", #r
         "start_res" : "1", #r
-        "end_res" : "401", #r
+        "end_res" : "5760", #r
         "step_res" : "1", #r
         "format" : "dat", #r
         "component" : "blade", #r

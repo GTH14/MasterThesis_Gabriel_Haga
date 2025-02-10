@@ -5,6 +5,6 @@ el_type = p
 ! Mesh symmetry options 
 ! Mesh mirror options 
 ! Trailing edge options 
-tol_se_wing = 0.000001 
+tol_se_wing = 0.00001 
 inner_product_te: = -0.8 
 ! Additional options 

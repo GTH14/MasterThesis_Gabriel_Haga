@@ -33,7 +33,7 @@ modify_reference("./reference", dict_reference)
 write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
 write_file_inputs("pre", dict_pre)
 mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
-results_folder = "/home/HT/ge92sos/Results"
+results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies"
 # =============================================================================
 # Runs the loop to get the results for the convergence study first it is for 
 # the radius elements
