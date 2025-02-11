@@ -61,12 +61,18 @@ for index, line in enumerate(data[50:-50]):
     line_float = list(map(tryFloat, line.strip().split()))
     loads[index, :] = line_float[1:7]
 
-frequencies_fx, PSD_fx = periodogram(loads[:, 0], fs, nfft = 2000)
-frequencies_fy, PSD_fy = periodogram(loads[:, 1], fs, nfft = 2000)
-frequencies_fz, PSD_fz = periodogram(loads[:, 2], fs, nfft = 2000)
-frequencies_mx, PSD_mx = periodogram(loads[:, 3], fs, nfft = 2000)
-frequencies_my, PSD_my = periodogram(loads[:, 4], fs, nfft = 2000)
-frequencies_mz, PSD_mz = periodogram(loads[:, 5], fs, nfft = 2000)
+frequencies_fx, PSD_fx = periodogram(loads[:, 0] - np.linspace(loads[0, 0], 
+                                     loads[-1, 0], len(loads[:, 0])), fs, nfft = 2000)
+frequencies_fy, PSD_fy = periodogram(loads[:, 1] - np.linspace(loads[0, 1], 
+                                     loads[-1, 1], len(loads[:, 1])) , fs, nfft = 2000)
+frequencies_fz, PSD_fz = periodogram(loads[:, 2] - np.linspace(loads[0, 2], 
+                                     loads[-1, 2], len(loads[:, 0])), fs, nfft = 2000)
+frequencies_mx, PSD_mx = periodogram(loads[:, 3] - np.linspace(loads[0, 3],
+                                     loads[-1, 3], len(loads[:, 0])), fs, nfft = 2000)
+frequencies_my, PSD_my = periodogram(loads[:, 4] - np.linspace(loads[0, 4], 
+                                     loads[-1, 4], len(loads[:, 4])), fs, nfft = 2000)
+frequencies_mz, PSD_mz = periodogram(loads[:, 5] - np.linspace(loads[0, 5], 
+                                     loads[-1, 5], len(loads[:, 0])), fs, nfft = 2000)
 
 #plt.figure(1)
 #plt.plot(time_list, loads[:, 0])
@@ -110,12 +116,12 @@ for index, line in enumerate(data[50:-50]):
     loads3[index, :] = line_float[1:7]
 
 
-frequencies_fx3, PSD_fx3 = periodogram(loads3[:, 0], fs, nfft = 2000)
-frequencies_fy3, PSD_fy3 = periodogram(loads3[:, 1], fs, nfft = 2000)
-frequencies_fz3, PSD_fz3 = periodogram(loads3[:, 2], fs, nfft = 2000)
-frequencies_mx3, PSD_mx3 = periodogram(loads3[:, 3], fs, nfft = 2000)
-frequencies_my3, PSD_my3 = periodogram(loads3[:, 4], fs, nfft = 2000)
-frequencies_mz3, PSD_mz3 = periodogram(loads3[:, 5], fs, nfft = 2000)
+frequencies_fx3, PSD_fx3 = periodogram(loads3[:, 0], fs)
+frequencies_fy3, PSD_fy3 = periodogram(loads3[:, 1], fs)
+frequencies_fz3, PSD_fz3 = periodogram(loads3[:, 2], fs)
+frequencies_mx3, PSD_mx3 = periodogram(loads3[:, 3], fs)
+frequencies_my3, PSD_my3 = periodogram(loads3[:, 4], fs)
+frequencies_mz3, PSD_mz3 = periodogram(loads3[:, 5], fs)
 
 plt.figure(1+6)
 plt.plot(frequencies_fx, PSD_fx)

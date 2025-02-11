@@ -18,7 +18,7 @@ mesh_params = {
 
        "twists" : [0*3.14/180, 5*3.14/180, 10*3.14/180, 15*3.14/180],
     #    "twists" : [0, 30*3.14/180, 60*3.14/180, 90*3.14/180],
-       "sweeps" : [0, 0, 0, 0],
+       "sweeps" : [0, 0.02, 0.04, 0.06],
     #    "anhedral" : [3.14*45/180, 3.14*45/180, 3.14*45/180, 3.14*45/180],
        "anhedral" : [0, 0, 0, 0],
 #       "airfoils_upper" : [[0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433], 
@@ -94,7 +94,7 @@ dict_solver =  {
     },
     "time_parameters": {
         "tstart" :  "0.0", #r
-        "tend" : "1.6", #r
+        "tend" : "0.2", #r
         "timesteps" : "", #r if dt not defined
         "dt" : "0.0002778", #r if timesteps not defined
         "dt_out" : "0.0002778", #r
@@ -114,7 +114,7 @@ dict_solver =  {
         "geometry_file" : "blade_input.h5"
     },
     "stream_parameters": {
-        "u_inf" : "(/57, 0.0, 0.0/)",
+        "u_inf" : "(/0.0, 57, 0.0/)",
         "u_ref" : "",
         "P_inf" : "",
         "rho_inf" : "",
@@ -122,7 +122,7 @@ dict_solver =  {
         "mu_inf" : ""
     },
     "wake_parameters": {
-        "n_wake_panels" : "5",
+        "n_wake_panels" : "1",
         "n_wake_particles" : "1000000",
         "ndt_update_wake" : "",
         "particles_box_min" : "",
@@ -202,7 +202,7 @@ dict_post = {
         "type" : "viz" , #r
         "name" : "visual_pressure_mesh", #r
         "start_res" : "1", #r
-        "end_res" : "5760 ", #r
+        "end_res" : "721 ", #r1
         "step_res" : "1", #r
         "format" : "vtk", #r
         "variable" : "pressure", #r
@@ -218,7 +218,7 @@ dict_post = {
         "type" : "integral_loads" , #r
         "name" : "dat_loads_base", #r
         "start_res" : "1", #r
-        "end_res" : "5760", #r
+        "end_res" : "721", #r
         "step_res" : "1", #r
         "format" : "dat", #r
         "component" : "blade", #r
@@ -239,5 +239,6 @@ dict_post = {
 #    }
 }
  
-dict_reference = {"rot_rate" : "62.831853"
+dict_reference = {"rot_rate" : "62.831853",
+                  "rot_axis" : "(/0, 0.17364818, 0.98480775/)"
 }

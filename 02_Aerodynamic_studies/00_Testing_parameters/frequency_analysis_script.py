@@ -37,7 +37,7 @@ modify_reference("./reference", dict_reference)
 write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
 write_file_inputs("pre", dict_pre)
 
-results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/01_Frequency_analysis"
+results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/00_Forward_flight"
 # =============================================================================
 # Runs the loop to get the results for the convergence study first it is for 
 # the chord elements
@@ -62,12 +62,13 @@ dict_post["Data name information"]["basename"] = post_folder+"/post"
 dict_post["analysis"]["name"] = "visual_pressure_mesh"
 dict_post["analysis1"]["name"] = "dat_loads_base"
 write_file_inputs("post", dict_post)
-interface(options = "all") 
+interface(options = "all", pc_id="ht505") 
 
 post_file = post_folder+"/post"+"_"+dict_post["analysis1"]["name"]+".dat"
-#timesteps = int(dict_post["analysis"]["end_res"])
-#force_matrix = np.zeros((timesteps,3))
-#moment_matrix = np.zeros((timesteps,3))
+
+timesteps = int(dict_post["analysis"]["end_res"])
+force_matrix = np.zeros((timesteps,3))
+moment_matrix = np.zeros((timesteps,3))
 data = open(post_file, 'r')
 data = data.read().splitlines(True)
 loads = np.zeros((len(data[50:-50]), 6))    

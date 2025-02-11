@@ -1,13 +1,13 @@
 ! Data name information 
-data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/01_Frequency_analysis/dust_out/sim 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/01_Frequency_analysis/dust_post_out/post 
+data_basename = /home/HT/ge92sos/Results/03_Testing_htcuda180/dust_out/sim 
+basename = /home/HT/ge92sos/Results/03_Testing_htcuda180/dust_post_out/post 
 
 ! Analysis definitions 
 analysis= { 
 type = viz 
 name = visual_pressure_mesh 
 start_res = 1 
-end_res = 5760  
+end_res = 721  
 step_res = 1 
 format = vtk 
 variable = pressure 
@@ -18,7 +18,7 @@ analysis= {
 type = viz 
 name = visual_pressure_mesh_no_wake 
 start_res = 1 
-end_res = 5760  
+end_res = 721  
 step_res = 1 
 format = vtk 
 variable = pressure 
@@ -30,7 +30,7 @@ analysis= {
 type = integral_loads 
 name = dat_loads_base 
 start_res = 1 
-end_res = 5760 
+end_res = 721 
 step_res = 1 
 format = dat 
 component = blade 

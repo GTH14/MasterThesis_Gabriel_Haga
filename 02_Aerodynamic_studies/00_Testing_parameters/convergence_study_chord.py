@@ -1,6 +1,7 @@
 import os
 import numpy as np
 from matplotlib import pyplot as plt
+from time import time 
 #from mpl_toolkits.mplot3d import axes3d
 run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/00_Testing_parameters'
 current_dir = os.getcwd()
@@ -32,10 +33,12 @@ def tryFloat(text):
 # Writes the pre and solver input files since they did not change
 # =============================================================================
 n_elem_chord = 24
-counter = 3
+n_elem_chord0 = n_elem_chord
+counter = 1
 modify_reference("./reference", dict_reference)
 write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
 write_file_inputs("pre", dict_pre)
+runtime_sim = []
 
 results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies"
 type_results = "Chord"
@@ -43,7 +46,7 @@ type_results = "Chord"
 # Runs the loop to get the results for the convergence study first it is for 
 # the chord elements
 # =============================================================================
-while np.min(mesh_params["chords"])/(n_elem_chord) > 0.008:
+while np.min(mesh_params["chords"])/(n_elem_chord) > 0.005:
 #while counter < 3:
     # Redefine the number of points chordwise
     mesh_params["number_points_chord"] = n_elem_chord
@@ -65,7 +68,12 @@ while np.min(mesh_params["chords"])/(n_elem_chord) > 0.008:
     dict_post["analysis"]["name"] = "visual_pressure_mesh"+str(counter)
     dict_post["analysis1"]["name"] = "dat_loads_base_"+str(counter)
     write_file_inputs("post", dict_post)
-#    interface(options = "all") 
+    
+    t0 = time()
+    interface(options = "all") 
+    t1 = time()
+    
+    runtime_sim.append()
     
     post_file = post_folder+"/post"+"_"+dict_post["analysis1"]["name"]+".dat"
     timesteps = int(dict_post["analysis"]["end_res"])
@@ -102,33 +110,6 @@ while np.min(mesh_params["chords"])/(n_elem_chord) > 0.008:
     
     counter += 1
     n_elem_chord += 4
-#counter = 31
-#n_elem_chord = 32
-#force_matrix = np.zeros((counter,3))
-#moment_matrix = np.zeros((counter,3))
-#
-#for index in range(1,counter+1):
-#    post_file = "/home/HT/ge92sos/Results/dust_post_out"+str(index)+"/post_dat_loads_base_"+str(index)+".dat"
-#    f = open(post_file, "r")
-#    info = f.read().splitlines(True)
-#    last_line = info[-2]
-#    last_line_float = list(map(tryFloat, last_line.strip().split()))
-#    force_matrix[index-1, :] = last_line_float[1:4]
-#    moment_matrix[index-1, :] = last_line_float[4:7]
-    
-#plt.figure(1)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), force_matrix[:,0])
-#plt.figure(2)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), force_matrix[:,1])
-#plt.figure(3)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), force_matrix[:,2])
-#    
-#plt.figure(4)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), moment_matrix[:,0])
-#plt.figure(5)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), moment_matrix[:,1])
-#plt.figure(6)
-#plt.plot(np.arange(2,n_elem_chord+1, 1), moment_matrix[:,2])
-#
-#plt.savefig()
-#plt.show(False)  
+
+plt.figure(7)
+plt.plot(np.arange(n_elem_chord0, n_elem_chord, 4), runtime_sim)

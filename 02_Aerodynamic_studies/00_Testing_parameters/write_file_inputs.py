@@ -3,7 +3,7 @@
 import re
 import subprocess
 
-def interface(options):
+def interface(options, pc_id):
 # =============================================================================
 #      interface() function runs the executables of DUST using the subprocess library after the input file creation
 #      inputs:
@@ -11,15 +11,23 @@ def interface(options):
 #         Defines which executables should be run
 #      outputs: files with the solver and post-processing executables
 # =============================================================================
-  
-    dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
-    dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
-    dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+    if pc_id == "ht505":
+        dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
+        dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
+        dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+        parallel = ""
+    elif pc_id == "htcuda150":
+        dust_pre="/home/HT/ge92sos/dust/build/bin/dust_pre"
+        dust="/home/HT/ge92sos/dust/build/bin/dust"
+        dust_post="/home/HT/ge92sos/dust/build/bin/dust_post"
+        parallel = ["export", "OMP_NUM_THREADS=10"]
 #    dust_pre = "dust_pre"
 #    dust = "dust"
 #    dust_post = "dust_post"
     if options == "all":
         subprocess.run(dust_pre)
+#        subprocess.run(parallel)
+#        subprocess.run(parallel)
         subprocess.run(dust)
         subprocess.run(dust_post)
     elif options == "pre":
