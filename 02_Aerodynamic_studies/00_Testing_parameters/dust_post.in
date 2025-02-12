@@ -1,11 +1,11 @@
 ! Data name information 
-data_basename = /home/HT/ge92sos/Results/03_Testing_htcuda180/dust_out/sim 
-basename = /home/HT/ge92sos/Results/03_Testing_htcuda180/dust_post_out/post 
+data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/00_Forward_flight/01_Compare_box_particles/dust_out_10/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/00_Forward_flight/01_Compare_box_particles/dust_post_out10/post 
 
 ! Analysis definitions 
 analysis= { 
 type = viz 
-name = visual_pressure_mesh 
+name = visual_pressure_mesh10 
 start_res = 1 
 end_res = 721  
 step_res = 1 
@@ -16,7 +16,7 @@ wake = T
 ! Analysis definitions 
 analysis= { 
 type = viz 
-name = visual_pressure_mesh_no_wake 
+name = visual_pressure_mesh10_no_wake 
 start_res = 1 
 end_res = 721  
 step_res = 1 
@@ -28,7 +28,7 @@ wake = F
 ! Analysis definitions 
 analysis= { 
 type = integral_loads 
-name = dat_loads_base 
+name = dat_loads_base_10 
 start_res = 1 
 end_res = 721 
 step_res = 1 

@@ -29,6 +29,7 @@ user_defined = {
         "dt_timestep" : 0.0002778,
         "simulation_time" : 1.6,
         "loads_dat_file_name" : "post_dat_loads",
+        "n_harmonic" : 2,
         "results_dir_solver" : os.path.join("/home/HT/ge92sos/Results/03_Optimization/solver_", starting_time),
         "results_dir_post" : os.path.join("/home/HT/ge92sos/Results/03_Optimization/post_", starting_time),
         "results_dir_optimization" : os.path.join("/home/HT/ge92sos/Results/03_Optimization/optimization_results", starting_time)
@@ -56,6 +57,12 @@ dict_pre, dict_solver, dict_post, dict_reference = add_user_variables(
         user_defined, dict_pre, dict_solver, dict_post, dict_reference)
 
 def calculate_outputs(params):
+    n_blades = user_defined["n_blades"]
+    n_harmonic = user_defined["n_harmonic"]
+    
+    for index in range(n_harmonic):
+        
+    
     mesh_files(params, dict_geo["Mesh information"]["mesh_file"])
 
     modify_reference("./reference", dict_reference)
@@ -63,13 +70,9 @@ def calculate_outputs(params):
     write_file_inputs("pre", dict_pre)
     write_file_inputs("solver", dict_solver)
     write_file_inputs("post", dict_post)
-    try:
-        interface(options = "pre")
-    except:
-        thrust = -1
-        vibrational_energy = 1
-    return thrust, vibrational_energy
-
+    interface(option = "all", pc_id = "htcuda150")
+    path_results = user_defined["results_dir_post"]
+    
 
 class Blade(om.ExplicitComponent):
     
@@ -109,9 +112,7 @@ class Blade(om.ExplicitComponent):
 #        self.add_output("FoM", value = 0)
         
     def compute(self, inputs, outputs):        
-# =============================================================================
-#         Mesh parameters
-# =============================================================================
+
         airfoil_upper = []
         airfoil_lower = []
         chord_coeffs = []

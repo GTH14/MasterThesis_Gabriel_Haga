@@ -3,10 +3,10 @@ import numpy as np
 from matplotlib import pyplot as plt
 from time import time 
 #from mpl_toolkits.mplot3d import axes3d
-run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/00_Testing_parameters'
-current_dir = os.getcwd()
-if current_dir != run_dir:
-    os.chdir(run_dir)
+#run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/00_Testing_parameters'
+#current_dir = os.getcwd()
+#if current_dir != run_dir:
+#    os.chdir(run_dir)
         
 from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
 from dictionaries_definition_box import dict_pre, dict_solver, dict_post, dict_reference, mesh_params, dict_geo
@@ -53,7 +53,7 @@ while box_scale > 1.5:
     # Redefine the number of points chordwise
     # Recalculate the mesh and save the dat files which define it
     
-    solver_folder = results_folder+"/01_Compare_box_paricles/dust_out_"+str(counter)
+    solver_folder = results_folder+"/01_Compare_box_particles/dust_out_"+str(counter)
     if not(os.path.isdir(solver_folder)):
         os.mkdir(solver_folder)
     dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
@@ -63,7 +63,7 @@ while box_scale > 1.5:
     
     write_file_inputs("solver", dict_solver)
     
-    post_folder = results_folder+"/01_Compare_box_paricles/dust_post_out"+str(counter)
+    post_folder = results_folder+"/01_Compare_box_particles/dust_post_out"+str(counter)
     if not(os.path.isdir(post_folder)):
         os.mkdir(post_folder)
     

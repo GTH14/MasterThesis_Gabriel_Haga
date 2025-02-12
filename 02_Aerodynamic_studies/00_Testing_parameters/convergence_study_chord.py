@@ -32,15 +32,15 @@ def tryFloat(text):
 # Starting parameters
 # Writes the pre and solver input files since they did not change
 # =============================================================================
-n_elem_chord = 24
+n_elem_chord = 28
 n_elem_chord0 = n_elem_chord
-counter = 1
-modify_reference("./reference", dict_reference)
-write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
-write_file_inputs("pre", dict_pre)
-runtime_sim = []
+counter = 3
+#modify_reference("./reference", dict_reference)
+#write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
+#write_file_inputs("pre", dict_pre)
+#runtime_sim = []
 
-results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies"
+results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies"
 type_results = "Chord"
 # =============================================================================
 # Runs the loop to get the results for the convergence study first it is for 
@@ -57,7 +57,7 @@ while np.min(mesh_params["chords"])/(n_elem_chord) > 0.005:
     if not(os.path.isdir(solver_folder)):
         os.mkdir(solver_folder)
     dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
-    write_file_inputs("solver", dict_solver)
+#    write_file_inputs("solver", dict_solver)
 
     post_folder = results_folder+"/Chord_results/dust_post_out"+str(counter)
     if not(os.path.isdir(post_folder)):
@@ -67,13 +67,13 @@ while np.min(mesh_params["chords"])/(n_elem_chord) > 0.005:
     dict_post["Data name information"]["basename"] = post_folder+"/post"
     dict_post["analysis"]["name"] = "visual_pressure_mesh"+str(counter)
     dict_post["analysis1"]["name"] = "dat_loads_base_"+str(counter)
-    write_file_inputs("post", dict_post)
+#    write_file_inputs("post", dict_post)
     
-    t0 = time()
-    interface(options = "all") 
-    t1 = time()
+#    t0 = time()
+#    interface(options = "all", pc_id = "htcuda") 
+#    t1 = time()
     
-    runtime_sim.append()
+#    runtime_sim.append(t1 - t0)
     
     post_file = post_folder+"/post"+"_"+dict_post["analysis1"]["name"]+".dat"
     timesteps = int(dict_post["analysis"]["end_res"])
@@ -112,4 +112,4 @@ while np.min(mesh_params["chords"])/(n_elem_chord) > 0.005:
     n_elem_chord += 4
 
 plt.figure(7)
-plt.plot(np.arange(n_elem_chord0, n_elem_chord, 4), runtime_sim)
+#plt.plot(np.arange(n_elem_chord0, n_elem_chord, 4), runtime_sim)

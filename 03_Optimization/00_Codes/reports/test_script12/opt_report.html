@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+
+<title>OpenMDAO Optimization Report for Problem test_script12</title>
+
+<!-- CSS style to set alternate table
+row using color -->
+<style>
+    body {
+        font: normal 10px Verdana, Arial, sans-serif;
+    }
+
+    table {
+        border-collapse: collapse;
+        width: 90%;
+    }
+
+    th {
+      background-color: SlateGray;
+      color: white;
+      }
+
+    th, td {
+        text-align: left;
+        padding: 8px;
+    }
+
+    tr:nth-child(even) {
+        background-color: LightGray;
+    }
+
+    tr:nth-child(odd) {
+        background-color: GhostWhite;
+    }
+
+    span.equality-constraint {
+        font-size: 25px;
+     }
+    span.equality-constraint-satisfied {
+        font-size: 25px;
+        color: green;
+     }
+    span.equality-constraint-violated {
+        font-size: 25px;
+        color: red;
+     }
+</style>
+</head>
+
+<body>
+<h1>OpenMDAO Optimization Report for Problem test_script12 (All values are in unscaled, physical units)</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2></h2>
+        <table style="border: 1px solid #999; border-collapse: collapse;">
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Problem:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">test_script12</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Script:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">/home/HT/ge92sos/master_thesis_gabriel_haga/03_Optimization/00_Codes/test_script.py</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Optimizer:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SimpleGA</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of driver iterations:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">6464</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of objective calls:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">6464</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of derivative calls:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Execution start time:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">2025-02-12 10:52:49 </td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Wall clock run time:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">00 hours 00 minutes 03 seconds 955.2 milliseconds</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Exit status:</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">SUCCESS</td></tr>
+    </table>
+</body>
+</html>
+
+<h2>Objectives</h2>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2></h2>
+        <table style="border: 1px solid #999; border-collapse: collapse;">
+        <tr><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">name</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">val</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: right;">ref</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: right;">ref0</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">adder</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: right;">scaler</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">units</th></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">a_disc.thrust</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[1753.84853339]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;">1.0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;">0.0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">a_disc.power</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[-14374.68013639]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;">-1.0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td></tr>
+    </table>
+</body>
+</html>
+
+<h2>Design Variables</h2>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2></h2>
+        <table style="border: 1px solid #999; border-collapse: collapse;">
+        <tr><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">name</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">alias</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: right;">size</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">min</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">max</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">mean</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">lower</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">upper</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">equals</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">ref</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">ref0</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">units</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">visual</th></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">a</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;">1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0.18</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0.18</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0.18</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"><img width=300 src='data:image/png;base64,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'></td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Area</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: right;">1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">48.4</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">48.4</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">48.4</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">3.14</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">50.3</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"></td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;"><img width=300 src='data:image/png;base64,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'></td></tr>
+    </table>
+</body>
+</html>
+
+<h2>Constraints</h2>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2></h2>
+        <table style="border: 1px solid #999; border-collapse: collapse;">
+    </table>
+</body>
+</html>
+
+<h2>Optimizer settings</h2>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <style>
+        h2 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    <h2></h2>
+        <table style="border: 1px solid #999; border-collapse: collapse;">
+        <tr><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Setting</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Val</th><th style="border: 1px solid #999; border-collapse: collapse; padding: 5px; background-color: #E9E9E9; text-align: left;">Description</th></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">debug_print</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">[]</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">List of what type of Driver variables to print at each iteration.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">invalid_desvar_behavior</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">warn</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Behavior of driver if the initial value of a design variable exceeds its bounds. The default value may beset using the `OPENMDAO_INVALID_DESVAR_BEHAVIOR` environment variable to one of the valid options.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">bits</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">{&#x27;a&#x27;: 8, &#x27;Area&#x27;: 8}</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of bits of resolution. Default is an empty dict, where every unspecified variable is assumed to be integer, and the number of bits is calculated automatically. If you have a continuous var, you should set a bits value as a key in this dictionary.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">elitism</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">True</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">If True, replace worst performing point with best from previous generation each iteration.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">gray</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">False</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">If True, use Gray code for binary encoding. Gray coding makes the binary representation of adjacent integers differ by one bit.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">cross_bits</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">False</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">If True, crossover swaps single bits instead the default k-point crossover.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">max_gen</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">100</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of generations before termination.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">pop_size</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of points in the GA. Set to 0 and it will be computed as four times the number of bits.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">run_parallel</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">False</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Set to True to execute the points in a generation in parallel.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">procs_per_model</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Number of processors to give each model under MPI.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">penalty_parameter</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">10.0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Penalty function parameter.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">penalty_exponent</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1.0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Penalty function exponent.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Pc</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0.1</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Crossover rate.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Pm</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">0.01</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Mutation rate.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">multi_obj_weights</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">{}</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Weights of objectives for multi-objective optimization.Weights are specified as a dictionary with the absolute namesof the objectives. The same weights for all objectives are assumed, if not given.</td></tr>
+       <tr style="background-color: #F3F3F3;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">multi_obj_exponent</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">1.0</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">Multi-objective weighting exponent.</td></tr>
+       <tr style="background-color: ghostwhite;"><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">compute_pareto</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">True</td><td style="border: 1px solid #999; border-collapse: collapse; padding: 5px; text-align: left;">When True, compute a set of non-dominated points based on all given objectives and update it each generation. The multi-objective weight and exponents are ignored because the algorithm uses all objective values instead of a composite.</td></tr>
+    </table>
+</body>
+</html>
+
+</body>
+
+</html>

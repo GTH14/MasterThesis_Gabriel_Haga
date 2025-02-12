@@ -29,9 +29,9 @@ def tryFloat(text):
 # =============================================================================
 n_elem_radius= 15
 counter = 2
-modify_reference("./reference", dict_reference)
-write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
-write_file_inputs("pre", dict_pre)
+#modify_reference("./reference", dict_reference)
+#write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
+#write_file_inputs("pre", dict_pre)
 
 results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies"
 # =============================================================================
@@ -59,7 +59,7 @@ while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02  :
     dict_post["analysis"]["name"] = "visual_pressure_mesh"+str(counter)
     dict_post["analysis1"]["name"] = "dat_loads_base_"+str(counter)
     
-    write_file_inputs("post", dict_post)
+#    write_file_inputs("post", dict_post)
 #    interface(options = "all") 
     
     post_file = post_folder+"/post"+"_"+dict_post["analysis1"]["name"]+".dat"
