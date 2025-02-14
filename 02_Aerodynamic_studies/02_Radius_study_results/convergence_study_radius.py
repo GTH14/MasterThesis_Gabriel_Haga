@@ -47,13 +47,13 @@ while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02  :
     # Recalculate the mesh and save the dat files which define it
     mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
     
-    solver_folder = results_folder+"/Radius_results_ht180/dust_out_"+str(counter)
+    solver_folder = results_folder+"/Radius_results_ht180_1/dust_out_"+str(counter)
     if not(os.path.isdir(solver_folder)):
         os.mkdir(solver_folder)
     dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
     write_file_inputs("solver", dict_solver)
 
-    post_folder = results_folder+"/Radius_results/dust_post_out"+str(counter)
+    post_folder = results_folder+"/Radius_results_ht180_1/dust_post_out"+str(counter)
     if not(os.path.isdir(post_folder)):
         os.mkdir(post_folder)
     
@@ -69,6 +69,7 @@ while np.min(mesh_params["total_radius"])/n_elem_radius > 0.02  :
     t1 = time()
     runtime_list.append(t1-t0)
     
+    print(t1-t0)
     counter += 1
     n_elem_radius += 5
 

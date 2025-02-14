@@ -1,5 +1,5 @@
 ! execution_parameters 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180/dust_out_8/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_1/dust_out_6/sim 
 
 ! time_parameters 
 tstart = 0.0 

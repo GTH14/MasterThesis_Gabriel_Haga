@@ -148,8 +148,8 @@ def add_user_variables(user_var, dict_pre, dict_solver, dict_post, dict_ref):
 # =============================================================================
 #     Part to configure the dict_post
 # =============================================================================
-    dict_post["data_basename"] = user_var["results_dir_solver"]
-    dict_post["basename"] = user_var["results_dir_post"]
+    dict_post["Data name information"]["data_basename"] = user_var["results_dir_solver"]+"/sim"
+    dict_post["Data name information"]["basename"] = user_var["results_dir_post"]+"/post"
     dict_post["analysis_loads"]["name"] = user_var["loads_dat_file_name"]
     dict_post["analysis_loads"]["end_res"] = str(int(user_var["simulation_time"]/user_var["dt_timestep"])+1)
     
@@ -157,7 +157,8 @@ def add_user_variables(user_var, dict_pre, dict_solver, dict_post, dict_ref):
 #     Part to calculate the axis inclined to use and configure the reference
 # =============================================================================
     inclination = user_var["inclination"]
-    rot_matrix = R.from_euler('y', inclination)
+    rot_matrix = R.from_euler('x', inclination, degrees = True)
+    rot_matrix = rot_matrix.as_matrix()
     original_axis = np.transpose(np.array([0, 0, 1]))
     inclined_axis = np.matmul(rot_matrix, original_axis)
 

@@ -1,5 +1,5 @@
 ! execution_parameters 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/00_Forward_flight/01_Compare_box_particles/dust_out_6/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/00_Forward_flight/01_Compare_box_particles/dust_out_10/sim 
 
 ! time_parameters 
 tstart = 0.0 
@@ -19,8 +19,8 @@ u_inf = (/0.0, 57, 0.0/)
 ! wake_parameters 
 n_wake_panels = 1 
 n_wake_particles = 1000000 
-particles_box_min = (/-2.75, -2.75, -2.7/) 
-particles_box_max = (/2.75, 2.75, 2.7/) 
+particles_box_min = (/-1.75, -1.75, -1.7/) 
+particles_box_max = (/1.75, 1.75, 1.7/) 
 
 ! Fast_multipole_parameters 
 fmm = T 

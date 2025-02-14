@@ -9,16 +9,23 @@ from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_refer
 from auxiliary_functions import verify_te
 #from dictionaries_definition import *
 from mesh_main import mesh_files
+from scipy.signal import welch, periodogram, find_peaks
+from scipy.fft import fft, fftfreq
 
+run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/03_Optimization/00_Codes'
+current_dir = os.getcwd()
+if current_dir != run_dir:
+    os.chdir(run_dir)
+        
 # =============================================================================
 # Header of the optimization script
 # First define the variables and conditions of the simulation
 # =============================================================================
-starting_time = dt.datetime.now().strftime("%Y-%m-%d %H_%M_%S")
+starting_time = dt.datetime.now().strftime("%Y-%m-%d_%H_%M_%S")
 user_defined = {
         "comp_name" : "blade",
         "file_name" : "blade_input.h5",
-        "u_inf" : "(/57, 0, 0/)",
+        "u_inf" : "(/0, 57, 0/)",
         "P_inf" : "101325.0",
         "a_inf" : "340.0",
         "mu_inf" : "0.000018",
@@ -28,11 +35,13 @@ user_defined = {
         "n_blades" : 4,
         "dt_timestep" : 0.0002778,
         "simulation_time" : 1.6,
-        "loads_dat_file_name" : "post_dat_loads",
-        "n_harmonic" : 2,
-        "results_dir_solver" : os.path.join("/home/HT/ge92sos/Results/03_Optimization/solver_", starting_time),
-        "results_dir_post" : os.path.join("/home/HT/ge92sos/Results/03_Optimization/post_", starting_time),
-        "results_dir_optimization" : os.path.join("/home/HT/ge92sos/Results/03_Optimization/optimization_results", starting_time)
+        "loads_dat_file_name" : "dat_loads",
+#        "n_harmonic" : 2,
+        "remove_data_start_index" : 10,
+        "remove_data_end_index" : 10,
+        "results_dir_solver" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_solver"),
+        "results_dir_post" : os.path.join("/home/HT/ge92sos/Results/03_Optimization", starting_time+"_post"),
+        "results_dir_optimization" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results")
         }
 
 param_definition = {"number_weights_per_sec_airfoil" : 4,
@@ -49,18 +58,31 @@ mesh_params_names = ["chords", "twists", "sweeps", "anhedral", "airfoils_upper",
 
 for var in user_defined:
     if "results" in var:
-        os.makedirs(user_defined[var], exist_ok=True)
-        print(f"Created a folder for {var}: {user_defined[var]}")
+        os.makedirs(user_defined[var])
+        print(f"Created a folder for {var}: {user_defined[var]} \n")
         
         
 dict_pre, dict_solver, dict_post, dict_reference = add_user_variables(
         user_defined, dict_pre, dict_solver, dict_post, dict_reference)
 
+def tryFloat(text):
+    """Returns either the float(text) or text itself."""
+    try:
+        return float(text)
+    except:
+        return []
+
+def determine_filename(user_defined, dict_post):
+#    folder_path = user_defined["results_dir_post"]
+    basename = dict_post["Data name information"]["basename"]
+    file_name = dict_post["analysis_loads"]["name"]
+    
+    return basename+"_"+file_name
+
 def calculate_outputs(params):
     n_blades = user_defined["n_blades"]
-    n_harmonic = user_defined["n_harmonic"]
-    
-    for index in range(n_harmonic):
+#    n_harmonic = user_defined["n_harmonic"]
+    harmonic_freq = n_blades*float(user_defined["rot_rate"])
         
     
     mesh_files(params, dict_geo["Mesh information"]["mesh_file"])
@@ -71,9 +93,77 @@ def calculate_outputs(params):
     write_file_inputs("solver", dict_solver)
     write_file_inputs("post", dict_post)
     interface(option = "all", pc_id = "htcuda150")
-    path_results = user_defined["results_dir_post"]
     
-
+    
+    file_name = determine_filename(user_defined, dict_post)
+    data = open(file_name, 'r')
+    
+    data = data.read().splitlines(True)
+    t0 = list(map(tryFloat, data[4].strip().split()))[0]
+    t1 = list(map(tryFloat, data[5].strip().split()))[0]
+#    dt = t1-t0
+    start_index = user_defined["remove_data_start_index"]
+    end_index = user_defined["remove_data_end_index"]
+#    time_list = np.arange(list(map(tryFloat, data[start_index].strip().split()))[0], list(map(tryFloat, data[-end_index-1].strip().split()))[0], dt)
+    
+#    fs = 1/dt
+    loads = np.zeros((len(data[start_index:-end_index]), 6))
+    thrust = np.zeros((len(data[start_index:-end_index]),1))
+    for index, line in enumerate(data[start_index:-end_index]):
+        line_float = list(map(tryFloat, line.strip().split()))
+        loads[index, :] = line_float[1:7]
+        thrust = np.sqrt(loads[index, 1]**2+loads[index, 2]**2)
+    
+    mean_thrust = np.mean(thrust)
+    
+    fft_fx = 2*np.abs(fft((loads[:, 0]-np.mean(loads[:, 0]))/len(loads[:,0])))
+    fft_fy = 2*np.abs(fft((loads[:, 1]-np.mean(loads[:, 1]))/len(loads[:,0])))
+    fft_fz = 2*np.abs(fft((loads[:, 2]-np.mean(loads[:, 2]))/len(loads[:,0])))
+    fft_mx = 2*np.abs(fft((loads[:, 3]-np.mean(loads[:, 3]))/len(loads[:,0])))
+    fft_my = 2*np.abs(fft((loads[:, 4]-np.mean(loads[:, 4]))/len(loads[:,0])))
+    fft_mz = 2*np.abs(fft((loads[:, 5]-np.mean(loads[:, 5]))/len(loads[:,0])))
+    
+    freq_fft = fftfreq(fft_fx.size, d=t1-t0)
+    
+    index_peak_fx = find_peaks(fft_fx)[0]
+    index_peak_fy = find_peaks(fft_fy)[0]
+    index_peak_fz = find_peaks(fft_fz)[0]
+    index_peak_mx = find_peaks(fft_mx)[0]
+    index_peak_my = find_peaks(fft_my)[0]
+    index_peak_mz = find_peaks(fft_mz)[0]
+    
+    
+    peak_fx = fft_fx[index_peak_fx]
+    peak_fy = fft_fy[index_peak_fy]
+    peak_fz = fft_fz[index_peak_fz]
+    peak_mx = fft_mx[index_peak_mx]
+    peak_my = fft_my[index_peak_my]
+    peak_mz = fft_mz[index_peak_mz]
+    
+    freq_peak_fx = freq_fft[index_peak_fx]
+    freq_peak_fy = freq_fft[index_peak_fy]
+    freq_peak_fz = freq_fft[index_peak_fz]
+    freq_peak_mx = freq_fft[index_peak_mx]
+    freq_peak_my = freq_fft[index_peak_my]
+    freq_peak_mz = freq_fft[index_peak_mz]
+    
+    n_harmonic_amplitude_fx = peak_fx[np.argwhere(np.abs(freq_peak_fx-harmonic_freq)==np.min(np.abs(freq_peak_fx-harmonic_freq)))]
+    n_harmonic_amplitude_fy = peak_fy[np.argwhere(np.abs(freq_peak_fy-harmonic_freq)==np.min(np.abs(freq_peak_fy-harmonic_freq)))]
+    n_harmonic_amplitude_fz = peak_fz[np.argwhere(np.abs(freq_peak_fz-harmonic_freq)==np.min(np.abs(freq_peak_fz-harmonic_freq)))]
+    n_harmonic_amplitude_mx = peak_mx[np.argwhere(np.abs(freq_peak_mx-harmonic_freq)==np.min(np.abs(freq_peak_mx-harmonic_freq)))]
+    n_harmonic_amplitude_my = peak_my[np.argwhere(np.abs(freq_peak_my-harmonic_freq)==np.min(np.abs(freq_peak_my-harmonic_freq)))]
+    n_harmonic_amplitude_mz = peak_mz[np.argwhere(np.abs(freq_peak_mz-harmonic_freq)==np.min(np.abs(freq_peak_mz-harmonic_freq)))]
+    
+    vibration_index = (np.sqrt(n_harmonic_amplitude_fx**2+
+                               n_harmonic_amplitude_fy**2+
+                               n_harmonic_amplitude_fz**2)
+                    + 1/params["total_radius"]*np.sqrt(
+                            n_harmonic_amplitude_mx**2+
+                            n_harmonic_amplitude_my**2+
+                            n_harmonic_amplitude_mz**2))
+    
+    return vibration_index, mean_thrust
+    
 class Blade(om.ExplicitComponent):
     
     def setup(self):
@@ -107,7 +197,7 @@ class Blade(om.ExplicitComponent):
         self.add_input("number_points_chord", val = 25)
         self.add_input("number_points_radial", val = 25)
         
-        self.add_output("Vibrational_energy", value = 1)
+        self.add_output("Vibration_index", value = 1)
         self.add_output("Thrust", value = 1)
 #        self.add_output("FoM", value = 0)
         
@@ -157,6 +247,6 @@ class Blade(om.ExplicitComponent):
         params_mesh["number_points_chord"] = inputs["number_points_chord"]
         params_mesh["number_points_radial"] = inputs["number_points_radial"]
         
-        outputs["Thrust"], outputs["Vibrational_energy"] = calculate_outputs(params_mesh)
+        outputs["Vibration_index"],outputs["Thrust"] = calculate_outputs(params_mesh)
         
         

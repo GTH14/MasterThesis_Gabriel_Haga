@@ -7,7 +7,7 @@ from time import time
 #current_dir = os.getcwd()
 #if current_dir != run_dir:
 #    os.chdir(run_dir)
-        
+#        
 from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
 from dictionaries_definition_box import dict_pre, dict_solver, dict_post, dict_reference, mesh_params, dict_geo
 #from dictionaries_definition import *
@@ -78,42 +78,11 @@ while box_scale > 1.5:
     t1 = time()
     
     runtime_sim.append(t1-t0)
-    
-#    post_file = post_folder+"/post"+"_"+dict_post["analysis1"]["name"]+".dat"
-#    timesteps = int(dict_post["analysis"]["end_res"])
-#    force_matrix = np.zeros((timesteps,3))
-#    moment_matrix = np.zeros((timesteps,3))
-#    f = open(post_file, "r")
-#    info = f.read().splitlines(True)
-#    index = 0
-#    for line in info[4:-2]:
-#        line_float = list(map(tryFloat, line.strip().split()))
-#        force_matrix[index,:] = line_float[1:4]
-#        moment_matrix[index,:] = line_float[4:7]
-#        index += 1
-##      
-#    plt.figure(1)
-#    plt.plot(np.arange(11,timesteps-9, 1), force_matrix[10:-10,0], label=f"Fx n_elem: {n_elem_chord}")
-#    plt.legend()
-#    plt.figure(2)
-#    plt.plot(np.arange(11,timesteps-9, 1), force_matrix[10:-10,1], label=f"Fy n_elem: {n_elem_chord}")
-#    plt.legend()
-#    plt.figure(3)
-#    plt.plot(np.arange(11,timesteps-9, 1), force_matrix[10:-10,2], label=f"Fz n_elem: {n_elem_chord}")
-#    plt.legend()
-#        
-#    plt.figure(4)
-#    plt.plot(np.arange(11,timesteps-9, 1), moment_matrix[10:-10,0], label=f"Mx n_elem: {n_elem_chord}")
-#    plt.legend()
-#    plt.figure(5)
-#    plt.plot(np.arange(11,timesteps-9, 1), moment_matrix[10:-10,1], label=f"My n_elem: {n_elem_chord}")
-#    plt.legend()
-#    plt.figure(6)
-#    plt.plot(np.arange(11,timesteps-9, 1), moment_matrix[10:-10,2], label=f"Mz n_elem: {n_elem_chord}")
+    print(t1-t0)    
+
 #    plt.legend()
 #    
     counter += 1
     box_scale -= 0.25
 
-#plt.figure(7)
-#plt.plot(np.arange(n_elem_chord0, n_elem_chord, 4), runtime_sim)
+print(runtime_sim)
