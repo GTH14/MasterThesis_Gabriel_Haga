@@ -1,0 +1,33 @@
+! execution_parameters 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_2/dust_out_1/sim 
+
+! time_parameters 
+tstart = 0.0 
+tend = 0.1 
+dt = 0.0002778 
+dt_out = 0.0002778 
+output_start = T 
+output_detailed_geo = T 
+
+! input_files 
+reference_file = reference.in 
+geometry_file = blade_input.h5 
+
+! stream_parameters 
+u_inf = (/0.0, 57, 0.0/) 
+
+! wake_parameters 
+n_wake_panels = 1 
+n_wake_particles = 1000000 
+particles_box_min = (/-4,-4,-4/)  
+particles_box_max = (/4,4,4/) 
+
+! Fast_multipole_parameters 
+fmm = T 
+box_length = 20.0 
+n_box = (/2, 2, 2/) 
+octree_origin = (/-10.0, -20.0, -20.0/) 
+n_octree_levels = 5 
+min_octree_part = 5 
+multipole_degree = 2 
+

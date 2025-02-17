@@ -1,0 +1,39 @@
+! Data name information 
+data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Chord_results_final/dust_out_1/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Chord_results_final/dust_post_out1/post 
+
+! Analysis definitions 
+analysis= { 
+type = viz 
+name = visual_pressure_mesh1 
+start_res = 1 
+end_res = 721  
+step_res = 1 
+format = vtk 
+variable = pressure 
+wake = T 
+}
+! Analysis definitions 
+analysis= { 
+type = viz 
+name = visual_pressure_mesh1_no_wake 
+start_res = 1 
+end_res = 721  
+step_res = 1 
+format = vtk 
+variable = pressure 
+wake = F 
+}
+
+! Analysis definitions 
+analysis= { 
+type = integral_loads 
+name = dat_loads_base_1 
+start_res = 1 
+end_res = 721 
+step_res = 1 
+format = dat 
+component = blade 
+reference_tag = 0 
+}
+

@@ -94,10 +94,10 @@ def mesh_generator(params):
     points_ref_lower = (chord_normalized_pos_lower, radial_section_pos)
     points_ref_upper = (chord_normalized_pos_upper, radial_section_pos)
     
-    zeta_interp = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
-    chord_normalized_interp = (-np.cos(zeta_interp) + 1)
-#    zeta_interp = np.linspace(0, 2*np.pi, 2*number_points_chord+1)
-#    chord_normalized_interp = 0.5*(np.cos(zeta_interp) + 1)
+#    zeta_interp = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
+#    chord_normalized_interp = (-np.cos(zeta_interp) + 1)
+    zeta_interp = np.linspace(0, 2*np.pi, 2*number_points_chord+1)
+    chord_normalized_interp = 0.5*(np.cos(zeta_interp) + 1)
     zero_index_interp = np.where(chord_normalized_interp == 0)[0][0]
     chord_lower_interp = chord_normalized_interp[:zero_index_interp]
     chord_lower_interp = np.flip(chord_lower_interp)

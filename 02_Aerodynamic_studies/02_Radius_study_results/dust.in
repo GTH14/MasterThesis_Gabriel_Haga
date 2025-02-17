@@ -1,9 +1,9 @@
 ! execution_parameters 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_1/dust_out_6/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_2/dust_out_3/sim 
 
 ! time_parameters 
 tstart = 0.0 
-tend = 0.2 
+tend = 0.1 
 dt = 0.0002778 
 dt_out = 0.0002778 
 output_start = T 

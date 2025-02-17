@@ -24,7 +24,7 @@ rms_my = []
 rms_mz = []
 
 old_loads = []
-for num_results in range(8, 9):
+for num_results in range(7, 9):
     num_elem = 10+(num_results-1)*5
     path_file = os.path.join(path_results, folder_post+str(num_results),
                              file_name+str(num_results)+file_extension)
