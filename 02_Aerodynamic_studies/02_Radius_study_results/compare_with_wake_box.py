@@ -4,11 +4,11 @@ from matplotlib import pyplot as plt
 from scipy.signal import welch, periodogram, find_peaks
 from scipy.fft import fft, fftfreq
 path_results_std = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results/"
-path_results_box = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_1/"
-folder_post_std = "dust_post_out4"
-folder_post_box = "dust_post_out2"
-file_name_std = "post_dat_loads_base_4"
-file_name_box = "post_dat_loads_base_2"
+path_results_box = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_wo_box/"
+folder_post_std = "dust_post_out8"
+folder_post_box = "dust_post_out1"
+file_name_std = "post_dat_loads_base_8"
+file_name_box = "post_dat_loads_base_1"
 file_extension = ".dat"
 
 def tryFloat(text):
@@ -39,12 +39,12 @@ data_box = data_box.read().splitlines(True)
 t0 = list(map(tryFloat, data_std[4].strip().split()))[0]
 t1 = list(map(tryFloat, data_std[5].strip().split()))[0]
 
-time_list = np.arange(list(map(tryFloat, data_std[start_index].strip().split()))[0], list(map(tryFloat, data_std[-2].strip().split()))[0], t1-t0)
+time_list = np.arange(list(map(tryFloat, data_std[start_index].strip().split()))[0], list(map(tryFloat, data_std[-363].strip().split()))[0], t1-t0)
 fs = 1/(t1-t0)
-loads_std = np.zeros((len(data_std[start_index:-2]), 6))
+loads_std = np.zeros((len(data_std[start_index:-362]), 6))
 loads_box = np.zeros((len(data_box[start_index:-2]), 6))
 
-for index in range(len(data_std[start_index:-2])):
+for index in range(len(data_std[start_index:-362])):
     line_std = data_std[start_index+index]
     line_float_std = list(map(tryFloat, line_std.strip().split()))
     loads_std[index, :] = line_float_std[1:7]
@@ -124,23 +124,23 @@ n_harmonic_value_mz = peak_mz[np.argwhere(np.abs(freq_peak_mz-harmonic_freq)==np
    
 plt.figure(7)
 plt.plot(time_list, loads_std[:,0], label="F_x standard results")
-plt.plot(time_list, loads_box[:,0], label="F_x box results}")
+plt.plot(time_list, loads_box[:,0], label="F_x box results")
 plt.legend()
 plt.figure(8)
 plt.plot(time_list, loads_std[:,1], label="F_y standard results")
-plt.plot(time_list, loads_box[:,1], label="F_y box results}")
+plt.plot(time_list, loads_box[:,1], label="F_y box results")
 plt.legend()
 plt.figure(9)
 plt.plot(time_list, loads_std[:,2], label="F_z standard results")
-plt.plot(time_list, loads_box[:,2], label="F_z box results}")
+plt.plot(time_list, loads_box[:,2], label="F_z box results")
 plt.legend()
 plt.figure(10)
 plt.plot(time_list, loads_std[:,3], label="M_x standard results")
-plt.plot(time_list, loads_box[:,3], label="M_x box results}")
+plt.plot(time_list, loads_box[:,3], label="M_x box results")
 plt.legend()
 plt.figure(11)
 plt.plot(time_list, loads_std[:,4], label="M_y standard results")
-plt.plot(time_list, loads_box[:,4], label="M_y box results}")
+plt.plot(time_list, loads_box[:,4], label="M_y box results")
 plt.legend()
 plt.figure(12)
 plt.plot(time_list, loads_std[:,5], label="M_z standard results")

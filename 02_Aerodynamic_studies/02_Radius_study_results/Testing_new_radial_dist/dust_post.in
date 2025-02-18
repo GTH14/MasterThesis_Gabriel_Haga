@@ -1,6 +1,6 @@
 ! Data name information 
-data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_2/dust_out_1/sim 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_2/dust_post_out1/post 
+data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_wo_box/dust_out_1/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_wo_box/dust_post_out1/post 
 
 ! Analysis definitions 
 analysis= { 

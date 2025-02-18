@@ -26,7 +26,7 @@ rms_mz = []
 index_cut = 10
 
 old_loads = []
-for num_results in range(10, 22):
+for num_results in range(2, 22):
     num_elem = 10+(num_results-1)*5
     path_file = os.path.join(path_results, folder_post+str(num_results),
                              file_name+str(num_results)+file_extension)
@@ -45,7 +45,7 @@ for num_results in range(10, 22):
         line_float = list(map(tryFloat, line.strip().split()))
         loads[index, :] = line_float[1:7]
 #    
-    if num_results > 10:
+    if num_results > 2:
         rms_fx.append(np.sqrt(1/len(loads[:,0])*np.sum(((loads[:,0]-old_loads[:,0]))**2)))
         rms_fy.append(np.sqrt(1/len(loads[:,1])*np.sum(((loads[:,1]-old_loads[:,1]))**2)))
         rms_fz.append(np.sqrt(1/len(loads[:,2])*np.sum(((loads[:,2]-old_loads[:,2]))**2)))

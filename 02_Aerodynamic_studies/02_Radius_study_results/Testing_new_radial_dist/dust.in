@@ -1,5 +1,5 @@
 ! execution_parameters 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_2/dust_out_1/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_wo_box/dust_out_1/sim 
 
 ! time_parameters 
 tstart = 0.0 
@@ -19,8 +19,6 @@ u_inf = (/0.0, 57, 0.0/)
 ! wake_parameters 
 n_wake_panels = 1 
 n_wake_particles = 1000000 
-particles_box_min = (/-4,-4,-4/)  
-particles_box_max = (/4,4,4/) 
 
 ! Fast_multipole_parameters 
 fmm = T 

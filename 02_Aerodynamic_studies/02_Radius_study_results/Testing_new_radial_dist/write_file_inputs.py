@@ -20,7 +20,6 @@ def interface(options, pc_id):
         dust_pre="/home/HT/ge92sos/dust/build/bin/dust_pre"
         dust="/home/HT/ge92sos/dust/build/bin/dust"
         dust_post="/home/HT/ge92sos/dust/build/bin/dust_post"
-        parallel = ["export", "OMP_NUM_THREADS=10"]
 #    dust_pre = "dust_pre"
 #    dust = "dust"
 #    dust_post = "dust_post"
@@ -59,6 +58,9 @@ def write_file_inputs(file_type, dict_config):
             for opt_analysis in analysis_var:
                 if analysis_var[opt_analysis] == "":
                     continue
+                elif "variable" in opt_analysis:
+                    f.write(f"variable = {analysis_var[opt_analysis]} \n")
+                    continue
                 f.write(f"{opt_analysis} = {analysis_var[opt_analysis]} \n")
             f.write("}"+ "\n")
             if (analysis_var["type"] != "integral_loads" and 
@@ -72,6 +74,9 @@ def write_file_inputs(file_type, dict_config):
                         f.write(f"{opt_analysis} = F \n")
                     elif opt_analysis == "name":
                         f.write(f"{opt_analysis} = {analysis_var[opt_analysis]}_no_wake \n")
+                    elif "variable" in opt_analysis:
+                        f.write(f"variable = {analysis_var[opt_analysis]} \n")
+                        continue
                     else:
                         f.write(f"{opt_analysis} = {analysis_var[opt_analysis]} \n")
                 f.write("}"+ "\n")

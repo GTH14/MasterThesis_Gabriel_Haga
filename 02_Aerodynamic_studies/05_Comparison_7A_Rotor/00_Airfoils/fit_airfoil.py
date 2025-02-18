@@ -45,7 +45,8 @@ def class_shape(w, x, N1, N2, dz):
 
     return y
 
-def cst_airfoil_upper(chord_pos, weight1, weight2, weight3, weight4, weight5, weight6, weight7):
+def cst_airfoil_upper(chord_pos, weight1, weight2, weight3, weight4, weight5, weight6, weight7,
+                      weight8):
 
 # =============================================================================
 #     Create a set of airfoil coordinates using CST parametrization method.
@@ -66,7 +67,7 @@ def cst_airfoil_upper(chord_pos, weight1, weight2, weight3, weight4, weight5, we
 # 
 # =============================================================================
     # Create x coordinates
-    weights = [weight1, weight2, weight3, weight4, weight5, weight6, weight7]
+    weights = [weight1, weight2, weight3, weight4, weight5, weight6, weight7, weight8]
     # N1 and N2 parameters (N1 = 0.5 and N2 = 1 for airfoil shape)
     N1 = 0.5
     N2 = 1
@@ -108,7 +109,7 @@ def cst_airfoil_lower(chord_pos, weight1, weight2, weight3, weight4, weight5, we
     # N1 and N2 parameters (N1 = 0.5 and N2 = 1 for airfoil shape)
     N1 = 0.5
     N2 = 1
-    te_thickness = 0.002508
+    te_thickness = -0.00235
     # Find the separation index between lower and upper surface
 
     # Call ClassShape function to determine surface y-coordinates
@@ -168,7 +169,7 @@ def cst_span(span, weight1, weight2, weight3, weight4, weight5, weight6, weight7
 #
 #plt.figure(1)
 #plt.plot(span_dist,chord_dist1)
-xy = np.genfromtxt('oa209.dat', dtype=float,delimiter = '')
+xy = np.genfromtxt('oa213.dat', dtype=float,delimiter = '')
 chord_dist = xy[:,0]
 surf_dist = xy[:,1]
 #
@@ -186,7 +187,7 @@ surf_lower = surf_dist[zerind:]
 #surf_upper = surf_upper[::-1]
 #surf_lower[-1] = 0
 #surf_upper[-1] = 0
-weight_lower = optimization.curve_fit(cst_airfoil_lower, chord_lower, -surf_lower) 
+weight_lower = optimization.curve_fit(cst_airfoil_lower, chord_lower, surf_lower) 
 
 weight_upper = optimization.curve_fit(cst_airfoil_upper, chord_upper, surf_upper)
 
@@ -200,20 +201,23 @@ chord_normalized_pos = 0.5 * (np.cos(zeta) + 1)
 zero_index = np.where(chord_normalized_pos == 0)[0][0]
 chord_normalized_pos_lower = chord_normalized_pos[:zero_index]
 chord_normalized_pos_lower = chord_normalized_pos_lower[::-1]
-chord_normalized_pos_upper = chord_normalized_pos[zero_index:]
+chord_normalized_pos_upper = chord_normalized_pos[zero_index:] 
 
-cst_lower = -cst_airfoil_lower(chord_normalized_pos_lower, weights_lower[0], weights_lower[1],
+cst_lower = cst_airfoil_lower(chord_normalized_pos_lower, weights_lower[0], weights_lower[1],
                         weights_lower[2], weights_lower[3], weights_lower[4], weights_lower[5], weights_lower[6],
                         weights_lower[7], weights_lower[8], weights_lower[9], weights_lower[10])
 cst_upper = cst_airfoil_upper(chord_normalized_pos_upper, weights_upper[0], weights_upper[1],
-                        weights_upper[2], weights_upper[3], weights_upper[4], weights_upper[5], weights_upper[6])
+                        weights_upper[2], weights_upper[3], weights_upper[4], weights_upper[5], weights_upper[6],
+                        weights_upper[7])
 
 #cst_lower_1,cst_upper_1 = cst_airfoil(weights_lower, weights_upper, 0.001, chord_normalized_pos)
 
 
 plt.figure(1)
 plt.plot(chord_normalized_pos_lower,cst_lower)
-plt.plot(chord_lower, surf_lower)
+#plt.plot(chord_lower, surf_lower)  
+plt.plot(chord_normalized_pos_upper,cst_upper)
+#plt.plot(chord_upper, surf_upper)
 #plt.plot(chord_normalized_pos_lower[::-1],cst_lower)
 #plt.plot(chord_dist, surf_upper)
 plt.show()

@@ -118,11 +118,9 @@ def mesh_generator(params):
     lower_surf = np.flip(lower_surf, axis = 0)
 
     lower_surf_mesh = interpn(points_ref_lower, lower_surf,
-                              (chord_lower_interp, radius_lower_interp),
-                              method = 'splinef2d')
+                              (chord_lower_interp, radius_lower_interp))
     upper_surf_mesh = interpn(points_ref_upper, upper_surf, 
-                              (chord_upper_interp, radius_upper_interp ),
-                               method = 'splinef2d')
+                              (chord_upper_interp, radius_upper_interp ))
     
 # =============================================================================
 #     Interpolating the curves
