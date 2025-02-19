@@ -3,8 +3,32 @@ import numpy as np
 from matplotlib import pyplot as plt
 from time import time        
 from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
-from dictionaries_definition_7A import *
-from mesh_main import mesh_files
+from dictionaries_definition_7A import dict_pre, dict_geo, dict_solver, dict_post, dict_reference
+from mesh_main_7A import mesh_files
+# =============================================================================
+# Useful functions
+# =============================================================================
+def tryFloat(text):
+    """Returns either the float(text) or text itself."""
+    try:
+        return float(text)
+    except:
+        return []
+    
+#def calculate_pitch_moment_section(sec_pos, file_path):
+#    start_index = 3
+#    data = open(file_path, 'r')
+#    data = data.read().splitlines(True)
+#    t0 = list(map(tryFloat, data[4].strip().split()))[0]
+#    t1 = list(map(tryFloat, data[5].strip().split()))[0]
+#    dt = t1 - t0
+#    angle_increment = rot_rate*dt*180/np.pi
+#    pitch_moment = np.zeros((1, ))
+#    for line in data:
+#        line_float = list(map(tryFloat, line.strip().split))
+#        if len(line_float) < 5:
+#            pressure = line_float[start_index:(start_index + 2*num_points_chord + 2)]
+#            pressure = 
 # =============================================================================
 # Using the 7A rotor from Onera as Baseline to setting up the parameters
 # =============================================================================
@@ -43,8 +67,8 @@ mesh_params = {
                            [-0.12692429,  0.03193788, -0.23701177,  0.10246665, 
                             -0.18590207, 0.26743394, -0.6414927 ,  0.44111789,
                             -0.46471667,  0.06036351, -0.0036544 ]],
-       "number_points_chord" : 40,
-       "number_points_radial" : 50,
+       "number_points_chord" : 20,
+       "number_points_radial" : 20,
        "total_radius" : radius-offset_radial,
        "radial_section_pos" : [0, 0.6875, 0.875, 1],
        "offset_radial" : offset_radial
@@ -55,36 +79,45 @@ twist_dist_third_reg = np.linspace(-3.55,-4.36, int(np.ceil(300*(radius-1.89)/(r
 
 twist_dist = np.concatenate((twist_dist_first_reg, twist_dist_secon_reg, twist_dist_third_reg))
 
+# =============================================================================
+# Create folder
+# =============================================================================
 results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies"
-
-# Redefine the number of points chordwise
-# Recalculate the mesh and save the dat files which define it
-mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
-
-
-modify_reference("./reference", dict_reference)
-write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
-write_file_inputs("pre", dict_pre)
-runtime_list = [] 
+input_files_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/03_Comparison_7A/00_Input_file"
+if not(os.path.isdir(input_files_folder)):
+    os.mkdir(input_files_folder)
+    
 solver_folder = results_folder+"/03_Comparison_7A/dust_out_"
 if not(os.path.isdir(solver_folder)):
     os.mkdir(solver_folder)
-dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
-write_file_inputs("solver", dict_solver)
 
 post_folder = results_folder+"/03_Comparison_7A/dust_post_out_2"
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
 
+
+# =============================================================================
+# Create mesh, then input files
+# =============================================================================
+
+dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
 dict_post["Data name information"]["data_basename"] = solver_folder+"/sim"
 dict_post["Data name information"]["basename"] = post_folder+"/post"
-dict_post["analysis"]["name"] = "visual_pressure_mesh"
-dict_post["analysis1"]["name"] = "dat_loads_base_"
+#dict_post["analysis"]["name"] = "visual_pressure_mesh"
+#dict_post["analysis1"]["name"] = "dat_loads_base_"
 
-write_file_inputs("post", dict_post)
+mesh_res, mesh_grid, connectivity = mesh_files(mesh_params, twist_dist, dict_geo["Mesh information"]["mesh_file"], input_files_folder)
+modify_reference("./reference", dict_reference, input_files_folder)
+write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_files_folder)
+write_file_inputs("pre", dict_pre, input_files_folder)
+write_file_inputs("solver", dict_solver, input_files_folder)
+write_file_inputs("post", dict_post, input_files_folder)
 
-t0 = time()
-interface(options = "all", pc_id = "htcuda150") 
-t1 = time()
+#ax = plt.figure().add_subplot(projection='3d')
+#ax.plot_surface(mesh_grid[0], mesh_grid[1], mesh_grid[2])
+#plt.show()
+#t0 = time()
+interface(options = "post", pc_id = "htcuda150", input_files_folder = input_files_folder) 
+#t1 = time()
 
-print(t1-t0)
+#print(t1-t0)

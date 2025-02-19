@@ -34,7 +34,7 @@ from auxiliary_functions import create_connectivity_matrix
 #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
 #ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
 
-def mesh_files(params, name_file):
+def mesh_files(params, name_file, save_folder):
 # =============================================================================
 #     Runs all the necessary function to define the mesh (rr and ee matrices)
 #    and save them in dat files
@@ -59,6 +59,6 @@ def mesh_files(params, name_file):
     #ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     
-    np.savetxt(f"{name_file}rr.dat", mesh_res, fmt=['%.15f', '%.15f', '%.15f'])
-    np.savetxt(f"{name_file}ee.dat", connectivty_matrix, fmt=['%d', '%d', '%d', '%d'])
+    np.savetxt(f"{save_folder}/{name_file}rr.dat", mesh_res, fmt=['%.15f', '%.15f', '%.15f'])
+    np.savetxt(f"{save_folder}/{name_file}ee.dat", connectivty_matrix, fmt=['%d', '%d', '%d', '%d'])
     return mesh_res, mesh_res_grid_format, connectivty_matrix

@@ -3,7 +3,7 @@ import numpy as np
 from matplotlib import pyplot as plt
 from scipy.signal import welch, periodogram, find_peaks
 from scipy.fft import fft, fftfreq
-path_results = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/00_Forward_flight/01_Compare_box_particles/"
+path_results = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/02_Box_particle"
 folder_post = "dust_post_out"
 file_name = "post_dat_loads_base_"
 file_extension = ".dat"
@@ -15,7 +15,7 @@ def tryFloat(text):
     except:
         return []
     
-for num_results in range(2, 9):
+for num_results in range(2, 5):
     num_elem = 4-(num_results-1)*0.25
     path_file = os.path.join(path_results, folder_post+str(num_results),
                              file_name+str(num_results)+file_extension)

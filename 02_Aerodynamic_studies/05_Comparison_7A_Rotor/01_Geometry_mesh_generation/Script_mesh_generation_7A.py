@@ -67,7 +67,7 @@ def mesh_generator_mod(params, twist_dist):
     anhedral_dist = anhedral_dist*180/(np.pi)
     
     for section in range(len(radial_section_pos)):
-        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.002508,  chord_normalized_pos)
+        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.0005,  chord_normalized_pos)
     
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
@@ -172,7 +172,7 @@ def mesh_generator_mod(params, twist_dist):
     
     mesh_final[1,:] = mesh_final[1,:]*total_radius + offset_radial
 #    mesh_final[0,:] = mesh_final[0,:] + chord_dist[0]*1/4
-    mesh_final = connecting_te(mesh_final, 2*number_points_chord+1, len(radius_interp))
+#    mesh_final = connecting_te(mesh_final, 2*number_points_chord+1, len(radius_interp))
     
     mesh_final_grid_format = (np.reshape(mesh_final[0,:], (number_points_radial,2*number_points_chord+1)),
                               np.reshape(mesh_final[1,:], (number_points_radial,2*number_points_chord+1)),
@@ -256,6 +256,6 @@ twist_dist = np.concatenate((twist_dist_first_reg, twist_dist_secon_reg, twist_d
 
 mesh, mesh_grid = mesh_generator_mod(mesh_params, twist_dist)
 ax = plt.figure().add_subplot(projection='3d')
-ax.plot_surface(mesh_grid[0], mesh_grid[1], mesh_grid[2])
-ax.set_box_aspect([1.0, 1.0, 1.0])
-set_axes_equal(ax)
+ax.plot_wireframe(mesh_grid[0], mesh_grid[1], mesh_grid[2])
+#ax.set_box_aspect([1.0, 1.0, 1.0])
+#set_axes_equal(ax)

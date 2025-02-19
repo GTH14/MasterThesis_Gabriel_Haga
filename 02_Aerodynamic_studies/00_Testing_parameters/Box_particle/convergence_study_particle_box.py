@@ -20,50 +20,52 @@ def tryFloat(text):
     except:
         return []
 
-#from auxiliary_functions import verify_te
 # =============================================================================
-#  Interface main script
-# 
-#  First define the dictionaries then create the files using the write_file_inputs function
-#  the required values for the dict are marked as r. Obs.: all the files should be written with its extension e.g.: .in or .h5
+# Create folder
 # =============================================================================
+results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/02_Box_particle/01_Simulation"
+input_files_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/02_Box_particle/00_Input_files"
+if not(os.path.isdir(input_files_folder)):
+    os.mkdir(input_files_folder)
+    
+
 
 # =============================================================================
-# Starting parameters
-# Writes the pre and solver input files since they did not change
+# Create mesh, then input files
 # =============================================================================
+
+modify_reference("./reference", dict_reference, input_files_folder)
+
 box_scale = 4
 box_scale0 = box_scale
 counter = 1
 
-mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"])
-modify_reference("./reference", dict_reference)
-write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
-write_file_inputs("pre", dict_pre)
+mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_files_folder)
+modify_reference("./reference", dict_reference,input_files_folder)
+write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_files_folder)
+write_file_inputs("pre", dict_pre,input_files_folder)
 runtime_sim = []
 
-results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/00_Forward_flight"
-type_results = "Chord"
 # =============================================================================
 # Runs the loop to get the results for the convergence study first it is for 
 # the chord elements
 # =============================================================================
-while box_scale > 1.5:
+while box_scale > 2:
 #while counter < 3:
     # Redefine the number of points chordwise
     # Recalculate the mesh and save the dat files which define it
     
-    solver_folder = results_folder+"/01_Compare_box_particles/dust_out_"+str(counter)
+    solver_folder = results_folder+"/dust_out_"+str(counter)
     if not(os.path.isdir(solver_folder)):
         os.mkdir(solver_folder)
     dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
-    box_dimension = box_scale*mesh_params["total_radius"]*np.array([1,1,1])
+    box_dimension = box_scale*mesh_params["total_radius"]*np.array([1,1,0.3])
     dict_solver["wake_parameters"]["particles_box_min"] = '(/'+str((-box_dimension).tolist())[1:-2]+'/)'
     dict_solver["wake_parameters"]["particles_box_max"] = '(/'+str(box_dimension.tolist())[1:-2]+'/)'
     
-    write_file_inputs("solver", dict_solver)
+    write_file_inputs("solver", dict_solver, input_files_folder)
     
-    post_folder = results_folder+"/01_Compare_box_particles/dust_post_out"+str(counter)
+    post_folder = results_folder+"/dust_post_out"+str(counter)
     if not(os.path.isdir(post_folder)):
         os.mkdir(post_folder)
     
@@ -71,15 +73,15 @@ while box_scale > 1.5:
     dict_post["Data name information"]["basename"] = post_folder+"/post"
     dict_post["analysis"]["name"] = "visual_pressure_mesh"+str(counter)
     dict_post["analysis1"]["name"] = "dat_loads_base_"+str(counter)
-    write_file_inputs("post", dict_post)
+    write_file_inputs("post", dict_post, input_files_folder)
     
     t0 = time()
-    interface(options = "all", pc_id="ht505") 
+    interface(options = "all", pc_id="htcuda150", input_files_folder = input_files_folder) 
     t1 = time()
     
     runtime_sim.append(t1-t0)
     print(t1-t0)    
-
+    np.savetxt(f"{results_folder}/runtime_save{str(counter)}.txt", runtime_sim)
 #    plt.legend()
 #    
     counter += 1

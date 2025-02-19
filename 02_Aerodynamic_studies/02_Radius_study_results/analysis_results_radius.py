@@ -3,7 +3,7 @@ import numpy as np
 from matplotlib import pyplot as plt
 from scipy.signal import welch, periodogram, find_peaks
 from scipy.fft import fft, fftfreq
-path_results = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_2/"
+path_results = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_log_dist/"
 folder_post = "dust_post_out"
 file_name = "post_dat_loads_base_"
 file_extension = ".dat"
@@ -24,8 +24,8 @@ rms_my = []
 rms_mz = []
 
 old_loads = []
-for num_results in range(1, 7):
-    num_elem = 45+(num_results-1)*2
+for num_results in range(1, 9):
+    num_elem = 10+(num_results-1)*5
     path_file = os.path.join(path_results, folder_post+str(num_results),
                              file_name+str(num_results)+file_extension)
     start_index = 15

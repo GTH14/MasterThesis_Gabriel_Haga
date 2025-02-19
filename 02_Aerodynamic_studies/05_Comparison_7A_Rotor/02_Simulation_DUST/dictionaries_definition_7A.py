@@ -9,7 +9,7 @@ dict_pre = {
     "Trailing edge options" : 
     {
         "tol_se_wing" : "", 
-        "inner_product_te" : "-0.8" 
+        "inner_product_te" : "-0.9" 
     }
  }
 
@@ -33,8 +33,8 @@ dict_geo = {"Mesh information" :
              },
              "Trailing edge options" :
              {
-                 "tol_se_wing" : "0.00001",
-                 "inner_product_te:" : "-0.8",
+                 "tol_se_wing" : "0.001",
+                 "inner_product_te:" : "-0.9",
                  "proj_te" : "",
                  "proj_te_dir" : "",
                  "suppress_te" : "",
@@ -76,11 +76,11 @@ dict_solver =  {
         "geometry_file" : "blade_input.h5"
     },
     "stream_parameters": {
-        "u_inf" : "(/0.0, 57, 0.0/)",
+        "u_inf" : "(/0.0, 89.4, 0.0/)",
         "u_ref" : "",
         "P_inf" : "",
-        "rho_inf" : "",
-        "a_inf" : "",
+        "rho_inf" : "1.002",
+        "a_inf" : "345.477",
         "mu_inf" : ""
     },
     "wake_parameters": {
@@ -159,20 +159,46 @@ dict_post = {
         "cutoff_rad" : ""
     },
 # 
- "analysis" : #r
+# "analysis" : #r
+#    {
+#        "type" : "viz" , #r
+#        "name" : "visual_pressure_mesh", #r
+#        "start_res" : "1", #r
+#        "end_res" : "361", #r1
+#        "step_res" : "1", #r
+#        "format" : "vtk", #r
+#        "variable" : "pressure", #r
+#        "wake" : "T",
+#        "separate_wake" : "",
+#        "average" : "",
+#        "avg_res" : "",
+#        "component" : ""
+#    },
+"analysis_dat_pressure" : #r
     {
-        "type" : "viz" , #r
-        "name" : "visual_pressure_mesh", #r
+        "type" : "sectional_loads" , #r
+        "name" : "dat_sectional", #r
         "start_res" : "1", #r
-        "end_res" : "361", #r1
+        "end_res" : "2", #r1
         "step_res" : "1", #r
-        "format" : "vtk", #r
-        "variable" : "pressure", #r
-        "wake" : "T",
-        "separate_wake" : "",
-        "average" : "",
-        "avg_res" : "",
-        "component" : ""
+        "format" : "dat", #r
+        "component" : "blade__01",
+        "axis_nod" : "(/0., 0., 0./)",
+        "axis_mom" : "(/0., 1, 0./)",
+        "axis_dir" : "(/0., 1., 0./)",
+        "box_sect" : 
+            {
+                "ref_node": "(/-0.0346361, 0.42, 0.0/)",
+                "face_vec" : "(/1., 0., 0.0/)",
+                "face_bas" : "(/0.14, 0.14/)",
+                "face_hei" : "(/0.016, 0.016 /)",
+                "span_vec" : "(/0., 1., 0./)",
+                "span_len" : "2.1",
+                "num_sect" : "3",
+                "reshape_box" : "T"
+                }
+        
+
     },
 # For integral loads
 "analysis1" : #r
@@ -187,7 +213,7 @@ dict_post = {
         "average" : "",
         "wake" : "",
         "reference_tag" : "0"
-    },
+    }
      
 #"analysis1" : 
 #    {
@@ -201,6 +227,7 @@ dict_post = {
 #    }
 }
  
-dict_reference = {"rot_rate" : "62.831853",
-                  "rot_axis" : "(/0, 0.17364818, 0.98480775/)"
+dict_reference = {"rot_rate" : "106",
+                  "rot_axis" : "(/0, 0, 1/)",
+                  "n_blades" : 4
 }

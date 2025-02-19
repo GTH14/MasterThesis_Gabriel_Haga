@@ -4,7 +4,7 @@ from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 import numpy as np
 import openmdao.api as om
-from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file, add_user_variables
+from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
 from auxiliary_functions import verify_te
 #from dictionaries_definition import *
@@ -34,13 +34,15 @@ user_defined = {
         "inclination" : 5,
         "n_blades" : 4,
         "dt_timestep" : 0.0002778,
-        "simulation_time" : 1.6,
+        "simulation_time" : 0.2,
         "loads_dat_file_name" : "dat_loads",
 #        "n_harmonic" : 2,
         "remove_data_start_index" : 10,
         "remove_data_end_index" : 10,
+        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_log"),
         "results_dir_solver" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_solver"),
         "results_dir_post" : os.path.join("/home/HT/ge92sos/Results/03_Optimization", starting_time+"_post"),
+        "results_dir_inputs" : os.path.join("/home/HT/ge92sos/Results/03_Optimization", starting_time+"_input_files"),
         "results_dir_optimization" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results")
         }
 
@@ -50,20 +52,22 @@ param_definition = {"number_weights_per_sec_airfoil" : 4,
                     "number_sweep_coeffs" : 4,
                     "number_twist_coeffs" : 4,
                     "number_anhedral_coeffs" : 4,
+                    "number_points_chord" : 20,
+                    "number_points_radial" : 20
                     }
 mesh_params_names = ["chords", "twists", "sweeps", "anhedral", "airfoils_upper",
                      "airfoils_lower", "number_points_chord", "number_points_radial",
                      "total_radius", "radial_section_pos", "offset_radial",
                      "pitch_angle"]
 
+input_file_types = ["pre", "solver", "post", "geom", "reference"]
+
+
 for var in user_defined:
     if "results" in var:
         os.makedirs(user_defined[var])
         print(f"Created a folder for {var}: {user_defined[var]} \n")
         
-        
-dict_pre, dict_solver, dict_post, dict_reference = add_user_variables(
-        user_defined, dict_pre, dict_solver, dict_post, dict_reference)
 
 def tryFloat(text):
     """Returns either the float(text) or text itself."""
@@ -72,41 +76,64 @@ def tryFloat(text):
     except:
         return []
 
-def determine_filename(user_defined, dict_post):
-#    folder_path = user_defined["results_dir_post"]
-    basename = dict_post["Data name information"]["basename"]
-    file_name = dict_post["analysis_loads"]["name"]
-    
-    return basename+"_"+file_name
-
 def calculate_outputs(params):
+# =============================================================================
+#     Calculate the outputs for the optimization
+#   -Input:
+#        params: dict 
+#           dictionary which containing the geometry information
+#   -Outputs:
+#        vibration_index
+# =============================================================================
+    current_time = dt.datetime.now().strftime("%H_%M_%S")
+    solver_folder = os.path.join(user_defined["results_dir_solver"], current_time+"_solver")
+    post_folder = os.path.join(user_defined["results_dir_post"], current_time+"_post")
+    input_folder = os.path.join(user_defined["results_dir_inputs"], current_time+"_input")
+    
     n_blades = user_defined["n_blades"]
-#    n_harmonic = user_defined["n_harmonic"]
     harmonic_freq = n_blades*float(user_defined["rot_rate"])
         
     
-    mesh_files(params, dict_geo["Mesh information"]["mesh_file"])
+    mesh_files(params, dict_geo["Mesh information"]["mesh_file"], user_defined["results_dir_optimization"])
+    
+    dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
+    dict_post["Data name information"]["basename"] = post_folder+"/post"
 
-    modify_reference("./reference", dict_reference)
-    write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo)
-    write_file_inputs("pre", dict_pre)
-    write_file_inputs("solver", dict_solver)
-    write_file_inputs("post", dict_post)
-    interface(option = "all", pc_id = "htcuda150")
+    modify_reference("./reference", dict_reference, input_folder)
+    write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
+    write_file_inputs("pre", dict_pre, input_folder)
+    write_file_inputs("solver", dict_solver, input_folder)
+    write_file_inputs("post", dict_post, input_folder)
     
+    try:
+        interface(option = "pre", pc_id = "htcuda150", input_files_folder=input_folder)
     
-    file_name = determine_filename(user_defined, dict_post)
+    except Exception as e:
+        print(f"Pre-processing failed, error: {e}")
+        return None, None
+    try:
+        interface(option = "solver", pc_id = "htcuda150", input_files_folder=input_folder)
+    
+    except Exception as e:
+        print(f"Solver failed, error: {e}")
+        return None, None
+    try:
+        interface(option = "post", pc_id = "htcuda150", input_files_folder=input_folder)
+    
+    except Exception as e:
+        print(f"Post-processing failed, error: {e}")
+        return None, None
+        
+    file_name = dict_post["Data name information"]["basename"]+"_"+dict_post["analysis_loads"]["name"]
     data = open(file_name, 'r')
     
     data = data.read().splitlines(True)
     t0 = list(map(tryFloat, data[4].strip().split()))[0]
     t1 = list(map(tryFloat, data[5].strip().split()))[0]
-#    dt = t1-t0
+
     start_index = user_defined["remove_data_start_index"]
     end_index = user_defined["remove_data_end_index"]
-#    time_list = np.arange(list(map(tryFloat, data[start_index].strip().split()))[0], list(map(tryFloat, data[-end_index-1].strip().split()))[0], dt)
-    
-#    fs = 1/dt
+
     loads = np.zeros((len(data[start_index:-end_index]), 6))
     thrust = np.zeros((len(data[start_index:-end_index]),1))
     for index, line in enumerate(data[start_index:-end_index]):
@@ -197,8 +224,8 @@ class Blade(om.ExplicitComponent):
         self.add_input("number_points_chord", val = 25)
         self.add_input("number_points_radial", val = 25)
         
-        self.add_output("Vibration_index", value = 1)
-        self.add_output("Thrust", value = 1)
+        self.add_output("Vibration_index", val = 1)
+        self.add_output("Thrust", val = 1)
 #        self.add_output("FoM", value = 0)
         
     def compute(self, inputs, outputs):        
@@ -244,9 +271,34 @@ class Blade(om.ExplicitComponent):
         params_mesh["pitch_angle"] = inputs["pitch_angle"]
         params_mesh["offset_radial"] = inputs["offset_radial"]
         params_mesh["total_radius"] = inputs["total_radius"]
-        params_mesh["number_points_chord"] = inputs["number_points_chord"]
-        params_mesh["number_points_radial"] = inputs["number_points_radial"]
+        params_mesh["number_points_chord"] = param_definition["number_points_chord"]
+        params_mesh["number_points_radial"] = param_definition["number_points_radial"]
         
         outputs["Vibration_index"],outputs["Thrust"] = calculate_outputs(params_mesh)
         
-        
+
+if __name__ == "__main__":
+    model = om.Group()
+    model.add_subsystem('blade_opt', Blade())
+    for sec in range(param_definition["number_sections"]):   
+        model.add_design_var(f"radial_section_pos_{sec}")
+        for index in range(param_definition["number_weights_per_sec_airfoil"]):
+               model.add_design_var(f"weight_upper_{sec}_{index}")
+               model.add_design_var(f"weight_lower_{sec}_{index}")
+    model.add_objective('blade_opt.Thrust', scaler=-0.5)
+    model.add_objective('blade_opt.Vibration_index', scaler=1)
+    
+    prob = om.Problem()
+    prob.model = model
+
+    prob.driver = om.SimpleGADriver()
+    prob.driver.options['compute_pareto'] = True
+    prob.driver.options['pop_size'] = 5
+    prob.driver.options['max_gen'] = 2
+    prob.setup()
+    log_file_path = os.path.join(user_defined["results_dir_log"], "optimization_log.txt")
+    with open(log_file_path, "a") as log_file:
+
+        log_file.write("Optimization ended at: " + dt.datetime.now().strftime("%Y-%m-%d %H_%M_%S") + "\n")
+
+    pass

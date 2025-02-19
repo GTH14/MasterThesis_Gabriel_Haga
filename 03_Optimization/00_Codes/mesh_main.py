@@ -1,5 +1,5 @@
 import numpy as np
-from mesh_generator import mesh_generator
+from Script_mesh_generation_7A import mesh_generator_mod
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 from auxiliary_functions import create_connectivity_matrix
@@ -51,7 +51,7 @@ def mesh_files(params, name_file):
 #    -connectivity_matrix: list or array numpy
 #       List of the indices that define a element on the mesh
 # =============================================================================
-    mesh_res, mesh_res_grid_format = mesh_generator(params)
+    mesh_res, mesh_res_grid_format = mesh_generator_mod(params)
     connectivty_matrix = create_connectivity_matrix(params["number_points_chord"],
                                                 params["number_points_radial"])
     #ax = plt.figure().add_subplot(projection='3d')

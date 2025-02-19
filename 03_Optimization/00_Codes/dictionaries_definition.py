@@ -13,35 +13,6 @@ dict_pre = {
     }
  }
 
-mesh_params = {
-       "chords" : [0.1, 0.1, 0.1, 0.1],
-
-       "twists" : [0*3.14/180, 7*3.14/180, 14*3.14/180, 21*3.14/180],
-    #    "twists" : [0, 30*3.14/180, 60*3.14/180, 90*3.14/180],
-       "sweeps" : [0, 0, 0, 0],
-    #    "anhedral" : [3.14*45/180, 3.14*45/180, 3.14*45/180, 3.14*45/180],
-       "anhedral" : [0, 0, 0, 0],
-#       "airfoils_upper" : [[0.243376,0.178466,0.161219,0.180885], 
-#                           [0.243376,0.178466,0.161219,0.180885],
-#                           [0.243376,0.178466,0.161219,0.180885]],
-#       "airfoils_lower" : [[-0.101112,-0.12269,-0.116449,-0.117306], 
-#                           [-0.101112,-0.12269,-0.116449,-0.117306],
-#                           [-0.101112,-0.12269,-0.116449,-0.117306]],
-       "airfoils_upper" : [[0.244288,0.173541,0.168323,0.165304], 
-                           [0.244288,0.173541,0.168323,0.165304],
-                           [0.244288,0.173541,0.168323,0.165304],
-                           [0.244288,0.173541,0.168323,0.165304]],
-       "airfoils_lower" : [[-0.101112, -0.12269 , -0.116449, -0.117306], 
-                           [-0.101112, -0.12269 , -0.116449, -0.117306],
-                           [-0.101112, -0.12269 , -0.116449, -0.117306],
-                           [-0.101112, -0.12269 , -0.116449, -0.117306]],
-       "number_points_chord" : 100,
-       "number_points_radial" : 50,
-       "total_radius" : 3,
-       "radial_section_pos" : [0, 1/3, 2/3, 1],
-       "offset_radial" : 0.284,
-       "pitch_angle" : 5*3.14/180
-       }
 
 dict_geo = {"Mesh information" : 
             {"mesh_file" : "blade_mesh_", #r
@@ -79,12 +50,12 @@ dict_geo = {"Mesh information" :
 }
 
 dict_solver =  {
-    "execution_parameters": {
+    "Data name information": {
         "basename" : "./dust_out/sim", #r
         "basename_debug" : "",
         "debug_level" : ""
     },
-    "time_parameters": {
+    "Time parameters": {
         "tstart" :  "0.0", #r
         "tend" : "0.6  ", #r
         "timesteps" : "", #r if dt not defined
@@ -94,7 +65,7 @@ dict_solver =  {
         "output_start" : "T",
         "output_detailed_geo" : "T"
     },
-    "restart_parameters": {
+    "Restart parameters": {
         "restart_from_file" : "",
         "restart_file" : "",
         "reset_time" : ""
@@ -150,7 +121,7 @@ dict_solver =  {
         "filter_time_scale" : ""
     },
     "Fast_multipole_parameters": {
-        "fmm" : "",
+        "fmm" : "T",
         "fmm_panels" : "",
         "viscosity_effects" : "",
         "particles_redistribution" : "",
@@ -159,9 +130,9 @@ dict_solver =  {
         "HCAS" : "",
         "HCAS_time" : "",
         "HCAS_velocity" : "",
-        "box_length" : "",
-        "n_box" : "",
-        "octree_origin" : "",
+        "box_length" : "10",
+        "n_box" : "(/2, 2, 2/)",
+        "octree_origin" : "(/-10, -10, -10/)",
         "n_octree_levels" : "",
         "min_octree_part" : "",
         "multipole_degree" : "",
@@ -198,6 +169,20 @@ dict_post = {
         "average" : "",
         "avg_res" : "",
         "component" : ""
+    },
+            
+# For integral loads
+    "analysis_aeroacoustic" : {
+        "type" : "aeroacoustics" , #r
+        "name" : "acoustic", #r
+        "start_res" : "1", #r
+        "end_res" : "102", #r
+        "step_res" : "1", #r
+        "format" : "dat", #r
+        "component" : "blade", #r
+        "average" : "",
+        "wake" : "",
+        "reference_tag" : "0"
     },
 # For integral loads
     "analysis_loads" : {

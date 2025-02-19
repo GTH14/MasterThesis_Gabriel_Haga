@@ -15,7 +15,6 @@ def interface(options, pc_id):
         dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
         dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
         dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
-        parallel = ""
     elif pc_id == "htcuda150":
         dust_pre="/home/HT/ge92sos/dust/build/bin/dust_pre"
         dust="/home/HT/ge92sos/dust/build/bin/dust"
