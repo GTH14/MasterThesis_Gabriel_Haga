@@ -51,9 +51,9 @@ bounds = {"chords" : [0.05, 1],
           "twists" : [-0.3, 0.5],
           "sweeps" : [-0, 0.3],
           "anhedral" : [0, 0.4],
-          "airfoils_upper" : [-0.2, 1],
+          "airfoils_upper" : [0.01, 1],
           "airfoils_lower" : [-1, 0],
-          "total_radius" : [0, 10],
+          "total_radius" : [0.5, 10],
           "radial_section_pos" : [0, 1],
           "offset_radial" : [0, 1],
           }
@@ -170,8 +170,8 @@ def calculate_outputs(params):
 # =============================================================================
     x ,mesh_grid, z, pass_test = mesh_files(params, dict_geo["Mesh information"]["mesh_file"], input_folder)
     np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
-    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[1])
-    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[2])
+    np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
+    np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
     if not(pass_test):
         print("Bad defined mesh")
@@ -326,9 +326,9 @@ if __name__ == "__main__":
     prob.driver.options['max_gen'] = 2
     prob.driver.options['bits'] = bits
 #    prob.driver.options["multi_obj_weights"] = {}
-    prob.driver = om.ScipyOptimizeDriver()
-    prob.driver.options['optimizer'] = 'SLSQP'
-    prob.driver.options['maxiter'] = 10
+#    prob.driver = om.ScipyOptimizeDriver()
+#    prob.driver.options['optimizer'] = 'SLSQP'
+#    prob.driver.options['maxiter'] = 10
     prob.setup()
     
     for name in baseline_params:
