@@ -12,7 +12,7 @@ from auxiliary_functions import verify_te
 from mesh_main import mesh_files
 from scipy.signal import welch, periodogram, find_peaks
 from scipy.fft import fft, fftfreq
-
+from scipy.spatial.transform import Rotation as R
 run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga/03_Optimization/00_Codes'
 current_dir = os.getcwd()
 if current_dir != run_dir:
@@ -26,16 +26,16 @@ starting_time = dt.datetime.now().strftime("%Y-%m-%d_%H_%M_%S")
 user_defined = {
         "comp_name" : "blade",
         "file_name" : "blade_input.h5",
-        "u_inf" : "(/0, 57, 0/)",
+        "u_inf" : "(/57, 0, 0/)",
         "P_inf" : "101325.0",
         "a_inf" : "340.0",
         "mu_inf" : "0.000018",
         "rho_inf" : "1.225",
-        "rot_rate" : "62",
-        "inclination" : 5,
-        "n_blades" : 4,
-        "dt_timestep" : 0.0002778,
-        "simulation_time" : 0.2,
+        "rot_rate" : 62, # [rad/s]
+        "inclination" : 5, # [deg]
+        "n_blades" : 4, 
+        "angle_step" : 5, # [deg]
+        "n_rotations" : 5, # number of rotations
         "loads_dat_file_name" : "dat_loads",
 #        "n_harmonic" : 2,
         "remove_data_start_index" : 10,
@@ -47,83 +47,88 @@ user_defined = {
         "results_dir_optimization" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results")
         }
 
-param_definition = {"number_weights_per_sec_airfoil" : 4,
-                    "number_sections" : 4,
-                    "number_chord_coeffs" : 4,
-                    "number_sweep_coeffs" : 4,
-                    "number_twist_coeffs" : 4,
-                    "number_anhedral_coeffs" : 4,
-                    "number_points_chord" : 20,
-                    "number_points_radial" : 20
-                    }
-mesh_params_names = ["chords", "twists", "sweeps", "anhedral", "airfoils_upper",
-                     "airfoils_lower", "number_points_chord", "number_points_radial",
-                     "total_radius", "radial_section_pos", "offset_radial",
-                     "pitch_angle"]
-
-#input_file_types = ["pre", "solver", "post", "geom", "reference"]
 bounds = {"chords" : [0.05, 1],
           "twists" : [-0.3, 0.5],
           "sweeps" : [-0, 0.3],
           "anhedral" : [0, 0.4],
-          "airfoils_upper" : [-1, 1],
-          "airfoils_lower" : [-1, 1],
+          "airfoils_upper" : [-0.2, 1],
+          "airfoils_lower" : [-1, 0],
           "total_radius" : [0, 10],
           "radial_section_pos" : [0, 1],
           "offset_radial" : [0, 1],
           }
 baseline_params = {
-       "chords" : [0.3, 0.3, 0.3, 0.3],
-
-       "twists" : [0*3.14/180, 5*3.14/180, 10*3.14/180, 15*3.14/180],
-    #    "twists" : [0, 30*3.14/180, 60*3.14/180, 90*3.14/180],
-       "sweeps" : [0, 0, 0, 0],
-    #    "anhedral" : [3.14*45/180, 3.14*45/180, 3.14*45/180, 3.14*45/180],
-       "anhedral" : [0, 0, 0, 0],
-#       "airfoils_upper" : [[0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433], 
-#                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433],
-#                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433],
-#                           [0.170374, 0.160207, 0.143643, 0.166426, 0.110476, 0.179433]],
-#       "airfoils_lower" : [[-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433], 
-#                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
-#                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433],
-#                           [-0.170374, -0.160207, -0.143643, -0.166426, -0.110476, -0.179433]],
-#       "airfoils_upper" : [[0.206, 0.2728, 0.2292], 
-#                            [0.206, 0.2728, 0.2292],
-#                            [0.206, 0.2728, 0.2292],
-#                            [0.206, 0.2728, 0.2292]],
-#       "airfoils_lower" : [[-0.1294, -0.0036, -0.0666], 
-#                            [-0.1294, -0.0036, -0.0666],
-#                            [-0.1294, -0.0036, -0.0666],
-#                            [-0.1294, -0.0036, -0.0666]],
-       "airfoils_upper" : [[0.244288,0.173541,0.168323,0.165304], 
+        "number_points_chord" : 25,
+        "number_points_radial" : 20,
+        "total_radius" : 1,
+        "offset_radial" : 0.284,
+        "radial_section_pos" : [0, 1/3, 2/3, 1],
+        "chords" : [0.3, 0.3, 0.3, 0.3], 
+        "twists" : [0*3.14/180, 5*3.14/180, 10*3.14/180, 15*3.14/180],
+        "sweeps" : [0, 0, 0, 0],
+        "anhedral" : [0, 0, 0, 0],
+        "airfoils_upper" : [[0.244288,0.173541,0.168323,0.165304], 
                            [0.244288,0.173541,0.168323,0.165304],
                            [0.244288,0.173541,0.168323,0.165304],
                            [0.244288,0.173541,0.168323,0.165304]],
-       "airfoils_lower" : [[-0.101112, -0.12269 , -0.116449, -0.117306], 
+        "airfoils_lower" : [[-0.101112, -0.12269 , -0.116449, -0.117306], 
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306],
                            [-0.101112, -0.12269 , -0.116449, -0.117306]],
-       "number_points_chord" : 25,
-       "number_points_radial" : 30,
-       "total_radius" : 1,
-       "radial_section_pos" : [0, 1/3, 2/3, 1],
-       "offset_radial" : 0.284
        }
 
+all_dict = {"pre": dict_pre, 
+            "solver" : dict_solver, 
+            "post" : dict_post,
+            "geom" : dict_geo,
+            "ref" : dict_reference
+            }
+dict_types = ["pre", "solver", "post", "geom", "ref"]
 
+# =============================================================================
+# Organizational step: create folders, modify the dictionaries according to 
+# user defined variables and also calculate auxiliar variables
+# =============================================================================
 for var in user_defined:
     if "results" in var:
         os.makedirs(user_defined[var])
         print(f"Created a folder for {var}: {user_defined[var]} \n")
-        
 
+time_step = user_defined["angle_step"]*np.pi / (user_defined["rot_rate"] * 180)
+number_steps = int(360 * user_defined["n_rotations"] / user_defined["angle_step"]) + 1
+time_end = 360 * time_step * user_defined["n_rotations"] / user_defined["angle_step"]
+
+rot_matrix = R.from_euler("y", user_defined["inclination"], degrees = True)
+rot_matrix = rot_matrix.as_matrix()
+rot_axis = np.matmul(rot_matrix, np.array([0, 0, 1]))
+rot_axis = "(/" + str(rot_axis.tolist())[1:-2] + "/)"
+
+user_defined["dt"] = time_step
+user_defined["dt_out"] = time_step
+user_defined["tend"] = time_end
+user_defined["end_res"] = number_steps
+user_defined["rot_axis"] = rot_axis
+for dict_type in dict_types:
+    modified_dict = all_dict[dict_type]
+    if dict_type == "ref":
+        for opt in user_defined:
+            if opt in modified_dict:
+                modified_dict[opt] = str(user_defined[opt])
+        continue
+    for header in modified_dict:
+        for opt in user_defined:
+            if opt in modified_dict[header]:
+                modified_dict[header][opt] = str(user_defined[opt])
+    all_dict[dict_type] = modified_dict
+    
 def tryFloat(text):
     """Returns either the float(text) or text itself."""
     try:
         return float(text)
     except:
         return []
+#def set_dictionaries(dict_pre, dict_solver, dict_post, dict_geom, reference):
+#    pass
 
 def calculate_outputs(params):
 # =============================================================================
@@ -136,27 +141,41 @@ def calculate_outputs(params):
 # =============================================================================
     global user_defined
     global baseline_params
-    
+# =============================================================================
+# Setting up some variables for the simulation and analysis    
+# =============================================================================
     params["number_points_chord"] = baseline_params["number_points_chord"]
     params["number_points_radial"] = baseline_params["number_points_radial"]
+    params["radial_section_pos"] = baseline_params["radial_section_pos"]
+    n_blades = user_defined["n_blades"]
+    harmonic_freq = n_blades*float(user_defined["rot_rate"])
     
     current_time = dt.datetime.now().strftime("%H_%M_%S")
-    solver_folder = os.path.join(user_defined["results_dir_solver"], current_time+"_solver")
+#    solver_folder = os.path.join(user_defined["results_dir_solver"], current_time+"_solver")
+    solver_folder = user_defined["results_dir_solver"]
     post_folder = os.path.join(user_defined["results_dir_post"], current_time+"_post")
     input_folder = os.path.join(user_defined["results_dir_inputs"], current_time+"_input")
-    
-    
+# =============================================================================
+#     Creating the folder to store the data
+# =============================================================================
     if not(os.path.isdir(input_folder)):
         os.mkdir(input_folder)
     if not(os.path.isdir(solver_folder)):
         os.mkdir(solver_folder)
     if not(os.path.isdir(post_folder)):
         os.mkdir(post_folder)
-    n_blades = user_defined["n_blades"]
-    harmonic_freq = n_blades*float(user_defined["rot_rate"])
     
+# =============================================================================
+#      Simulation part    
+# =============================================================================
+    x ,mesh_grid, z, pass_test = mesh_files(params, dict_geo["Mesh information"]["mesh_file"], input_folder)
+    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
+    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[1])
+    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[2])
     
-    mesh_files(params, dict_geo["Mesh information"]["mesh_file"], input_folder)
+    if not(pass_test):
+        print("Bad defined mesh")
+        return None, None
     
     dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
     dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
@@ -168,24 +187,6 @@ def calculate_outputs(params):
     write_file_inputs("solver", dict_solver, input_folder)
     write_file_inputs("post", dict_post, input_folder)
     
-#    try:
-#        interface(option = "pre", pc_id = "htcuda150", input_files_folder=input_folder)
-#    
-#    except Exception as e:
-#        print(f"Pre-processing failed, error: {e}")
-#        return None, None
-#    try:
-#        interface(option = "solver", pc_id = "htcuda150", input_files_folder=input_folder)
-#    
-#    except Exception as e:
-#        print(f"Solver failed, error: {e}")
-#        return None, None
-#    try:
-#        interface(option = "post", pc_id = "htcuda150", input_files_folder=input_folder)
-#    
-#    except Exception as e:
-#        print(f"Post-processing failed, error: {e}")
-#        return None, None
     print("Running simulation")
     cur_dir = os.getcwd()
     if cur_dir != input_folder:
@@ -193,10 +194,26 @@ def calculate_outputs(params):
     dust_pre="/home/HT/ge92sos/dust/build/bin/dust_pre"
     dust="/home/HT/ge92sos/dust/build/bin/dust"
     dust_post="/home/HT/ge92sos/dust/build/bin/dust_post"
-    subprocess.run(dust_pre)
-    subprocess.run(dust)
-    subprocess.run(dust_post)
+    try:
+        subprocess.run(dust_pre)
+    except Exception as e:
+        print(f"Error pre-processing: {e}")
+        return None, None
+        
+    try:
+        subprocess.run(dust)
+    except Exception as e:
+        print(f"Error solver: {e}")
+        return None, None
+    try:
+        subprocess.run(dust_post)
+    except Exception as e:
+        print(f"Error post-processing: {e}")
+        return None, None
     
+# =============================================================================
+#     Extracting data from post-processing
+# =============================================================================
     file_name = dict_post["Data name information"]["basename"]+"_"+dict_post["analysis_loads"]["name"]+".dat"
     data = open(file_name, 'r')
     
@@ -267,99 +284,20 @@ def calculate_outputs(params):
 class Blade(om.ExplicitComponent):
     
     def setup(self):
-#        for sec in range(param_definition["number_sections"]):
-#            self.add_input(f"radial_section_pos_{sec}", val = baseline_params["radial_section_pos"][sec])
-#            for index in range(param_definition["number_weights_per_sec_airfoil"]):
-#                self.add_input(f"weight_upper_{sec}_{index}", val =
-#                               baseline_params["airfoils_upper"][sec][index], 
-#                               desc = "Upper surface weight coefficient")
-#                self.add_input(f"weight_lower_{sec}_{index}", val = 
-#                               baseline_params["airfoils_lower"][sec][index], 
-#                               desc = "Upper surface weight coefficient")
-#                
-#        for coeff_index in range(param_definition["number_chord_coeffs"]):
-#            self.add_input(f"weight_chord_dist_{coeff_index}", val = 
-#                           baseline_params["chords"][coeff_index], 
-#                           desc = "Chord distribution weight coefficient")
-#            
-#        for coeff_index in range(param_definition["number_sweep_coeffs"]):
-#            self.add_input(f"weight_sweep_dist_{coeff_index}", val = 
-#                           baseline_params["sweeps"][coeff_index], 
-#                           desc = "Sweep distribution weight coefficient")
-#            
-#        for coeff_index in range(param_definition["number_twist_coeffs"]):
-#            self.add_input(f"weight_twist_dist_{coeff_index}", val = 
-#                           baseline_params["twists"][coeff_index], 
-#                           desc = "Twist distribution weight coefficient")
-#        
-#        for coeff_index in range(param_definition["number_anhedral_coeffs"]):
-#            self.add_input(f"weight_anhedral_dist_{coeff_index}", val = 
-#                           baseline_params["anhedral"][coeff_index], 
-#                           desc = "Anhedral distribution weight coefficient")
-#        
-##        self.add_input("pitch_angle", val = 1)
-#        self.add_input("offset_radial", val = baseline_params["offset_radial"])
-#        self.add_input("total_radius", val =  baseline_params["total_radius"])
-#        self.add_input("number_points_chord", val = baseline_params["number_points_chord"])
-#        self.add_input("number_points_radial", val = baseline_params["number_points_radial"])
         for name in baseline_params:
             self.add_input(name, shape=np.shape(baseline_params[name]) , val = baseline_params[name])
             
         self.add_output("Vibration_index", val = 1)
         self.add_output("Thrust", val = 1)
-#        self.add_output("FoM", value = 0)
-        
-    def setup_partials(self):
-        self.declare_partials('*', '*', method ='fd')
+
+        self.declare_partials(of='*', wrt='*', method ='cs')
     def compute(self, inputs, outputs):        
 
-#        airfoil_upper = []
-#        airfoil_lower = []
-#        chord_coeffs = []
-#        sweep_coeffs = []
-#        twist_coeffs = []
-#        anhedral_coeffs = []
-#        radial_section_pos = []
-#        for sec in range(param_definition["number_sections"]):
-#            airfoil_upper_sec = []
-#            airfoil_lower_sec = []
-#            radial_section_pos.append(inputs[f"radial_section_pos_{sec}"])
-#            for index in range(param_definition["number_weights_per_sec_airfoil"]):
-#                airfoil_upper_sec.append(inputs[f"weight_upper_{sec}_{index}"])
-#                airfoil_lower_sec.append(inputs[f"weight_lower_{sec}_{index}"])
-#            airfoil_upper.append(airfoil_upper_sec)
-#            airfoil_lower.append(airfoil_lower_sec)
-#            
-#        for coeff_index in range(param_definition["number_chord_coeffs"]):
-#            chord_coeffs.append(inputs[f"weight_chord_dist_{coeff_index}"])
-#            
-#        for coeff_index in range(param_definition["number_sweep_coeffs"]):
-#            sweep_coeffs.append(inputs[f"weight_sweep_dist_{coeff_index}"])
-#            
-#        for coeff_index in range(param_definition["number_twist_coeffs"]):
-#            twist_coeffs.append(inputs[f"weight_twist_dist_{coeff_index}"])
-#        
-#        for coeff_index in range(param_definition["number_anhedral_coeffs"]):
-#            anhedral_coeffs.append(inputs[f"weight_anhedral_dist_{coeff_index}"])
-#        
-#        params_mesh = dict()
-#        params_mesh["chords"] = chord_coeffs
-#        params_mesh["sweeps"] = sweep_coeffs
-#        params_mesh["twists"] = twist_coeffs
-#        params_mesh["anhedral"] = anhedral_coeffs
-#        params_mesh["airfoils_upper"] = airfoil_upper
-#        params_mesh["airfoils_lower"] = airfoil_lower
-#        params_mesh["radial_section_pos"] = radial_section_pos
-#        
-##        params_mesh["pitch_angle"] = inputs["pitch_angle"]
-#        params_mesh["offset_radial"] = inputs["offset_radial"]
-#        params_mesh["total_radius"] = inputs["total_radius"]
-#        params_mesh["number_points_chord"] = param_definition["number_points_chord"]
-#        params_mesh["number_points_radial"] = param_definition["number_points_radial"]
 #        
         params_mesh = dict()
         for name in baseline_params:
-            if name == "number_points_chord" or name == "number_points_radial":
+            if (name == "number_points_chord" or name == "number_points_radial"
+                or name == "radial_section_pos"):
                 continue
             params_mesh[name] = inputs[name]
         outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
@@ -368,43 +306,14 @@ class Blade(om.ExplicitComponent):
 if __name__ == "__main__":
     model = om.Group()
     model.add_subsystem('blade_opt', Blade())
-#    for sec in range(param_definition["number_sections"]):   
-#        model.add_design_var(f"blade_opt.radial_section_pos_{sec}", lower =
-#                             bounds["radial_section_pos"][0], 
-#                             upper = bounds["radial_section_pos"][1])
-#        for index in range(param_definition["number_weights_per_sec_airfoil"]):
-#               model.add_design_var(f"blade_opt.weight_upper_{sec}_{index}",
-#                                     lower = bounds["airfoils_upper"][0],
-#                                     upper = bounds["airfoils_upper"][1])
-#               
-#               model.add_design_var(f"blade_opt.weight_lower_{sec}_{index}",
-#                                    lower = bounds["airfoils_lower"][0],
-#                                    upper = bounds["airfoils_lower"][1])
-#    for coeff_index in range(param_definition["number_chord_coeffs"]):
-#        model.add_design_var(f"blade_opt.weight_chord_dist_{coeff_index}",
-#                                 lower = bounds["chords"][0],
-#                                 upper = bounds["chords"][1])
-#        
-#    for coeff_index in range(param_definition["number_sweep_coeffs"]):
-#        model.add_design_var(f"blade_opt.weight_sweep_dist_{coeff_index}",
-#                                 lower = bounds["sweeps"][0],
-#                                 upper = bounds["sweeps"][1])
-#        
-#    for coeff_index in range(param_definition["number_twist_coeffs"]):
-#        model.add_design_var(f"blade_opt.weight_twist_dist_{coeff_index}",
-#                                 lower = bounds["twists"][0],
-#                                 upper = bounds["twists"][1])
-#    
-#    for coeff_index in range(param_definition["number_anhedral_coeffs"]):
-#        model.add_design_var(f"blade_opt.weight_anhedral_dist_{coeff_index}",
-#                                 lower = bounds["anhedral"][0],
-#                                 upper = bounds["anhedral"][1])
-                             
-    
+    bits = dict()
     for name in baseline_params:
-        if name == "number_points_chord" or name == "number_points_radial":
+        if (name == "number_points_chord" or name == "number_points_radial"
+            or name == "radial_section_pos"):
                 continue
-        model.add_design_var("blade_opt."+name)
+        model.add_design_var("blade_opt."+name, lower = bounds[name][0], 
+                             upper = bounds[name][1])
+        bits[name] = 12
 #    model.add_objective('blade_opt.Thrust', scaler=-0.5)
     model.add_objective('blade_opt.Vibration_index', scaler=1)
     
@@ -412,47 +321,22 @@ if __name__ == "__main__":
     prob.model = model
 
     prob.driver = om.SimpleGADriver()
+#    prob.driver.options['compute_pareto'] = True
+    prob.driver.options['pop_size'] = 4
+    prob.driver.options['max_gen'] = 2
+    prob.driver.options['bits'] = bits
+#    prob.driver.options["multi_obj_weights"] = {}
+    prob.driver = om.ScipyOptimizeDriver()
     prob.driver.options['optimizer'] = 'SLSQP'
     prob.driver.options['maxiter'] = 10
     prob.setup()
-#    prob.driver.options['compute_pareto'] = True
-#    prob.driver.options['pop_size'] = 2
-#    prob.driver.options['max_gen'] = 2
-#    prob.driver.options["multi_obj_weights"] = {}
-    prob.setup()
     
     for name in baseline_params:
-        if name == "number_points_chord" or name == "number_points_radial":
+        if (name == "number_points_chord" or name == "number_points_radial"
+            or name == "radial_section_pos"):
             continue
         prob.model.set_val("blade_opt." + name, baseline_params[name])
-#    for sec in range(param_definition["number_sections"]):   
-#        prob.model.set_val(f"blade_opt.radial_section_pos_{sec}", 
-#                           baseline_params["radial_section_pos"][sec])
-#        for index in range(param_definition["number_weights_per_sec_airfoil"]):
-#               prob.model.set_val(f"blade_opt.weight_upper_{sec}_{index}",
-#                                  baseline_params["airfoils_upper"][sec][index])
-#               prob.model.set_val(f"blade_opt.weight_lower_{sec}_{index}",
-#                                  baseline_params["airfoils_lower"][sec][index])
-#    for coeff_index in range(param_definition["number_chord_coeffs"]):
-#        prob.model.set_val(f"blade_opt.weight_chord_dist_{coeff_index}",
-#                           baseline_params["chords"][coeff_index])
-#        
-#    for coeff_index in range(param_definition["number_sweep_coeffs"]):
-#        prob.model.set_val(f"blade_opt.weight_sweep_dist_{coeff_index}",
-#                           baseline_params["sweeps"][coeff_index])
-#        
-#    for coeff_index in range(param_definition["number_twist_coeffs"]):
-#        prob.model.set_val(f"blade_opt.weight_twist_dist_{coeff_index}",
-#                           baseline_params["twists"][coeff_index])
-#    
-#    for coeff_index in range(param_definition["number_anhedral_coeffs"]):
-#        prob.model.set_val(f"blade_opt.weight_anhedral_dist_{coeff_index}",
-#                            baseline_params["anhedral"][coeff_index])
-#    prob.model.set_val("blade_opt.offset_radial", baseline_params["offset_radial"])
-#    prob.model.set_val("blade_opt.total_radius", baseline_params["total_radius"])
-#    prob.model.set_val("blade_opt.number_points_chord", baseline_params["number_points_chord"])
-#    prob.model.set_val("blade_opt.number_points_radial", baseline_params["number_points_radial"])
-#    
+        
     prob.run_driver()
 
     pass

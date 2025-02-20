@@ -44,7 +44,7 @@ results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence
 while angle_step <= 5:
     # Redefine the number of points chordwise
     # Recalculate the mesh and save the dat files which define it
-    time_step = angle_step/(62.831853*180/2*np.pi)
+    time_step = angle_step/(62.831853*180/np.pi)
     n_sim = 360*n_rotations/angle_step
     
     solver_folder = results_folder+"/dust_out_"+str(counter)
@@ -59,9 +59,9 @@ while angle_step <= 5:
     if not(os.path.isdir(input_folder)):
         os.mkdir(input_folder)
     dict_solver["execution_parameters"]["basename"] = solver_folder+"/sim"
-    dict_solver["time_parameters"]["tend"] = n_sim*time_step
-    dict_solver["time_parameters"]["dt"] = time_step
-    dict_solver["time_parameters"]["dt_out"] = time_step
+    dict_solver["time_parameters"]["tend"] = str(n_sim*time_step)
+    dict_solver["time_parameters"]["dt"] = str(time_step)
+    dict_solver["time_parameters"]["dt_out"] = str(time_step)
     
     
     dict_post["Data name information"]["data_basename"] = solver_folder+"/sim"
@@ -71,7 +71,7 @@ while angle_step <= 5:
     
     for name in dict_post:
         if "analysis" in name:
-            dict_post[name]["end_res"] = n_sim
+            dict_post[name]["end_res"] = str(int(n_sim+1))
             
     mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder)
     modify_reference("reference", dict_reference, input_folder)
@@ -87,7 +87,7 @@ while angle_step <= 5:
     
     print(t1-t0)
     counter_str = str(counter)
-    np.savetxt(f"{results_folder}/runtime_{counter_str}.txt", runtime_list)
+#    np.savetxt(f"{results_folder}/runtime_{counter_str}.txt", runtime_list)
     counter += 1
     angle_step += 1
     

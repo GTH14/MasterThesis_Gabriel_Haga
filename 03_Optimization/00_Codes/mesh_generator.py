@@ -25,7 +25,7 @@ def mesh_generator(params):
 # =============================================================================
 #     Defining the parameters using the dictionary input
 # =============================================================================
-
+    pass_test = True
     chord_control_points = params["chords"]
     quarter_pos_control_points = params["sweeps"]
     twist_control_points = params["twists"]
@@ -68,8 +68,13 @@ def mesh_generator(params):
     anhedral_dist = anhedral_dist*180/(np.pi)
     
     for section in range(len(radial_section_pos)):
-        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.001,  chord_normalized_pos)
+        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.000,  chord_normalized_pos)
+        
     
+        diff_surfs = upper_surf[1:, section] - lower_surf[::-1, section]
+#        print((diff_surfs<0).any)
+        if (diff_surfs<0).any():
+            pass_test = False
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
 # =============================================================================
@@ -179,4 +184,4 @@ def mesh_generator(params):
                               np.reshape(mesh_final[1,:], (number_points_radial,2*number_points_chord+1)),
                               np.reshape(mesh_final[2,:], (number_points_radial,2*number_points_chord+1)),)
     mesh_final = np.transpose(mesh_final)
-    return mesh_final, mesh_final_grid_format
+    return mesh_final, mesh_final_grid_format, pass_test

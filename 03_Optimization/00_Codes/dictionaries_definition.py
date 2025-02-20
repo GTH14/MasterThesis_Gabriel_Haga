@@ -70,7 +70,7 @@ dict_solver =  {
         "restart_file" : "",
         "reset_time" : ""
     },
-    "input_files": {
+    "Input files": {
         "reference_file" : "reference.in", #r obs.: this file 
 # should be written manually according to the references frames you want to define
 # a default file was written previously based on the most cases
@@ -130,9 +130,9 @@ dict_solver =  {
         "HCAS" : "",
         "HCAS_time" : "",
         "HCAS_velocity" : "",
-        "box_length" : "10",
+        "box_length" : "20",
         "n_box" : "(/2, 2, 2/)",
-        "octree_origin" : "(/-10, -10, -10/)",
+        "octree_origin" : "(/-20, -20, -20/)",
         "n_octree_levels" : "5",
         "min_octree_part" : "5",
         "multipole_degree" : "2",
@@ -199,5 +199,6 @@ dict_post = {
     }
 }
  
-dict_reference = {"rot_rate" : "62"
+dict_reference = {"rot_rate" : "62",
+                  "rot_axis" : "(/0, 0, 1/)"
 }

@@ -23,7 +23,7 @@ mesh_params = {
         "radial_section_pos" : [0, 1/3, 2/3, 1],
         "offset_radial" : 0.284
         }
-mesh_res, mesh_res_grid_format = mesh_generator(mesh_params)
+mesh_res, mesh_res_grid_format, pass_test = mesh_generator(mesh_params)
 ##
 #connectivty_matrix = create_connectivity_matrix(mesh_params["number_points_chord"],
 #                                                mesh_params["number_points_radial"])
@@ -51,7 +51,7 @@ def mesh_files(params, name_file, save_folder):
 #    -connectivity_matrix: list or array numpy
 #       List of the indices that define a element on the mesh
 # =============================================================================
-    mesh_res, mesh_res_grid_format = mesh_generator(params)
+    mesh_res, mesh_res_grid_format, pass_test = mesh_generator(params)
     connectivty_matrix = create_connectivity_matrix(params["number_points_chord"],
                                                 params["number_points_radial"])
 #    ax = plt.figure().add_subplot(projection='3d')
@@ -59,7 +59,7 @@ def mesh_files(params, name_file, save_folder):
 #    plt.show()
     #ax.plot_surface(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     #ax.scatter(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
-    
+#    if mesh_res_grid_format[2,]-mesh_res_grid_format[2]
     np.savetxt(f"{save_folder}/{name_file}rr.dat", mesh_res, fmt=['%.15f', '%.15f', '%.15f'])
     np.savetxt(f"{save_folder}/{name_file}ee.dat", connectivty_matrix, fmt=['%d', '%d', '%d', '%d'])
-    return mesh_res, mesh_res_grid_format, connectivty_matrix
+    return mesh_res, mesh_res_grid_format, connectivty_matrix, pass_test
