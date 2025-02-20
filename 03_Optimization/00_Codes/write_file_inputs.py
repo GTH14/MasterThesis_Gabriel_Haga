@@ -124,7 +124,7 @@ def modify_reference(name_file, dict_config, save_folder):
 # new value for these parameters    
 # output:
 # - rewritten file with new parameter values
-    file = open(f"{name_file}.in", "r")
+    file = open(f"./{name_file}.in", "r")
     fileread = file.read()
     for opt in dict_config:
         fileread = re.sub(opt+" = .*", f"{opt} = {dict_config[opt]}", fileread)

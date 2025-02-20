@@ -27,8 +27,8 @@ def mesh_generator(params):
 # =============================================================================
 
     chord_control_points = params["chords"]
-    twist_control_points = params["twists"]
     quarter_pos_control_points = params["sweeps"]
+    twist_control_points = params["twists"]
     anhedral_control_points = params["anhedral"]
     airfoils_upper = params["airfoils_upper"]
     airfoils_lower = params["airfoils_lower"]
@@ -47,7 +47,7 @@ def mesh_generator(params):
     N2 = 0
     number_chords_generate = 150
     number_radial_generate = 300
-    radius_normalized_pos = np.log10(np.linspace(1, 10, number_radial_generate))
+    radius_normalized_pos = np.linspace(0, 1, number_radial_generate)
     zeta = np.linspace(0, 2*np.pi, 2*number_chords_generate+1)
     chord_normalized_pos = 0.5*(np.cos(zeta) + 1)
     
@@ -68,7 +68,7 @@ def mesh_generator(params):
     anhedral_dist = anhedral_dist*180/(np.pi)
     
     for section in range(len(radial_section_pos)):
-        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0,  chord_normalized_pos)
+        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.001,  chord_normalized_pos)
     
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
@@ -94,19 +94,19 @@ def mesh_generator(params):
     points_ref_lower = (chord_normalized_pos_lower, radial_section_pos)
     points_ref_upper = (chord_normalized_pos_upper, radial_section_pos)
     
-#    zeta_interp = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
-#    chord_normalized_interp = (-np.cos(zeta_interp) + 1)
-    zeta_interp = np.linspace(0, 2*np.pi, 2*number_points_chord+1)
-    chord_normalized_interp = 0.5*(np.cos(zeta_interp) + 1)
+    zeta_interp = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
+    chord_normalized_interp = (-np.cos(zeta_interp) + 1)
+#    zeta_interp = np.linspace(0, 2*np.pi, 2*number_points_chord+1)
+#    chord_normalized_interp = 0.5*(np.cos(zeta_interp) + 1)
     zero_index_interp = np.where(chord_normalized_interp == 0)[0][0]
     chord_lower_interp = chord_normalized_interp[:zero_index_interp]
     chord_lower_interp = np.flip(chord_lower_interp)
     chord_upper_interp = chord_normalized_interp[zero_index_interp:]
     
     
-    radius_interp = 1/np.log10(5)*np.log10(np.linspace(1,5, number_points_radial))
-#    zeta_radius = np.linspace(0,np.pi/2, number_points_radial)
-#    radius_interp = np.sin(zeta_radius)
+#    radius_interp = 1/np.log10(5)*np.log10(np.linspace(1,5, number_points_radial))
+    zeta_radius = np.linspace(0,np.pi/2, number_points_radial)
+    radius_interp = np.sin(zeta_radius)
 #    index_threshhold = np.where(np.diff(radius_interp) < 0.02)[0]
 #    if index_threshhold.size != 0:
 #        radius_interp[index_threshhold[0]:] = np.arange(
@@ -118,11 +118,9 @@ def mesh_generator(params):
     lower_surf = np.flip(lower_surf, axis = 0)
 
     lower_surf_mesh = interpn(points_ref_lower, lower_surf,
-                              (chord_lower_interp, radius_lower_interp),
-                              method = 'splinef2d')
+                              (chord_lower_interp, radius_lower_interp))
     upper_surf_mesh = interpn(points_ref_upper, upper_surf, 
-                              (chord_upper_interp, radius_upper_interp ),
-                               method = 'splinef2d')
+                              (chord_upper_interp, radius_upper_interp ))
     
 # =============================================================================
 #     Interpolating the curves
@@ -171,7 +169,7 @@ def mesh_generator(params):
                                 2*number_points_chord+1)
     mesh_final = mesh_with_anhedral
     
-    mesh_final = correct_pitch_angle(mesh_final, twist_dist, radius_normalized_pos)
+#    mesh_final = correct_pitch_angle(mesh_final, twist_dist, radius_normalized_pos)
     
     mesh_final[1,:] = mesh_final[1,:]*total_radius + offset_radial
 #    mesh_final[0,:] = mesh_final[0,:] + chord_dist[0]*1/4
@@ -182,5 +180,3 @@ def mesh_generator(params):
                               np.reshape(mesh_final[2,:], (number_points_radial,2*number_points_chord+1)),)
     mesh_final = np.transpose(mesh_final)
     return mesh_final, mesh_final_grid_format
-
-

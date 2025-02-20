@@ -15,18 +15,18 @@ def tryFloat(text):
     except:
         return []
 
-rms_fx = []
-rms_fy = []
-rms_fz = []
-
-rms_mx = []
-rms_my = []
-rms_mz = []
+#rms_fx = []
+#rms_fy = []
+#rms_fz = []
+#
+#rms_mx = []
+#rms_my = []
+#rms_mz = []
 
 index_cut = 10
 
 old_loads = []
-for num_results in range(2, 22):
+for num_results in range(5, 12):
     num_elem = 10+(num_results-1)*5
     path_file = os.path.join(path_results, folder_post+str(num_results),
                              file_name+str(num_results)+file_extension)
@@ -45,13 +45,13 @@ for num_results in range(2, 22):
         line_float = list(map(tryFloat, line.strip().split()))
         loads[index, :] = line_float[1:7]
 #    
-    if num_results > 2:
-        rms_fx.append(np.sqrt(1/len(loads[:,0])*np.sum(((loads[:,0]-old_loads[:,0]))**2)))
-        rms_fy.append(np.sqrt(1/len(loads[:,1])*np.sum(((loads[:,1]-old_loads[:,1]))**2)))
-        rms_fz.append(np.sqrt(1/len(loads[:,2])*np.sum(((loads[:,2]-old_loads[:,2]))**2)))
-        rms_mx.append(np.sqrt(1/len(loads[:,3])*np.sum(((loads[:,3]-old_loads[:,3]))**2)))
-        rms_my.append(np.sqrt(1/len(loads[:,4])*np.sum(((loads[:,4]-old_loads[:,4]))**2)))
-        rms_mz.append(np.sqrt(1/len(loads[:,5])*np.sum(((loads[:,5]-old_loads[:,5]))**2)))
+#    if num_results > 2:
+#        rms_fx.append(np.sqrt(1/len(loads[:,0])*np.sum(((loads[:,0]-old_loads[:,0]))**2)))
+#        rms_fy.append(np.sqrt(1/len(loads[:,1])*np.sum(((loads[:,1]-old_loads[:,1]))**2)))
+#        rms_fz.append(np.sqrt(1/len(loads[:,2])*np.sum(((loads[:,2]-old_loads[:,2]))**2)))
+#        rms_mx.append(np.sqrt(1/len(loads[:,3])*np.sum(((loads[:,3]-old_loads[:,3]))**2)))
+#        rms_my.append(np.sqrt(1/len(loads[:,4])*np.sum(((loads[:,4]-old_loads[:,4]))**2)))
+#        rms_mz.append(np.sqrt(1/len(loads[:,5])*np.sum(((loads[:,5]-old_loads[:,5]))**2)))
         
         
         
@@ -179,10 +179,10 @@ for num_results in range(2, 22):
     old_loads = loads
 #    pass
 
-index_converge_fx = np.argwhere(np.array(rms_fx)<1)
-index_converge_fy = np.argwhere(np.array(rms_fy)<1e-3)
-index_converge_fz = np.argwhere(np.array(rms_fz)<1e-3)
-index_converge_mx = np.argwhere(np.array(rms_mx)<1e-3)
-index_converge_my = np.argwhere(np.array(rms_my)<1e-3)
-index_converge_mz = np.argwhere(np.array(rms_mz)<1e-3)
+#index_converge_fx = np.argwhere(np.array(rms_fx)<1)
+#index_converge_fy = np.argwhere(np.array(rms_fy)<1e-3)
+#index_converge_fz = np.argwhere(np.array(rms_fz)<1e-3)
+#index_converge_mx = np.argwhere(np.array(rms_mx)<1e-3)
+#index_converge_my = np.argwhere(np.array(rms_my)<1e-3)
+#index_converge_mz = np.argwhere(np.array(rms_mz)<1e-3)
 

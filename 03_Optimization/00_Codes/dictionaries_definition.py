@@ -8,7 +8,7 @@ dict_pre = {
     },
     "Trailing edge options" : 
     {
-        "tol_se_wing" : "0.0001", 
+        "tol_se_wing" : "0.001", 
         "inner_product_te" : "-0.9" 
     }
  }
@@ -33,7 +33,7 @@ dict_geo = {"Mesh information" :
              },
              "Trailing edge options" :
              {
-                 "tol_se_wing" : "0.0001",
+                 "tol_se_wing" : "0.001",
                  "inner_product_te:" : "-0.9",
                  "proj_te" : "",
                  "proj_te_dir" : "",
@@ -133,9 +133,9 @@ dict_solver =  {
         "box_length" : "10",
         "n_box" : "(/2, 2, 2/)",
         "octree_origin" : "(/-10, -10, -10/)",
-        "n_octree_levels" : "",
-        "min_octree_part" : "",
-        "multipole_degree" : "",
+        "n_octree_levels" : "5",
+        "min_octree_part" : "5",
+        "multipole_degree" : "2",
         "dyn_layers" : "",
         "nmax_octree_levels" : "",
         "leaves_time_ratio" : ""
@@ -160,7 +160,7 @@ dict_post = {
         "type" : "viz" , #r
         "name" : "visual_pressure_mesh", #r
         "start_res" : "1", #r
-        "end_res" : "102", #r
+        "end_res" : "101", #r
         "step_res" : "1", #r
         "format" : "vtk", #r
         "variable" : "pressure", #r
@@ -176,7 +176,7 @@ dict_post = {
         "type" : "aeroacoustics" , #r
         "name" : "acoustic", #r
         "start_res" : "1", #r
-        "end_res" : "102", #r
+        "end_res" : "101", #r
         "step_res" : "1", #r
         "format" : "dat", #r
         "component" : "blade", #r
@@ -189,7 +189,7 @@ dict_post = {
         "type" : "integral_loads" , #r
         "name" : "dat_loads_base", #r
         "start_res" : "1", #r
-        "end_res" : "102", #r
+        "end_res" : "101", #r
         "step_res" : "1", #r
         "format" : "dat", #r
         "component" : "blade", #r
