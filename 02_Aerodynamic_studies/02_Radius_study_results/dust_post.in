@@ -1,11 +1,11 @@
 ! Data name information 
-data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results_ht180_2/dust_out_3/sim 
-basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Radius_results/dust_post_out_23/post 
+data_basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Test_MultiThreads/dust_out_1/sim 
+basename = /home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/Test_MultiThreads/dust_post_out_21/post 
 
 ! Analysis definitions 
 analysis= { 
 type = viz 
-name = visual_pressure_mesh3 
+name = visual_pressure_mesh1 
 start_res = 1 
 end_res = 361 
 step_res = 1 
@@ -16,7 +16,7 @@ wake = T
 ! Analysis definitions 
 analysis= { 
 type = viz 
-name = visual_pressure_mesh3_no_wake 
+name = visual_pressure_mesh1_no_wake 
 start_res = 1 
 end_res = 361 
 step_res = 1 
@@ -28,7 +28,7 @@ wake = F
 ! Analysis definitions 
 analysis= { 
 type = integral_loads 
-name = dat_loads_base_3 
+name = dat_loads_base_1 
 start_res = 1 
 end_res = 361 
 step_res = 1 

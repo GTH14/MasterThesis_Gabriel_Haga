@@ -7,9 +7,9 @@ def tryFloat(text):
         return float(text)
     except:
         return 
-with open("/home/HT/ge92sos/Results/03_Optimization/2025-02-20_18_15_33_input_files/18_15_33_input/mesh_grid_chord.txt", 'r') as file_chord:
-    with open("/home/HT/ge92sos/Results/03_Optimization/2025-02-20_18_15_33_input_files/18_15_33_input/mesh_grid_radial.txt", 'r') as file_radial:
-        with open("/home/HT/ge92sos/Results/03_Optimization/2025-02-20_18_15_33_input_files/18_15_33_input/mesh_grid_height.txt", 'r') as file_height:
+with open("/home/HT/ge92sos/Results/03_Optimization/2025-02-21_09_18_29_input_files/09_18_29_input/mesh_grid_chord.txt", 'r') as file_chord:
+    with open("/home/HT/ge92sos/Results/03_Optimization/2025-02-21_09_18_29_input_files/09_18_29_input/mesh_grid_radial.txt", 'r') as file_radial:
+        with open("/home/HT/ge92sos/Results/03_Optimization/2025-02-21_09_18_29_input_files/09_18_29_input/mesh_grid_height.txt", 'r') as file_height:
             data_chord = file_chord.read().splitlines(True)
             data_radial = file_radial.read().splitlines(True)
             data_height = file_height.read().splitlines(True)

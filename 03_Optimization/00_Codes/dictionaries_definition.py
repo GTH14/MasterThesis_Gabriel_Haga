@@ -8,8 +8,8 @@ dict_pre = {
     },
     "Trailing edge options" : 
     {
-        "tol_se_wing" : "0.001", 
-        "inner_product_te" : "-0.9" 
+        "tol_se_wing" : "0.0001", 
+        "inner_product_te" : "-0.5" 
     }
  }
 
@@ -33,8 +33,8 @@ dict_geo = {"Mesh information" :
              },
              "Trailing edge options" :
              {
-                 "tol_se_wing" : "0.001",
-                 "inner_product_te:" : "-0.9",
+                 "tol_se_wing" : "0.0001",
+                 "inner_product_te:" : "-0.5",
                  "proj_te" : "",
                  "proj_te_dir" : "",
                  "proj_te_dir" : "",
@@ -200,5 +200,6 @@ dict_post = {
 }
  
 dict_reference = {"rot_rate" : "62",
-                  "rot_axis" : "(/0, 0, 1/)"
+                  "rot_axis" : "(/0, 0, 1/)",
+                  "n_blades" : 2,
 }

@@ -4,7 +4,7 @@ from scipy.signal import welch as periodogram
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 import openmdao.api as om
-
+from scipy.fft import fft, fftfreq
 def tryFloat(text):
     """Returns only the float(text) and remove the char elements."""
     try:
@@ -161,7 +161,7 @@ def tryFloat(text):
 
 # =============================================================================
 # Testing Genetic Algorithm from OpenMDAO
-# =============================================================================
+## =============================================================================
 class ActuatorDisc(om.ExplicitComponent):
     """Simple wind turbine model based on actuator disc theory"""
 
@@ -169,7 +169,7 @@ class ActuatorDisc(om.ExplicitComponent):
 
         # Inputs
         self.add_input('a', 0.5, desc="Induced Velocity Factor")
-        self.add_input('xy', np.array([[2,5],[4,3]]), units="m**2", desc="Rotor disc area")
+        self.add_input('A', 1, units="m**2", desc="Rotor disc area")
         self.add_input('rho', 1.225, units="kg/m**3", desc="air density")
         self.add_input('Vu', 10.0, units="m/s", desc="Freestream air velocity, upstream of rotor")
 
@@ -198,25 +198,24 @@ class ActuatorDisc(om.ExplicitComponent):
 
         a = inputs['a']
         Vu = inputs['Vu']
-        Area = inputs['xy'][0,0]*inputs['xy'][0,1]
-        correc_factor = inputs['xy'][1,0]*inputs['xy'][1,1]
+        Area = inputs['A']
         qA = .5 * inputs['rho'] * Area * Vu ** 2
 
         outputs['Vd'] = Vd = Vu * (1 - 2 * a)
         outputs['Vr'] = .5 * (Vu + Vd)
 
         outputs['Ct'] = Ct = 4 * a * (1 - a)
-        outputs['thrust'] = Ct * qA/correc_factor
+        outputs['thrust'] = Ct * qA
 
         outputs['Cp'] = Cp = Ct * (1 - a)
-        outputs['power'] = Cp * qA * Vu/correc_factor
+        outputs['power'] = Cp * qA * Vu
 
 
 prob = om.Problem()
 model = prob.model
 model.add_subsystem("a_disc", ActuatorDisc(), promotes_inputs=['a', 'xy', 'rho', 'Vu'])
-model.add_design_var('a', lower = 0, upper=1)
-model.add_design_var('xy', lower = 0.1, upper = 10)
+model.add_design_var('A', lower = 0.1, upper = 10)
+model.add_design_var('a', lower = 0, upper=model.a_disclget_val('A'))
 
 model.add_objective('a_disc.thrust', scaler = 1)
 model.add_objective('a_disc.power', scaler = -1)
@@ -224,7 +223,7 @@ model.add_objective('a_disc.power', scaler = -1)
 prob.driver = om.SimpleGADriver()
 prob.driver.options['bits'] = {"a":8, "xy":32}
 prob.driver.options["pop_size"] = 200
-prob.driver.options["compute_pareto"] = False
+prob.driver.options["compute_pareto"] = True
 
 prob.setup()
 prob.set_val('a', 0.5)
@@ -234,3 +233,77 @@ prob.set_val('Vu', 10.0, units='m/s')
 prob.run_driver()
 print(prob.get_val('xy'))
 print(prob.get_val('a'))
+# =============================================================================
+#         Testing calculate function
+# =============================================================================
+#harmonic_freq = 4*62/(2*np.pi)
+#file_name = "/home/HT/ge92sos/Results/03_Optimization/2025-02-21_10_51_43_post/10_51_43_post/post_dat_loads_base.dat"       
+#data = open(file_name, 'r')
+#    
+#data = data.read().splitlines(True)
+#t0 = list(map(tryFloat, data[4].strip().split()))[0]
+#t1 = list(map(tryFloat, data[5].strip().split()))[0]
+#
+##start_index = user_defined["remove_data_start_index"]
+##end_index = user_defined["remove_data_end_index"]
+#
+#loads = np.zeros((len(data[10:-10]), 6))
+#thrust = np.zeros((len(data[10:-10]),1))
+#for index, line in enumerate(data[10:-10]):
+#    line_float = list(map(tryFloat, line.strip().split()))
+#    loads[index, :] = line_float[1:7]
+#    thrust = np.sqrt(loads[index, 1]**2+loads[index, 2]**2)
+#
+#mean_thrust = np.mean(thrust)
+#
+#fft_fx = 2*np.abs(fft((loads[:, 0]-np.mean(loads[:, 0]))/len(loads[:,0])))
+#fft_fy = 2*np.abs(fft((loads[:, 1]-np.mean(loads[:, 1]))/len(loads[:,0])))
+#fft_fz = 2*np.abs(fft((loads[:, 2]-np.mean(loads[:, 2]))/len(loads[:,0])))
+#fft_mx = 2*np.abs(fft((loads[:, 3]-np.mean(loads[:, 3]))/len(loads[:,0])))
+#fft_my = 2*np.abs(fft((loads[:, 4]-np.mean(loads[:, 4]))/len(loads[:,0])))
+#fft_mz = 2*np.abs(fft((loads[:, 5]-np.mean(loads[:, 5]))/len(loads[:,0])))
+#
+#freq_fft = fftfreq(fft_fx.size, d=t1-t0)
+#
+#plt.plot(freq_fft, fft_fx)
+#index_peak_fx = find_peaks(fft_fx)[0]
+#index_peak_fy = find_peaks(fft_fy)[0]
+#index_peak_fz = find_peaks(fft_fz)[0]
+#index_peak_mx = find_peaks(fft_mx)[0]
+#index_peak_my = find_peaks(fft_my)[0]
+#index_peak_mz = find_peaks(fft_mz)[0]
+#
+#
+#peak_fx = fft_fx[index_peak_fx]
+#peak_fy = fft_fy[index_peak_fy]
+#peak_fz = fft_fz[index_peak_fz]
+#peak_mx = fft_mx[index_peak_mx]
+#peak_my = fft_my[index_peak_my]
+#peak_mz = fft_mz[index_peak_mz]
+#
+#freq_peak_fx = freq_fft[index_peak_fx]
+#freq_peak_fy = freq_fft[index_peak_fy]
+#freq_peak_fz = freq_fft[index_peak_fz]
+#freq_peak_mx = freq_fft[index_peak_mx]
+#freq_peak_my = freq_fft[index_peak_my]
+#freq_peak_mz = freq_fft[index_peak_mz]
+#
+#n_harmonic_amplitude_fx = peak_fx[np.argwhere(np.abs(freq_peak_fx-harmonic_freq)==np.min(np.abs(freq_peak_fx-harmonic_freq)))]
+#n_harmonic_amplitude_fy = peak_fy[np.argwhere(np.abs(freq_peak_fy-harmonic_freq)==np.min(np.abs(freq_peak_fy-harmonic_freq)))]
+#n_harmonic_amplitude_fz = peak_fz[np.argwhere(np.abs(freq_peak_fz-harmonic_freq)==np.min(np.abs(freq_peak_fz-harmonic_freq)))]
+#n_harmonic_amplitude_mx = peak_mx[np.argwhere(np.abs(freq_peak_mx-harmonic_freq)==np.min(np.abs(freq_peak_mx-harmonic_freq)))]
+#n_harmonic_amplitude_my = peak_my[np.argwhere(np.abs(freq_peak_my-harmonic_freq)==np.min(np.abs(freq_peak_my-harmonic_freq)))]
+#n_harmonic_amplitude_mz = peak_mz[np.argwhere(np.abs(freq_peak_mz-harmonic_freq)==np.min(np.abs(freq_peak_mz-harmonic_freq)))]
+#
+#vibration_index = (np.sqrt(n_harmonic_amplitude_fx**2+
+#                           n_harmonic_amplitude_fy**2+
+#                           n_harmonic_amplitude_fz**2)
+#                + 1/0.5*np.sqrt(
+#                        n_harmonic_amplitude_mx**2+
+#                        n_harmonic_amplitude_my**2+
+#                        n_harmonic_amplitude_mz**2))[0][0]
+#print(vibration_index)
+#print(mean_thrust)
+#
+#
+#

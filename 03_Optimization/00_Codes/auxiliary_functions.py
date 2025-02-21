@@ -245,3 +245,9 @@ def correct_pitch_angle(mesh, twist_dist, radial_dist):
     mesh_final = np.matmul(rotation_matrix, mesh)
     
     return mesh_final
+
+def anhedral_function(mesh, number_per_section, anhedral_dist):
+    for section_index in range(len(anhedral_dist)):
+        mesh[2,section_index*number_per_section:(section_index+1)*number_per_section] -= anhedral_dist[section_index]
+        
+    return mesh

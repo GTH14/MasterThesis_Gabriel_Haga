@@ -1,6 +1,6 @@
 import numpy as np
 from scipy.interpolate import interpn
-from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist, connecting_te, correct_pitch_angle
+from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist, connecting_te, correct_pitch_angle, anhedral_function
 from matplotlib import pyplot as plt
 
 def mesh_generator(params):
@@ -65,16 +65,17 @@ def mesh_generator(params):
     anhedral_dist = cst_spanwise_dist(anhedral_control_points, radius_normalized_pos, N1, N2)
     
     twist_dist = twist_dist*180/(np.pi)
-    anhedral_dist = anhedral_dist*180/(np.pi)
+#    anhedral_dist = anhedral_dist*180/(np.pi)
     
     for section in range(len(radial_section_pos)):
         lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.000,  chord_normalized_pos)
-        
+#        zind = np.where(chord_normalized_pos == 0)[0][0]
+#        plt.plot(chord_normalized_pos[zind:], upper_surf[:,section])
     
-        diff_surfs = upper_surf[1:, section] - lower_surf[::-1, section]
-#        print((diff_surfs<0).any)
-        if (diff_surfs<0).any():
-            pass_test = False
+#        diff_surfs = upper_surf[1:, section] - lower_surf[::-1, section]
+##        print((diff_surfs<0).any)
+#        if (diff_surfs<0).any():
+#            pass_test = False
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
 # =============================================================================
@@ -126,7 +127,8 @@ def mesh_generator(params):
                               (chord_lower_interp, radius_lower_interp))
     upper_surf_mesh = interpn(points_ref_upper, upper_surf, 
                               (chord_upper_interp, radius_upper_interp ))
-    
+#    print(chord_normalized_pos_upper)
+#    print( radial_section_pos)
 # =============================================================================
 #     Interpolating the curves
 # =============================================================================
@@ -145,6 +147,7 @@ def mesh_generator(params):
     for radial_index in range(number_points_radial):
         lower_surf_mesh[radial_index, :] = chord_dist_interp[radial_index]*lower_surf_mesh[radial_index,:]
         upper_surf_mesh[radial_index, :] = chord_dist_interp[radial_index]*upper_surf_mesh[radial_index,:]
+        
         
         chord_lower_mesh[radial_index, :]= (chord_dist_interp[radial_index]*(chord_lower_interp[radial_index, :] - 1/4)
         + quarter_chord_pos_interp[radial_index]) 
@@ -169,12 +172,13 @@ def mesh_generator(params):
     
     mesh_with_twist = rotate_function(mesh_unrotated, twist_dist_interp, 'twist', 
                                       2*number_points_chord+1, quarter_chord_pos_interp)
-
-    mesh_with_anhedral = rotate_function(mesh_with_twist, anhedral_dist_interp, 'anhedral',
-                                2*number_points_chord+1)
+    mesh_with_anhedral = anhedral_function(mesh_with_twist, 2*number_points_chord+1, 
+                                           anhedral_dist_interp)
+#    mesh_with_anhedral = rotate_function(mesh_with_twist, anhedral_dist_interp, 'anhedral',
+#                                2*number_points_chord+1)
     mesh_final = mesh_with_anhedral
     
-#    mesh_final = correct_pitch_angle(mesh_final, twist_dist, radius_normalized_pos)
+    mesh_final = correct_pitch_angle(mesh_final, twist_dist, radius_normalized_pos)
     
     mesh_final[1,:] = mesh_final[1,:]*total_radius + offset_radial
 #    mesh_final[0,:] = mesh_final[0,:] + chord_dist[0]*1/4
