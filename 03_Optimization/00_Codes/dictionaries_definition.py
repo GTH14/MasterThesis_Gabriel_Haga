@@ -9,7 +9,7 @@ dict_pre = {
     "Trailing edge options" : 
     {
         "tol_se_wing" : "0.0001", 
-        "inner_product_te" : "-0.5" 
+        "inner_product_te" : "-0.7" 
     }
  }
 
@@ -34,7 +34,7 @@ dict_geo = {"Mesh information" :
              "Trailing edge options" :
              {
                  "tol_se_wing" : "0.0001",
-                 "inner_product_te:" : "-0.5",
+                 "inner_product_te:" : "-0.7",
                  "proj_te" : "",
                  "proj_te_dir" : "",
                  "proj_te_dir" : "",

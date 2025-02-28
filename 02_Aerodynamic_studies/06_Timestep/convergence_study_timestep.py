@@ -29,19 +29,19 @@ def tryFloat(text):
 # Writes the pre and solver input files since they did not change
 # =============================================================================
 rot_rate = 62.831853
-angle_step = 1
+angle_step = 6
 n_rotations = 1
-counter = 1
+counter = 5
 
 runtime_list = []
 
 print(f"simulation with"+str(mesh_params['number_points_chord'])+"chordwise}")
-results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/04_Timestep/00_Try"
+results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/04_Timestep/01_Trial"
 # =============================================================================
 # Runs the loop to get the results for the convergence study first it is for 
 # the radius elements
 # =============================================================================
-while angle_step <= 5:
+while angle_step <= 8:
     # Redefine the number of points chordwise
     # Recalculate the mesh and save the dat files which define it
     time_step = angle_step/(62.831853*180/np.pi)
@@ -81,7 +81,7 @@ while angle_step <= 5:
     write_file_inputs("post", dict_post,input_folder)
     
     t0 = time()
-    interface(options = "all", pc_id = "htcuda150", input_files_folder=input_folder) 
+    interface(options = "all", pc_id = "htcuda180", input_files_folder=input_folder) 
     t1 = time()
     runtime_list.append(t1-t0)
     

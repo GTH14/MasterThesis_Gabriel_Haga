@@ -336,8 +336,8 @@ class Blade(om.ExplicitComponent):
                            baseline_params["anhedral"][coeff_index], 
                            desc = "Anhedral distribution weight coefficient")
         
-        self.add_input("offset_radial", val = baseline_params["offset_radial"])
-        self.add_input("total_radius", val =  baseline_params["total_radius"])
+#        self.add_input("offset_radial", val = baseline_params["offset_radial"])
+#        self.add_input("total_radius", val =  baseline_params["total_radius"])
         
         self.add_output("Vibration_index", val = 1)
         self.add_output("Thrust", val = 1)

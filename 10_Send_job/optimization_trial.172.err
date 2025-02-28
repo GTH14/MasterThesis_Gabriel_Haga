@@ -1,0 +1,54 @@
+/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py:942: OMDeprecationWarning:OpenMDAO support for Python version 3.7 will end soon.
+Traceback (most recent call last):
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script_differential_algorithm.py", line 403, in compute
+    outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
+  File "optimization_script_differential_algorithm.py", line 375, in calculate_outputs
+    return vibration_index/user_defined["vibration_index_0"], mean_thrust/user_defined["thrust_0"]
+KeyError: 'vibration_index_0'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "optimization_script_differential_algorithm.py", line 429, in <module>
+    prob.run_driver()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 740, in run_driver
+    return driver.run()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/differential_evolution_driver.py", line 325, in run
+    self._randomstate, F, Pc)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/differential_evolution_driver.py", line 653, in execute_ga
+    fitness[ii], success, _ = self.objfun(population[ii], 0)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/differential_evolution_driver.py", line 445, in objective_callback
+    model.run_solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 4558, in run_solve_nonlinear
+    self._solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/group.py", line 3669, in _solve_nonlinear
+    self._nonlinear_solver._solve_with_cache_check()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/nonlinear/nonlinear_runonce.py", line 26, in _solve_with_cache_check
+    self.solve()  # don't use caching
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/nonlinear/nonlinear_runonce.py", line 45, in solve
+    self._gs_iter()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/solver.py", line 803, in _gs_iter
+    subsys._solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 318, in _solve_nonlinear
+    self._compute_wrapper()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "/HTOpt/anaconda/3.7/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2681, in _call_user_function
+    f"{self.msginfo}: Error calling {fname}(), {err}").with_traceback(trace)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script_differential_algorithm.py", line 403, in compute
+    outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
+  File "optimization_script_differential_algorithm.py", line 375, in calculate_outputs
+    return vibration_index/user_defined["vibration_index_0"], mean_thrust/user_defined["thrust_0"]
+KeyError: "'blade_opt' <class Blade>: Error calling compute(), 'vibration_index_0'"

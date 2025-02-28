@@ -1,0 +1,101 @@
+Created a folder for results_dir_optimization: /home/HT/ge92sos/Results/03_Optimization/2025-02-27__16_19_15_optimization_results 
+
+Created a folder for results_dir_solver: /home/HT/ge92sos/Results/03_Optimization/2025-02-27__16_19_15_optimization_results/Solver 
+
+Created a folder for results_dir_post: /home/HT/ge92sos/Results/03_Optimization/2025-02-27__16_19_15_optimization_results/Post 
+
+Created a folder for results_dir_inputs: /home/HT/ge92sos/Results/03_Optimization/2025-02-27__16_19_15_optimization_results/Input_files 
+
+[0.96750491 0.67359899 0.50472971]
+[0.72281593 0.41860708 0.44610707]
+[0.37785371 0.51840785 0.68917511]
+[0.63867439 0.24252482 0.6576665 ]
+[0.51840785 0.8457732  0.39169999]
+[0.67359899 0.89354076 0.93638438]
+[0.61103211 0.37785371 0.67359899]
+[0.39169999 0.55618487 0.47294497]
+[0.50472971 0.85464846 0.68917511]
+[0.96089087 0.96089087 0.96089087]
+[0.94576278 0.06357518 0.14808228]
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 9 elements at the trailing edge, with 10 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "blade_input.h5"
+Created geometry in:     0.019 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.113 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.023 s.
+
+------ Completed all preliminary operations in:     0.334 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of   289 simulation time:    0.0000
+Elapsed wall time:     0.334
+Assembled linear system in:     0.063 s.
+Solved linear system in:     0.129 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.007 s.
+
+--> Step     2 of   289 simulation time:    0.0014
+Elapsed wall time:     0.872
+Assembled linear system in:     0.067 s.
+Solved linear system in:     0.469 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.008 s.
+
+--> Step     3 of   289 simulation time:    0.0028
+Elapsed wall time:     1.741
+Assembled linear system in:     0.064 s.
+Solved linear system in:     0.444 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.008 s.
+
+--> Step     4 of   289 simulation time:    0.0042
+Elapsed wall time:     2.587
+Assembled linear system in:     0.061 s.
+Solved linear system in:     0.205 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.007 s.
+
+--> Step     5 of   289 simulation time:    0.0056
+Elapsed wall time:     3.202
+Assembled linear system in:     0.063 s.
+Solved linear system in:     0.281 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.006 s.
+
+--> Step     6 of   289 simulation time:    0.0070
+Elapsed wall time:     3.888
+Assembled linear system in:     0.060 s.
+Solved linear system in:     0.332 s.
+Updated wake in:     0.049 s.
+Updated geometry in:     0.007 s.
+
+--> Step     7 of   289 simulation time:    0.0084
+Elapsed wall time:     4.630

@@ -8,6 +8,10 @@ from write_file_inputs import write_file_inputs, modify_reference,interface, wri
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, mesh_params, dict_geo
 #from dictionaries_definition import *
 from mesh_main import mesh_files
+#from package_mesh import write_file_inputs as wt
+#from 01_Mesh_generator.00_Codes import dictionaries_definition
+#from 01_Mesh_generator.00_Codes import mesh_main
+
 
 def tryFloat(text):
     """Returns either the float(text) or text itself."""

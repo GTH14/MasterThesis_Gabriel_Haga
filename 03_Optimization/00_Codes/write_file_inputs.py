@@ -20,9 +20,13 @@ def interface(options, pc_id, input_files_folder):
         dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
         dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
     elif pc_id == "htcuda150":
-        dust_pre="/home/HT/ge92sos/dust/build/bin/dust_pre"
-        dust="/home/HT/ge92sos/dust/build/bin/dust"
-        dust_post="/home/HT/ge92sos/dust/build/bin/dust_post"
+        dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
+        dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
+        dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
+    elif pc_id == "htcuda180":
+        dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+        dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+        dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
 #    dust_pre = "dust_pre"
 #    dust = "dust"
 #    dust_post = "dust_post"
