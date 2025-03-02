@@ -156,6 +156,35 @@ def class_shape(w, x, N1, N2, dz):
     y = C * S + x * dz
 
     return y
+def cst_thick_camber(weights_thick, weigths_camber, number_points_chords):
+# =============================================================================
+# 
+#     Compute the Class-Shape Function (CSF) y-coordinates.
+# 
+#     Inputs:
+#     weights_thick : list or numpy array
+#         CST weights for the thickness distribution
+#     weigths_camber : list or numpy array
+#         CST weights for the camber distribution
+#     number_points_chords : int
+#         Number of points chordwise
+# 
+#     Outputs:
+#     
+# =============================================================================
+    zeta = np.linspace(0, np.pi/2, number_points_chords)
+    chord_dist = (1 - np.cos(zeta))
+    print(chord_dist)
+    N1 = 0.5
+    N2 = 1
+    
+    N1_camber = 1
+    N2_camber = 1
+    camber_line = class_shape(weigths_camber, chord_dist,N1_camber, N2_camber, 0.0)
+    thickness = class_shape(weights_thick, chord_dist, N1, N2, 0.0)
+    
+    return camber_line, thickness, chord_dist
+
 
 def create_connectivity_matrix(number_points_chord, number_points_radial):
 # =============================================================================
@@ -251,3 +280,29 @@ def anhedral_function(mesh, number_per_section, anhedral_dist):
 #        print(mesh[:,section_index*number_per_section:(section_index+1)*number_per_section])
         mesh[2,section_index*number_per_section:(section_index+1)*number_per_section] -= anhedral_dist[section_index]
     return mesh
+
+if __name__ == "__main__":
+    weights_camber = np.array([0.1, 0.1, 0.1])
+    weights_thickness = np.array([0.2, 0.1, 0.2])
+    
+    num_chord = 20
+    
+    camber_line, thickness, chord_dist = cst_thick_camber(weights_camber, weights_thickness, num_chord)
+    
+    theta = np.diff(camber_line)/np.diff(chord_dist)
+    
+    chord_upper = chord_dist[1:] - np.multiply(thickness[1:], np.sin(theta))
+    surf_upper = camber_line[1:] + np.multiply(thickness[1:], np.cos(theta))
+    
+    chord_lower = chord_dist[:-1] + np.multiply(thickness[:-1], np.sin(theta))
+    surf_lower = camber_line[:-1] - np.multiply(thickness[:-1], np.cos(theta))
+    
+    chord_lower = np.concatenate((chord_lower, [chord_upper[-1]]))
+    chord_upper = np.concatenate(([chord_lower[0]], chord_upper))
+    
+    surf_lower = np.concatenate((surf_lower, [surf_upper[-1]]))
+    surf_upper = np.concatenate(([surf_lower[0]], surf_upper))
+    plt.figure(1)
+    plt.plot(chord_upper, surf_upper)
+    plt.plot(chord_lower, surf_lower)
+    plt.show()
