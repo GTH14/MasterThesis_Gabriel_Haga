@@ -36,14 +36,23 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
     mesh_rotated = mesh_unrotated.copy()
     if type_rotation == "twist":
         add_term = quarter_pos[0]
+        for index_rot in range(len(angle_dist)):
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
+            
+            mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
+                    rotational_matrices[index_rot], mesh_unrotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term[index_rot]
     else:
-        add_term = np.zeros((len(angle_dist),1))
-    for index_rot in range(len(angle_dist)):
-        mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
-        
-        mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
-                rotational_matrices[index_rot], mesh_unrotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
-        mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term[index_rot]
+        for index_rot in range(len(angle_dist)):
+            if index_rot == 0:
+                continue
+            else:
+                add_term = mesh_rotated[1,(index_rot-1)*number_points_per_section:(index_rot)*number_points_per_section]
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term
+            
+            mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
+                    rotational_matrices[index_rot], mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term
         
 #        ax = plt.figure().add_subplot(projection='3d')
 #        ax.scatter(mesh_rotated[0,:], mesh_rotated[1,:], mesh_rotated[2,:])
@@ -172,9 +181,9 @@ def cst_thick_camber(weights_thick, weigths_camber, number_points_chords):
 #     Outputs:
 #     
 # =============================================================================
-    zeta = np.linspace(0, np.pi/2, number_points_chords)
-    chord_dist = (1 - np.cos(zeta))
-    print(chord_dist)
+    zeta = np.linspace(0, np.pi, number_points_chords)
+    chord_dist = 1/2*(1 - np.cos(zeta))
+#    print(chord_dist)
     N1 = 0.5
     N2 = 1
     
@@ -262,14 +271,14 @@ def connecting_te(mesh_final, number_per_section, number_section):
     
     return mesh_final
 
-def correct_pitch_angle(mesh, twist_dist, radial_dist, pitch_angle):
+def correct_pitch_angle(mesh, twist_dist, radial_dist):
 # =============================================================================
 #     Discover how many degrees of twist the 75% of the blade has and rotates
 #    all the mesh to make it 0
 # =============================================================================
     index_75 = np.where(np.abs(radial_dist-0.75 ) == np.min(np.abs(radial_dist-0.75)))[0][0]
     twist_angle = twist_dist[index_75]
-    rotation_object = R.from_euler('y' , -twist_angle+pitch_angle, degrees = True)
+    rotation_object = R.from_euler('y' , -twist_angle, degrees = True)
     rotation_matrix = rotation_object.as_matrix()
     mesh_final = np.matmul(rotation_matrix, mesh)
     
@@ -281,28 +290,76 @@ def anhedral_function(mesh, number_per_section, anhedral_dist):
         mesh[2,section_index*number_per_section:(section_index+1)*number_per_section] -= anhedral_dist[section_index]
     return mesh
 
+
+def set_axes_equal(ax):
+    """
+    Make axes of 3D plot have equal scale so that spheres appear as spheres,
+    cubes as cubes, etc.
+
+    Input
+      ax: a matplotlib axis, e.g., as output from plt.gca().
+    """
+
+    x_limits = ax.get_xlim3d()
+    y_limits = ax.get_ylim3d()
+    z_limits = ax.get_zlim3d()
+
+    x_range = abs(x_limits[1] - x_limits[0])
+    x_middle = np.mean(x_limits)
+    y_range = abs(y_limits[1] - y_limits[0])
+    y_middle = np.mean(y_limits)
+    z_range = abs(z_limits[1] - z_limits[0])
+    z_middle = np.mean(z_limits)
+
+    # The plot bounding box is a sphere in the sense of the infinity         
+    # norm, hence I call half the max range the plot radius.
+    plot_radius = 0.5*max([x_range, y_range, z_range])
+
+    ax.set_xlim3d([x_middle - plot_radius, x_middle + plot_radius])
+    ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
+    ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
+    
 if __name__ == "__main__":
-    weights_camber = np.array([0.1, 0.1, 0.1])
-    weights_thickness = np.array([0.2, 0.1, 0.2])
+    weights_camber = np.array([0.1, 0.2, 0.5, 0.2, 0.1])
+    weights_thickness = np.array([0.4, 0.3, 0.2])
     
-    num_chord = 20
+    num_chord = 300
     
-    camber_line, thickness, chord_dist = cst_thick_camber(weights_camber, weights_thickness, num_chord)
+    camber_line, thickness, chord_dist = cst_thick_camber(weights_thickness,weights_camber, num_chord)
     
-    theta = np.diff(camber_line)/np.diff(chord_dist)
+    theta = np.arctan(np.diff(camber_line)/np.diff(chord_dist))
     
-    chord_upper = chord_dist[1:] - np.multiply(thickness[1:], np.sin(theta))
-    surf_upper = camber_line[1:] + np.multiply(thickness[1:], np.cos(theta))
+    chord_upper = chord_dist[1:] - np.multiply(thickness[1:]/2, np.sin(theta))
+    surf_upper = camber_line[1:] + np.multiply(thickness[1:]/2, np.cos(theta))
     
-    chord_lower = chord_dist[:-1] + np.multiply(thickness[:-1], np.sin(theta))
-    surf_lower = camber_line[:-1] - np.multiply(thickness[:-1], np.cos(theta))
+    chord_lower = chord_dist[1:] + np.multiply(thickness[1:]/2, np.sin(theta))
+    surf_lower = camber_line[1:] - np.multiply(thickness[1:]/2, np.cos(theta))
     
-    chord_lower = np.concatenate((chord_lower, [chord_upper[-1]]))
-    chord_upper = np.concatenate(([chord_lower[0]], chord_upper))
+    chord_lower = np.concatenate(([0], chord_lower))
+    chord_upper = np.concatenate(([0], chord_upper))
     
-    surf_lower = np.concatenate((surf_lower, [surf_upper[-1]]))
-    surf_upper = np.concatenate(([surf_lower[0]], surf_upper))
+    surf_lower = np.concatenate(([0], surf_lower))
+    surf_upper = np.concatenate(([0], surf_upper))
+    
+    surf_upper_mod = camber_line + thickness/2
+    surf_lower_mod = camber_line - thickness/2
+    
+    radius = weights_thickness[0]**2/8
+    x_radius = radius*np.cos(theta[0])-radius*np.cos(np.linspace(0,2*np.pi, 300))
+    y_radius = radius*np.sin(np.linspace(0,2*np.pi, 300))+radius*np.sin(theta[0])
     plt.figure(1)
+#    ax = plt.Axes(1)
     plt.plot(chord_upper, surf_upper)
     plt.plot(chord_lower, surf_lower)
-    plt.show()
+    
+    plt.plot(chord_dist, surf_lower_mod)
+    plt.plot(chord_dist, surf_upper_mod)
+    plt.plot(chord_dist, camber_line)
+    plt.axis('equal')
+#    for index in range(len(chord_upper)):
+#        plt.plot([chord_lower[index], chord_upper[index]], [surf_lower[index], surf_upper[index]], color='r')
+#    plt.plot(chord_dist, thickness)
+    plt.plot(x_radius, y_radius)
+#    plt.figure(2)
+#    plt.plot(chord_dist[:-1], theta*180/np.pi)
+#    plt.show()

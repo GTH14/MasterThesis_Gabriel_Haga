@@ -36,14 +36,23 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
     mesh_rotated = mesh_unrotated.copy()
     if type_rotation == "twist":
         add_term = quarter_pos[0]
+        for index_rot in range(len(angle_dist)):
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
+            
+            mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
+                    rotational_matrices[index_rot], mesh_unrotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term[index_rot]
     else:
-        add_term = np.zeros((len(angle_dist),1))
-    for index_rot in range(len(angle_dist)):
-        mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
-        
-        mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
-                rotational_matrices[index_rot], mesh_unrotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
-        mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term[index_rot]
+        for index_rot in range(len(angle_dist)):
+            if index_rot == 0:
+                continue
+            else:
+                add_term = mesh_rotated[1,(index_rot-1)*number_points_per_section:(index_rot)*number_points_per_section]
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term
+            
+            mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
+                    rotational_matrices[index_rot], mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+            mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term
         
 #        ax = plt.figure().add_subplot(projection='3d')
 #        ax.scatter(mesh_rotated[0,:], mesh_rotated[1,:], mesh_rotated[2,:])
@@ -156,6 +165,35 @@ def class_shape(w, x, N1, N2, dz):
     y = C * S + x * dz
 
     return y
+def cst_thick_camber(weights_thick, weigths_camber, number_points_chords):
+# =============================================================================
+# 
+#     Compute the Class-Shape Function (CSF) y-coordinates.
+# 
+#     Inputs:
+#     weights_thick : list or numpy array
+#         CST weights for the thickness distribution
+#     weigths_camber : list or numpy array
+#         CST weights for the camber distribution
+#     number_points_chords : int
+#         Number of points chordwise
+# 
+#     Outputs:
+#     
+# =============================================================================
+    zeta = np.linspace(0, np.pi, number_points_chords)
+    chord_dist = 1/2*(1 - np.cos(zeta))
+#    print(chord_dist)
+    N1 = 0.5
+    N2 = 1
+    
+    N1_camber = 1
+    N2_camber = 1
+    camber_line = class_shape(weigths_camber, chord_dist,N1_camber, N2_camber, 0.0)
+    thickness = class_shape(weights_thick, chord_dist, N1, N2, 0.0)
+    
+    return camber_line, thickness, chord_dist
+
 
 def create_connectivity_matrix(number_points_chord, number_points_radial):
 # =============================================================================
@@ -248,6 +286,35 @@ def correct_pitch_angle(mesh, twist_dist, radial_dist):
 
 def anhedral_function(mesh, number_per_section, anhedral_dist):
     for section_index in range(len(anhedral_dist)):
+#        print(mesh[:,section_index*number_per_section:(section_index+1)*number_per_section])
         mesh[2,section_index*number_per_section:(section_index+1)*number_per_section] -= anhedral_dist[section_index]
-        
     return mesh
+
+
+def set_axes_equal(ax):
+    """
+    Make axes of 3D plot have equal scale so that spheres appear as spheres,
+    cubes as cubes, etc.
+
+    Input
+      ax: a matplotlib axis, e.g., as output from plt.gca().
+    """
+
+    x_limits = ax.get_xlim3d()
+    y_limits = ax.get_ylim3d()
+    z_limits = ax.get_zlim3d()
+
+    x_range = abs(x_limits[1] - x_limits[0])
+    x_middle = np.mean(x_limits)
+    y_range = abs(y_limits[1] - y_limits[0])
+    y_middle = np.mean(y_limits)
+    z_range = abs(z_limits[1] - z_limits[0])
+    z_middle = np.mean(z_limits)
+
+    # The plot bounding box is a sphere in the sense of the infinity         
+    # norm, hence I call half the max range the plot radius.
+    plot_radius = 0.5*max([x_range, y_range, z_range])
+
+    ax.set_xlim3d([x_middle - plot_radius, x_middle + plot_radius])
+    ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
+    ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])

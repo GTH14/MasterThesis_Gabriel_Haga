@@ -68,8 +68,20 @@ bounds = {"chords" : [0.05, 0.3],
           "twists" : [-10*np.pi/180, 20*np.pi/180],
           "sweeps" : [-0.1, 0.1],
           "anhedral" : [0, 0.3],
-          "airfoils_upper" : [[0.3, 0.02, 0.02],[1, 1, 1]],
-          "airfoils_lower" : [[0.3, 0.02, 0.02],[1, 1, 1]],
+          "camber" : {"min" : [[0, 0, 0],
+                              [0, 0, 0],
+                              [0, 0, 0]],
+                     "max" : [[0.5, 0.7, 0.5],
+                              [0.5, 0.7, 0.5], 
+                              [0.5, 0.7, 0.5]]
+                     },
+          "thickness" : {"min" : [[0.4, 0.05, 0.05],
+                                  [0.4, 0.05, 0.05],
+                                  [0.4, 0.05, 0.05]],
+                         "max" : [[1, 1, 0.84],
+                                  [1, 1, 0.84], 
+                                  [1, 1, 0.84]]
+                         },
           "pos_mid_section" : [0.10, 0.90]
           }   
 baseline_params = {
@@ -78,13 +90,13 @@ baseline_params = {
         "sweeps" : [0, 0, 0],
         "anhedral" : [0, 0, 0],
         
-        "airfoils_upper" : [[0.244288, 0.173541, 0.165304], 
-                           [0.244288, 0.173541, 0.165304],
-                           [0.244288, 0.173541, 0.165304]],
+        "camber" : [[0.4, 0.173541, 0.165304], 
+                   [0.4, 0.173541, 0.165304],
+                   [0.4, 0.173541, 0.165304]],
                             
-        "airfoils_lower" : [[0.101112, 0.12269, 0.117306], 
-                           [0.101112, 0.12269, 0.117306],
-                           [0.101112, 0.12269, 0.117306]],
+        "thickness" : [[0.101112, 0.12269, 0.117306], 
+                       [0.101112, 0.12269, 0.117306],
+                       [0.101112, 0.12269, 0.117306]],
        }
 
 all_dict = {"pre": dict_pre, 
@@ -159,22 +171,22 @@ def tryFloat(text):
     except:
         return []
 #    return user_defined
-def calculate_constraints(params):
-    weights_upper = params["airfoils_upper"]
-    weights_lower = params["airfoils_lower"]
-    
-    weight_upper_N = weights_upper[:,-1]
-    weight_lower_N = weights_lower[:,-1]
+#def calculate_constraints(params):
+#    weights_upper = params["airfoils_upper"]
+#    weights_lower = params["airfoils_lower"]
 #    
-#    print(weight_upper_N)
-#    print(weight_lower_N)
-#    print(np.arctan(weight_upper_N)*180/np.pi)
-#    print(np.arctan(weight_lower_N)*180/np.pi)  
-    constraint_te = np.cos((np.arctan(weight_upper_N)+np.arctan(weight_lower_N)))
-#    print(constraint_te)
-    camber = weights_upper - weights_lower
-    constraint_camber = int((camber<0).any())
-    return constraint_te, constraint_camber
+#    weight_upper_N = weights_upper[:,-1]
+#    weight_lower_N = weights_lower[:,-1]
+##    
+##    print(weight_upper_N)
+##    print(weight_lower_N)
+##    print(np.arctan(weight_upper_N)*180/np.pi)
+##    print(np.arctan(weight_lower_N)*180/np.pi)  
+#    constraint_te = np.cos((np.arctan(weight_upper_N)+np.arctan(weight_lower_N)))
+##    print(constraint_te)
+#    camber = weights_upper - weights_lower
+#    constraint_camber = int((camber<0).any())
+#    return constraint_te, constraint_camber
 
 def calculate_outputs(params):
 # =============================================================================
@@ -196,7 +208,7 @@ def calculate_outputs(params):
     mesh_params["total_radius"] = user_defined["total_radius"]
     mesh_params["offset_radial"] = user_defined["offset_radial"]
     mesh_params["radial_section_pos"] = [0, mesh_params["pos_mid_section"][0], 1]
-    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
+#    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
 #    n_blades = user_defined["n_blades"]
     
     mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
@@ -224,28 +236,15 @@ def calculate_outputs(params):
 #      Simulation part    
 # =============================================================================
 #    try:
-    x ,mesh_grid, z, pass_test = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"],
+    x ,mesh_grid, z = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"],
                                             input_folder)
 #    except Exception as e:
 #        print(f"Mesh error :{e}")
 #        return None, None
-    with open(input_folder+"/"+"log_file.txt", "a") as log_file:
-        log_file.write(f"\n \n Simulation ran in {current_time_fmt}")
-        log_file.write("The design variables this simulation are: \n ")
-        log_file.write(f"chord dist: {params['chords']}\n")
-        log_file.write(f"twist dist: {params['twists']}\n")
-        log_file.write(f"anhedral dist: {params['anhedral']}\n")
-        log_file.write(f"sweeps dist: {params['sweeps']}\n")
-        log_file.write(f"total radius: {params['total_radius']}\n")
-        log_file.write(f"upper airfoil: {params['airfoils_upper']}\n")
-        log_file.write(f"lower airfoil: {params['airfoils_lower']}\n")
-    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
-    np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
-    np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
-    if not(pass_test):
-        print("Bad defined mesh")
-        return None, None
+#    if not(pass_test):
+#        print("Bad defined mesh")
+#        return None, None
     
     dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
     dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
@@ -367,12 +366,24 @@ def calculate_outputs(params):
                             n_harmonic_amplitude_mz**2))
     print(vibration_index)
     print(mean_thrust)
-    plt.figure(1)
-    plt.scatter(len(next(os.walk(user_defined["results_dir_inputs"]))[1]), vibration_index)
-    plt.scatter(len(next(os.walk(user_defined["results_dir_inputs"]))[1]), mean_thrust)
-    plt.show()
-    time.sleep(2)
-    plt.close(1)
+    with open(input_folder+"/"+"log_file.txt", "a") as log_file:
+        log_file.write(f"\n \n Simulation ran in {current_time_fmt}")
+        log_file.write("The design variables this simulation are: \n ")
+        log_file.write(f"chord dist: {params['chords']}\n")
+        log_file.write(f"twist dist: {params['twists']}\n")
+        log_file.write(f"anhedral dist: {params['anhedral']}\n")
+        log_file.write(f"sweeps dist: {params['sweeps']}\n")
+        log_file.write(f"total radius: {params['total_radius']}\n")
+        log_file.write(f"camber airfoil: {params['camber']}\n")
+        log_file.write(f"thickness airfoil: {params['thickness']}\n")
+        log_file.write(f"Thrust : {mean_thrust}")
+        log_file.write(f"Vibration index : {mean_thrust}")
+    with open(user_defined["results_dir_optimization"]+"/"+"output.dat", "a") as output_file:
+        output_file.write(f"{vibration_index}, {mean_thrust} \n")
+    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
+    np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
+    np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
+    
     return vibration_index, mean_thrust
     
 class Blade(om.ExplicitComponent):
@@ -381,9 +392,7 @@ class Blade(om.ExplicitComponent):
         for name in baseline_params:
             self.add_input(name, shape=np.shape(baseline_params[name]) , val = np.array(baseline_params[name]))
         self.add_input("pos_mid_section", val = 0.5)
- 
-        self.add_output("constraint_te", val = np.array([0.71,0.71,0.71]))           
-        self.add_output("constraint_camber", val = 1)
+
         self.add_output("Vibration_index", val = 1)
         self.add_output("Thrust", val = 1)
 
@@ -394,13 +403,7 @@ class Blade(om.ExplicitComponent):
         for name in baseline_params:
             params_mesh[name] = inputs[name]
         params_mesh["pos_mid_section"] = inputs["pos_mid_section"]
-        outputs["constraint_te"], outputs["constraint_camber"] = calculate_constraints(params_mesh)
-        print(outputs["constraint_te"])
-        if (outputs["constraint_te"]<np.array([0.71,0.71,0.71])).any(): 
-#            print('TE constraint not respected!')
-            raise om.AnalysisError('TE constraint not respected!')
-        if outputs["constraint_camber"]>2 or outputs["constraint_camber"]<0.5: 
-            raise om.AnalysisError('camber constraint not respected!')
+
         outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
         
 
@@ -409,27 +412,30 @@ if __name__ == "__main__":
     model.add_subsystem('blade_opt', Blade())
     bits = dict()
     for index, name in enumerate(baseline_params):
-#        if "airfoils" in name:
-#            model.add_design_var("blade_opt."+name, lower = bounds[name][index][0], 
-#                             upper = bounds[name][index][1])
-#            continue
+        if name == "camber" or name == "thickness":
+            model.add_design_var("blade_opt."+name, lower = bounds[name]["min"], 
+                             upper = bounds[name]["max"])
+            continue
         model.add_design_var("blade_opt."+name, lower = bounds[name][0], 
                              upper = bounds[name][1])
         
-    model.add_objective('blade_opt.Thrust', scaler=-1)
+#    model.add_objective('blade_opt.Thrust', scaler=-1)
     model.add_objective('blade_opt.Vibration_index', scaler=1)
 
     prob = om.Problem()
     prob.model = model
 
     prob.driver = om.DifferentialEvolutionDriver()
-    prob.driver.options['pop_size'] = 10
-    prob.driver.options['max_gen'] = 5
-    prob.driver.options['multi_obj_weights'] = {'blade_opt.Thrust' : 0.2, 'blade_opt.Vibration_index': 0.8}
-    prob.model.add_constraint('blade_opt.constraint_te', lower= np.array([0.7,0.7,0.7]))
-    prob.model.add_constraint('blade_opt.constraint_camber', lower = 0.5, upper = 2)
+    prob.driver.options['pop_size'] = 20
+    prob.driver.options['max_gen'] = 20
+#    prob.driver.options['multi_obj_weights'] = {'blade_opt.Thrust' : 0.2, 'blade_opt.Vibration_index': 0.8}
+#    prob.model.add_constraint('blade_opt.constraint_te', lower= np.array([0.7,0.7,0.7]))
+#    prob.model.add_constraint('blade_opt.constraint_camber', lower = 0.5, upper = 2)
+    prob.model.add_constraint('blade_opt.Thrust', lower = 5500)
     prob.setup()  
 #    for name, initial_value in baseline_params.items():
 #        prob.set_val("blade_opt." + name, initial_value)
 #      
+    with open(user_defined["results_dir_optimization"]+"/"+"output.dat", "w") as output_file:
+        output_file.write("Vibration_Index  Mean_Thrust \n")
     prob.run_driver()
