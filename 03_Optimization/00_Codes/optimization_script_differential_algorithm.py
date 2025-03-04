@@ -64,10 +64,10 @@ user_defined = {
         "results_dir_inputs" : os.path.join("/home/HT/ge92sos/Results/03_Optimization", starting_time+"_optimization_results","Input_files"),
         }
 
-bounds = {"chords" : [0.05, 0.3],
+bounds = {"chords" : [0.05, 0.5],
           "twists" : [-10*np.pi/180, 20*np.pi/180],
-          "sweeps" : [-0.1, 0.1],
-          "anhedral" : [0, 0.3],
+          "sweeps" : [-0.3, 0.3],
+          "anhedral" : [0, 0.5],
           "camber" : {"min" : [[0, 0, 0],
                               [0, 0, 0],
                               [0, 0, 0]],
@@ -90,9 +90,9 @@ baseline_params = {
         "sweeps" : [0, 0, 0],
         "anhedral" : [0, 0, 0],
         
-        "camber" : [[0.4, 0.173541, 0.165304], 
-                   [0.4, 0.173541, 0.165304],
-                   [0.4, 0.173541, 0.165304]],
+        "camber" : [[0.41, 0.173541, 0.165304], 
+                   [0.41, 0.173541, 0.165304],
+                   [0.41, 0.173541, 0.165304]],
                             
         "thickness" : [[0.101112, 0.12269, 0.117306], 
                        [0.101112, 0.12269, 0.117306],
@@ -202,6 +202,7 @@ def calculate_outputs(params):
 # =============================================================================
 # Setting up some variables for the simulation and analysis    
 # =============================================================================
+    print("Starting new iteration")
     mesh_params = params
     mesh_params["number_points_chord"] = user_defined["number_points_chord"]
     mesh_params["number_points_radial"] = user_defined["number_points_radial"]
@@ -255,11 +256,21 @@ def calculate_outputs(params):
     write_file_inputs("pre", dict_pre, input_folder)
     write_file_inputs("solver", dict_solver, input_folder)
     write_file_inputs("post", dict_post, input_folder)
-    
-    print("Running simulation")
+    with open(input_folder+"/"+"log_file.txt", "a") as log_file:
+        log_file.write(f"\n \n Simulation ran in {current_time_fmt}")
+        log_file.write("The design variables this simulation are: \n ")
+        log_file.write(f"chord dist: {params['chords']}\n")
+        log_file.write(f"twist dist: {params['twists']}\n")
+        log_file.write(f"anhedral dist: {params['anhedral']}\n")
+        log_file.write(f"sweeps dist: {params['sweeps']}\n")
+        log_file.write(f"total radius: {params['total_radius']}\n")
+        log_file.write(f"camber airfoil: {params['camber']}\n")
+        log_file.write(f"thickness airfoil: {params['thickness']}\n")
+    print("Writing the log_file with the parameters")
     cur_dir = os.getcwd()
     if cur_dir != input_folder:
         os.chdir(input_folder)
+        
     dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
     dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
     dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
@@ -285,8 +296,10 @@ def calculate_outputs(params):
     
     if len(os.listdir(post_folder)) == 0:
 #        print("Pass through here")
+        os.rmdir(post_folder)
+        os.rmdir(input_folder)
         return None, None
-        os.chdir(cur_dir)
+    os.chdir(cur_dir)
 # =============================================================================
 #     Extracting data from post-processing
 # =============================================================================
@@ -364,22 +377,14 @@ def calculate_outputs(params):
                             n_harmonic_amplitude_mx**2+
                             n_harmonic_amplitude_my**2+
                             n_harmonic_amplitude_mz**2))
-    print(vibration_index)
-    print(mean_thrust)
+    print(f"Vibration index: {vibration_index}")
+    print(f"Mean thrust: {mean_thrust}")
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
-        log_file.write(f"\n \n Simulation ran in {current_time_fmt}")
-        log_file.write("The design variables this simulation are: \n ")
-        log_file.write(f"chord dist: {params['chords']}\n")
-        log_file.write(f"twist dist: {params['twists']}\n")
-        log_file.write(f"anhedral dist: {params['anhedral']}\n")
-        log_file.write(f"sweeps dist: {params['sweeps']}\n")
-        log_file.write(f"total radius: {params['total_radius']}\n")
-        log_file.write(f"camber airfoil: {params['camber']}\n")
-        log_file.write(f"thickness airfoil: {params['thickness']}\n")
         log_file.write(f"Thrust : {mean_thrust}")
-        log_file.write(f"Vibration index : {mean_thrust}")
+        log_file.write(f"Vibration index : {vibration_index}")
     with open(user_defined["results_dir_optimization"]+"/"+"output.dat", "a") as output_file:
-        output_file.write(f"{vibration_index}, {mean_thrust} \n")
+        output_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
+        print("Saving the Thrust and Vibration")
     np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
@@ -392,7 +397,9 @@ class Blade(om.ExplicitComponent):
         for name in baseline_params:
             self.add_input(name, shape=np.shape(baseline_params[name]) , val = np.array(baseline_params[name]))
         self.add_input("pos_mid_section", val = 0.5)
-
+ 
+#        self.add_output("constraint_te", val = np.array([0.71,0.71,0.71]))           
+#        self.add_output("constraint_camber", val = 1)
         self.add_output("Vibration_index", val = 1)
         self.add_output("Thrust", val = 1)
 
@@ -426,8 +433,10 @@ if __name__ == "__main__":
     prob.model = model
 
     prob.driver = om.DifferentialEvolutionDriver()
-    prob.driver.options['pop_size'] = 20
+    prob.driver.options['pop_size'] = 300
     prob.driver.options['max_gen'] = 20
+    prob.driver.options["Pc"] = 0.9
+    prob.driver.options["F"] = 0.8
 #    prob.driver.options['multi_obj_weights'] = {'blade_opt.Thrust' : 0.2, 'blade_opt.Vibration_index': 0.8}
 #    prob.model.add_constraint('blade_opt.constraint_te', lower= np.array([0.7,0.7,0.7]))
 #    prob.model.add_constraint('blade_opt.constraint_camber', lower = 0.5, upper = 2)
@@ -437,5 +446,5 @@ if __name__ == "__main__":
 #        prob.set_val("blade_opt." + name, initial_value)
 #      
     with open(user_defined["results_dir_optimization"]+"/"+"output.dat", "w") as output_file:
-        output_file.write("Vibration_Index  Mean_Thrust \n")
+        output_file.write("Datetime Vibration_Index  Mean_Thrust \n")
     prob.run_driver()

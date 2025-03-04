@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J optimization_limited_max_gen
+#SBATCH -J optimization_modified
 #SBATCH -D ./
 #SBATCH -o ./%x.%j.out
 #SBATCH -e ./%x.%j.err

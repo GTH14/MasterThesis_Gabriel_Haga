@@ -321,7 +321,7 @@ def set_axes_equal(ax):
     
 if __name__ == "__main__":
     weights_camber = np.array([0.1, 0.2, 0.5, 0.2, 0.1])
-    weights_thickness = np.array([0.4, 0.3, 0.2])
+    weights_thickness = np.array([0.5, 0.2, 0.1])
     
     num_chord = 300
     

@@ -171,19 +171,19 @@ dict_post = {
         "component" : ""
     },
             
-# For integral loads
-    "analysis_aeroacoustic" : {
-        "type" : "aeroacoustics" , #r
-        "name" : "acoustic", #r
-        "start_res" : "1", #r
-        "end_res" : "101", #r
-        "step_res" : "1", #r
-        "format" : "dat", #r
-        "component" : "blade", #r
-        "average" : "",
-        "wake" : "",
-        "reference_tag" : "0"
-    },
+## For aeroacoustic analysis
+#    "analysis_aeroacoustic" : {
+#        "type" : "aeroacoustics" , #r
+#        "name" : "acoustic", #r
+#        "start_res" : "1", #r
+#        "end_res" : "101", #r
+#        "step_res" : "1", #r
+#        "format" : "dat", #r
+#        "component" : "blade", #r
+#        "average" : "",
+#        "wake" : "",
+#        "reference_tag" : "0"
+#    },
 # For integral loads
     "analysis_loads" : {
         "type" : "integral_loads" , #r
