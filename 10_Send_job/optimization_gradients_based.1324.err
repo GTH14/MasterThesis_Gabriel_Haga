@@ -1,0 +1,80 @@
+/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py:942: OMDeprecationWarning:OpenMDAO support for Python version 3.7 will end soon.
+Traceback (most recent call last):
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script.py", line 475, in compute
+    outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
+  File "optimization_script.py", line 431, in calculate_outputs
+    data = list(map(tryFloat, best_file[index].strip().split()))
+TypeError: '_io.TextIOWrapper' object is not subscriptable
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "optimization_script.py", line 518, in <module>
+    prob.run_driver()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 740, in run_driver
+    return driver.run()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/scipy_optimizer.py", line 477, in run
+    options=self.opt_settings)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/scipy/optimize/_minimize.py", line 632, in minimize
+    constraints, callback=callback, **options)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/scipy/optimize/slsqp.py", line 422, in _minimize_slsqp
+    c = _eval_constraint(x, cons)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/scipy/optimize/slsqp.py", line 479, in _eval_constraint
+    for con in cons['ineq']])
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/scipy/optimize/slsqp.py", line 479, in <listcomp>
+    for con in cons['ineq']])
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/class_util.py", line 82, in __call__
+    return getattr(self._ref(), self.__name__)(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/scipy_optimizer.py", line 679, in _confunc
+    self._reraise()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/scipy_optimizer.py", line 804, in _reraise
+    raise exc_info[1].with_traceback(exc_info[2])
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/scipy_optimizer.py", line 724, in _gradfunc
+    return_format=self._total_jac_format)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/driver.py", line 1079, in _compute_totals
+    totals = total_jac.compute_totals()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/total_jac.py", line 1511, in compute_totals
+    rel_systems=self.total_relevant_systems)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/group.py", line 3926, in _linearize
+    subsys._linearize(jac, sub_do_ln=do_ln)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 518, in _linearize
+    approximation.compute_approximations(self, jac=self._jacobian)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/approximation_schemes/approximation_scheme.py", line 587, in compute_approximations
+    under_cs=system._outputs._under_complex_step):
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/approximation_schemes/finite_difference.py", line 249, in compute_approx_col_iter
+    yield from self._compute_approx_col_iter(system, under_cs=under_cs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/approximation_schemes/approximation_scheme.py", line 600, in _compute_approx_col_iter
+    yield from self._uncolored_column_iter(system, approx_groups)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/approximation_schemes/approximation_scheme.py", line 516, in _uncolored_column_iter
+    jcol_idxs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/approximation_schemes/finite_difference.py", line 351, in _run_point
+    rel_element=rel_element)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/approximation_schemes/finite_difference.py", line 404, in _run_sub_point
+    system.run_apply_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 3875, in run_apply_nonlinear
+    self._apply_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 305, in _apply_nonlinear
+    self._compute_wrapper()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "/HTOpt/anaconda/3.7/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2681, in _call_user_function
+    f"{self.msginfo}: Error calling {fname}(), {err}").with_traceback(trace)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script.py", line 475, in compute
+    outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
+  File "optimization_script.py", line 431, in calculate_outputs
+    data = list(map(tryFloat, best_file[index].strip().split()))
+TypeError: 'blade_opt' <class Blade>: Error calling compute(), '_io.TextIOWrapper' object is not subscriptable

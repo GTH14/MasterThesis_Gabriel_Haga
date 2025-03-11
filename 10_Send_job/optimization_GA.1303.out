@@ -1,0 +1,45 @@
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+  first element :            1
+  first element vertices :            1           2          43          42
+  second element :           39
+  second element vertices :            3           2          43          44
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "blade_input.h5"
+
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 integral loads
+
+  Analysing the following components:
+   1) blade
+Created a folder for results_dir_optimization: /scratch/ge92sos/Results/03_Optimization/2025-03-05__16_44_58_optimization_results 
+
+Created a folder for results_dir_solver: /scratch/ge92sos/Results/03_Optimization/2025-03-05__16_44_58_optimization_results/Solver 
+
+Created a folder for results_dir_post: /scratch/ge92sos/Results/03_Optimization/2025-03-05__16_44_58_optimization_results/Post 
+
+Created a folder for results_dir_inputs: /scratch/ge92sos/Results/03_Optimization/2025-03-05__16_44_58_optimization_results/Input_files 
+
+Starting new iteration
+Writing the log_file with the parameters

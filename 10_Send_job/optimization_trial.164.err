@@ -1,4 +1,0 @@
-Traceback (most recent call last):
-  File "optimization_script_differential_algorithm.py", line 13, in <module>
-    from package_mesh.write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
-ModuleNotFoundError: No module named 'package_mesh'

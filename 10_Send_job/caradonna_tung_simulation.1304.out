@@ -1,0 +1,340 @@
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 19 elements at the trailing edge, with 20 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "Caradonna_blade_input.h5"
+Created geometry in:     0.023 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.100 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.144 s.
+
+------ Completed all preliminary operations in:     0.433 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of     3 simulation time:    0.0000
+Elapsed wall time:     0.433
+Assembled linear system in:     0.256 s.
+Solved linear system in:     0.038 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.001 s.
+
+--> Step     2 of     3 simulation time:    0.0013
+Elapsed wall time:     0.753
+Assembled linear system in:     0.253 s.
+Solved linear system in:     0.030 s.
+Updated wake in:     0.027 s.
+Updated geometry in:     0.001 s.
+
+--> Step     3 of     3 simulation time:    0.0027
+Elapsed wall time:     1.082
+Assembled linear system in:     0.253 s.
+Solved linear system in:     0.030 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+\\\\\\\\\\  Computations Finished \\\\\\\\\\
+Completed all computations in     1.477 s
+
+<<<<<< DUST end <<<<<<
+
+
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 visualization
+
+
+++++++++++ Visualization done
+
+
+++++++++++ Analysis: 2 visualization
+
+
+++++++++++ Visualization done
+
+
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 19 elements at the trailing edge, with 20 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "Caradonna_blade_input.h5"
+Created geometry in:     0.024 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.103 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.143 s.
+
+------ Completed all preliminary operations in:     0.432 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of     3 simulation time:    0.0000
+Elapsed wall time:     0.432
+Assembled linear system in:     0.255 s.
+Solved linear system in:     0.040 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.001 s.
+
+--> Step     2 of     3 simulation time:    0.0007
+Elapsed wall time:     0.754
+Assembled linear system in:     0.251 s.
+Solved linear system in:     0.031 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.001 s.
+
+--> Step     3 of     3 simulation time:    0.0013
+Elapsed wall time:     1.079
+Assembled linear system in:     0.251 s.
+Solved linear system in:     0.030 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+\\\\\\\\\\  Computations Finished \\\\\\\\\\
+Completed all computations in     1.471 s
+
+<<<<<< DUST end <<<<<<
+
+
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 visualization
+
+
+++++++++++ Visualization done
+
+
+++++++++++ Analysis: 2 visualization
+
+
+++++++++++ Visualization done
+
+
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 19 elements at the trailing edge, with 20 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "Caradonna_blade_input.h5"
+Created geometry in:     0.024 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.098 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.144 s.
+
+------ Completed all preliminary operations in:     0.431 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of     3 simulation time:    0.0000
+Elapsed wall time:     0.431
+Assembled linear system in:     0.261 s.
+Solved linear system in:     0.042 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.001 s.
+
+--> Step     2 of     3 simulation time:    0.0013
+Elapsed wall time:     0.761
+Assembled linear system in:     0.254 s.
+Solved linear system in:     0.030 s.
+Updated wake in:     0.024 s.
+Updated geometry in:     0.001 s.
+
+--> Step     3 of     3 simulation time:    0.0027
+Elapsed wall time:     1.088
+Assembled linear system in:     0.254 s.
+Solved linear system in:     0.030 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+\\\\\\\\\\  Computations Finished \\\\\\\\\\
+Completed all computations in     1.488 s
+
+<<<<<< DUST end <<<<<<
+
+
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 visualization
+
+
+++++++++++ Visualization done
+
+
+++++++++++ Analysis: 2 visualization
+
+
+++++++++++ Visualization done
+
+
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 19 elements at the trailing edge, with 20 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "Caradonna_blade_input.h5"
+Created geometry in:     0.025 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.101 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.143 s.
+
+------ Completed all preliminary operations in:     0.435 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of     3 simulation time:    0.0000
+Elapsed wall time:     0.435
+Assembled linear system in:     0.257 s.
+Solved linear system in:     0.040 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.001 s.
+
+--> Step     2 of     3 simulation time:    0.0007
+Elapsed wall time:     0.757
+Assembled linear system in:     0.252 s.
+Solved linear system in:     0.030 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.001 s.
+
+--> Step     3 of     3 simulation time:    0.0013
+Elapsed wall time:     1.081
+Assembled linear system in:     0.252 s.
+Solved linear system in:     0.030 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+\\\\\\\\\\  Computations Finished \\\\\\\\\\
+Completed all computations in     1.474 s
+
+<<<<<< DUST end <<<<<<
+
+
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 visualization
+
+
+++++++++++ Visualization done
+
+
+++++++++++ Analysis: 2 visualization
+
+
+++++++++++ Visualization done
+
+
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
+

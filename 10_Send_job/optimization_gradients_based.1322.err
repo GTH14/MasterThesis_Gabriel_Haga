@@ -1,0 +1,25 @@
+/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py:942: OMDeprecationWarning:OpenMDAO support for Python version 3.7 will end soon.
+Traceback (most recent call last):
+  File "optimization_script.py", line 518, in <module>
+    prob.run_driver()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 713, in run_driver
+    self.final_setup()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 1070, in final_setup
+    self.model._final_setup(self.comm, self._orig_mode)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/group.py", line 1316, in _final_setup
+    self._setup_partials()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/group.py", line 4000, in _setup_partials
+    subsys._setup_partials()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 144, in _setup_partials
+    super()._setup_partials()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/component.py", line 348, in _setup_partials
+    self.setup_partials()  # hook for component writers to specify sparsity patterns
+  File "optimization_script.py", line 464, in setup_partials
+    self.declare_partials(of='*', wrt=name, method ='fd', step = param_step)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/component.py", line 1206, in declare_partials
+    if step:
+ValueError: The truth value of an array with more than one element is ambiguous. Use a.any() or a.all()

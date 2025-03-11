@@ -38,9 +38,8 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
         add_term = quarter_pos[0]
         for index_rot in range(len(angle_dist)):
             mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
-            
             mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
-                    rotational_matrices[index_rot], mesh_unrotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+                    rotational_matrices[index_rot], mesh_rotated[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
             mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += add_term[index_rot]
     else:
         for index_rot in range(len(angle_dist)):
@@ -271,7 +270,8 @@ def connecting_te(mesh_final, number_per_section, number_section):
     
     return mesh_final
 
-def correct_pitch_angle(mesh, twist_dist, radial_dist):
+def correct_pitch_angle(mesh, twist_dist, radial_dist, number_points_per_section,
+                        num_sections, quarter_pos):
 # =============================================================================
 #     Discover how many degrees of twist the 75% of the blade has and rotates
 #    all the mesh to make it 0
@@ -280,9 +280,15 @@ def correct_pitch_angle(mesh, twist_dist, radial_dist):
     twist_angle = twist_dist[index_75]
     rotation_object = R.from_euler('y' , -twist_angle, degrees = True)
     rotation_matrix = rotation_object.as_matrix()
-    mesh_final = np.matmul(rotation_matrix, mesh)
+    mesh_final = mesh
+    for index_rot in range(num_sections):
+        mesh_final[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= quarter_pos[index_rot]
+        mesh_final[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section]= np.matmul(
+                rotation_matrix, mesh_final[:,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section])
+        mesh_final[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] += quarter_pos[index_rot]
+#    mesh_final = np.matmul(rotation_matrix, mesh)
     
-    return mesh_final
+    return mesh
 
 def anhedral_function(mesh, number_per_section, anhedral_dist):
     for section_index in range(len(anhedral_dist)):

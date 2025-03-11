@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/options_dictionary.py", line 514, in __setitem__
+    meta = self._dict[name]
+KeyError: 'maxiter'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "optimization_script.py", line 499, in <module>
+    prob.model.options['maxiter'] = 1000
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/options_dictionary.py", line 518, in __setitem__
+    exc_type=KeyError)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/options_dictionary.py", line 245, in _raise
+    raise exc_type(full_msg)
+KeyError: "Group: Option 'maxiter' cannot be set because it has not been declared."

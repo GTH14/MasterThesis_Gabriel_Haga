@@ -1,0 +1,13 @@
+/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py:942: OMDeprecationWarning:OpenMDAO support for Python version 3.7 will end soon.
+Traceback (most recent call last):
+  File "optimization_script.py", line 526, in <module>
+    prob.run_driver()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 740, in run_driver
+    return driver.run()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/genetic_algorithm_driver.py", line 399, in run
+    self._randomstate, Pm, Pc)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/genetic_algorithm_driver.py", line 734, in execute_ga
+    x_pop = comm.bcast(x_pop, root=0)
+AttributeError: 'FakeComm' object has no attribute 'bcast'

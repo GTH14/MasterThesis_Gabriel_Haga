@@ -50,22 +50,23 @@ user_defined = {
 #        "n_harmonic" : 2,
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
-        "thrust_0" : 900, # N
-        "Vibration_index_0" : 1000,
+        "mean_thrust_0" : 5000, # N
+        "vibration_index_0" : 10000,
         "total_radius" : 2.1,
         "offset_radial" : 0.2,
         "number_points_chord" : 20,
         "number_points_radial" : 10,
         "radial_section_pos" : [0, 0.5, 1],
-        "results_dir_optimization" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results"),
+        "number_optimal_designs" : 10,
+        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
-        "results_dir_solver" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", "Solver"),
-        "results_dir_post" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",  starting_time+"_optimization_results", "Post"),
-        "results_dir_inputs" : os.path.join("/home/HT/ge92sos/Results/03_Optimization", starting_time+"_optimization_results","Input_files"),
+        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", "Solver"),
+        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization",  starting_time+"_optimization_results", "Post"),
+        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization", starting_time+"_optimization_results","Input_files"),
         }
 
-bounds = {"chords" : [0.05, 0.5],
-          "twists" : [-10*np.pi/180, 20*np.pi/180],
+bounds = {"chords" : [0.05, 0.6],
+          "twists" : [-5*np.pi/180, 20*np.pi/180],
           "sweeps" : [-0.3, 0.3],
           "anhedral" : [0, 0.5],
           "camber" : {"min" : [[0, 0, 0],
@@ -78,9 +79,9 @@ bounds = {"chords" : [0.05, 0.5],
           "thickness" : {"min" : [[0.4, 0.05, 0.05],
                                   [0.4, 0.05, 0.05],
                                   [0.4, 0.05, 0.05]],
-                         "max" : [[1, 1, 0.84],
-                                  [1, 1, 0.84], 
-                                  [1, 1, 0.84]]
+                         "max" : [[1, 1, 0.7],
+                                  [1, 1, 0.7], 
+                                  [1, 1, 0.7]]
                          },
           "pos_mid_section" : [0.10, 0.90]
           }   
@@ -169,7 +170,7 @@ def tryFloat(text):
     try:
         return float(text)
     except:
-        return []
+        return
 #    return user_defined
 #def calculate_constraints(params):
 #    weights_upper = params["airfoils_upper"]
@@ -221,7 +222,7 @@ def calculate_outputs(params):
 #    solver_folder = os.path.join(user_defined["results_dir_solver"], current_time+"_solver")
     
     solver_folder = user_defined["results_dir_solver"]
-    post_folder = os.path.join(user_defined["results_dir_post"], current_time+"_post")
+    post_folder = user_defined["results_dir_post"]
     input_folder = os.path.join(user_defined["results_dir_inputs"], current_time+"_input")
 # =============================================================================
 #     Creating the folder to store the data
@@ -257,7 +258,8 @@ def calculate_outputs(params):
     write_file_inputs("solver", dict_solver, input_folder)
     write_file_inputs("post", dict_post, input_folder)
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
-        log_file.write(f"\n \n Simulation ran in {current_time_fmt}")
+        print("Writing the log_file with the parameters")
+        log_file.write(f"\n Simulation ran in {current_time_fmt} \n")
         log_file.write("The design variables this simulation are: \n ")
         log_file.write(f"chord dist: {params['chords']}\n")
         log_file.write(f"twist dist: {params['twists']}\n")
@@ -266,7 +268,7 @@ def calculate_outputs(params):
         log_file.write(f"total radius: {params['total_radius']}\n")
         log_file.write(f"camber airfoil: {params['camber']}\n")
         log_file.write(f"thickness airfoil: {params['thickness']}\n")
-    print("Writing the log_file with the parameters")
+        log_file.write(f"radial pos sections: {params['radial_section_pos']}\n")
     cur_dir = os.getcwd()
     if cur_dir != input_folder:
         os.chdir(input_folder)
@@ -377,19 +379,44 @@ def calculate_outputs(params):
                             n_harmonic_amplitude_mx**2+
                             n_harmonic_amplitude_my**2+
                             n_harmonic_amplitude_mz**2))
+    vibration_index_normalized = vibration_index/user_defined['vibration_index_0']
     print(f"Vibration index: {vibration_index}")
+    print(f"Vibration index normalized :{vibration_index_normalized}")
     print(f"Mean thrust: {mean_thrust}")
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
-        log_file.write(f"Thrust : {mean_thrust}")
-        log_file.write(f"Vibration index : {vibration_index}")
-    with open(user_defined["results_dir_optimization"]+"/"+"output.dat", "a") as output_file:
+        log_file.write(f"Thrust : {mean_thrust} \n")
+        log_file.write(f"Vibration index : {vibration_index} \n")
+        log_file.write(f"Vibration index normalized :{vibration_index_normalized}")
+    with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "a") as output_file:
         output_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
         print("Saving the Thrust and Vibration")
+        
+    best_file =  open(user_defined["results_dir_optimization"]+"/"+"best_designs.dat", "r")
+    best_file = best_file.read().splitlines(True)
+    best_file = best_file[1:]
+    if len(best_file) < user_defined["number_optimal_designs"]:
+        with open(user_defined["results_dir_optimization"]+"/"+"best_designs.dat", "a") as best_file:
+            best_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
+    else:
+        flag = False
+        for index in range(len(best_file)):
+            data = list(map(tryFloat, best_file[index].strip().split()))
+            print(data)
+            if vibration_index < data[1] and mean_thrust<user_defined["mean_thrust_0"] and not(flag):
+                old_data = best_file[index]
+                old_data_float = data
+                with open(user_defined["results_dir_optimization"]+"/"+"best_designs.dat", "a") as best_file:
+                    best_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
+                flag = True
+            elif flag and old_data_float[index][0] < data[index][0]:
+                with open(user_defined["results_dir_optimization"]+"/"+"best_designs.dat", "a") as best_file:
+                    best_file.write(old_data+ "\n")
+        
     np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
-    return vibration_index, mean_thrust
+    return vibration_index_normalized, mean_thrust
     
 class Blade(om.ExplicitComponent):
     
@@ -433,10 +460,11 @@ if __name__ == "__main__":
     prob.model = model
 
     prob.driver = om.DifferentialEvolutionDriver()
-    prob.driver.options['pop_size'] = 300
-    prob.driver.options['max_gen'] = 20
+    prob.driver.options['pop_size'] = 10
+    prob.driver.options['max_gen'] = 30
     prob.driver.options["Pc"] = 0.9
     prob.driver.options["F"] = 0.8
+#    prob.driver.options["run_parallel"] = True
 #    prob.driver.options['multi_obj_weights'] = {'blade_opt.Thrust' : 0.2, 'blade_opt.Vibration_index': 0.8}
 #    prob.model.add_constraint('blade_opt.constraint_te', lower= np.array([0.7,0.7,0.7]))
 #    prob.model.add_constraint('blade_opt.constraint_camber', lower = 0.5, upper = 2)
@@ -445,6 +473,8 @@ if __name__ == "__main__":
 #    for name, initial_value in baseline_params.items():
 #        prob.set_val("blade_opt." + name, initial_value)
 #      
-    with open(user_defined["results_dir_optimization"]+"/"+"output.dat", "w") as output_file:
+    with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "w") as output_file:
         output_file.write("Datetime Vibration_Index  Mean_Thrust \n")
+    with open(user_defined["results_dir_optimization"]+"/"+"best_designs.dat", "w") as best_file:
+        best_file.write("Datetime Vibration_Index  Mean_Thrust \n")
     prob.run_driver()

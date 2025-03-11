@@ -2,7 +2,7 @@ import numpy as np
 from scipy.interpolate import interpn
 from auxiliary_functions import rotate_function,cst_airfoil, cst_spanwise_dist, connecting_te, correct_pitch_angle, anhedral_function, cst_thick_camber
 from matplotlib import pyplot as plt
-
+from mpl_toolkits.mplot3d import axes3d
 def mesh_generator(params):
 # =============================================================================
 #     Function mesh generator:
@@ -81,7 +81,7 @@ def mesh_generator(params):
 # =============================================================================
 #    plt.figure(1)
 #    plt.plot(radius_normalized_pos,chord_dist)
-#    plt.figure(2)
+#    plt.figure(2) 
 #    plt.plot(radius_normalized_pos,twist_dist)
 #    plt.figure(3)
 #    plt.plot(radius_normalized_pos,quarter_chord_pos)
@@ -172,8 +172,9 @@ def mesh_generator(params):
     mesh_with_twist = rotate_function(mesh_unrotated, twist_dist_interp, 'twist', 
                                       2*number_points_chord+1, quarter_chord_pos_interp)
 
-    
-    mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos)
+    mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
+                                                      2*number_points_chord+1, number_points_radial,
+                                                      quarter_chord_pos_interp)
     
     mesh_with_anhedral = anhedral_function(mesh_final_corrected_pitch, 2*number_points_chord+1, 
                                            anhedral_dist_interp)

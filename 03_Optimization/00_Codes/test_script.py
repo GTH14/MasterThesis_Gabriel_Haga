@@ -10,7 +10,7 @@ def tryFloat(text):
     try:
         return float(text)
     except:
-        return []
+        return
     
 ## =============================================================================
 ##     Aeroacoustic outputs test
@@ -162,77 +162,77 @@ def tryFloat(text):
 # =============================================================================
 # Testing Genetic Algorithm from OpenMDAO
 ## =============================================================================
-class ActuatorDisc(om.ExplicitComponent):
-    """Simple wind turbine model based on actuator disc theory"""
-
-    def setup(self):
-
-        # Inputs
-        self.add_input('a', 0.5, desc="Induced Velocity Factor")
-        self.add_input('A', 1, units="m**2", desc="Rotor disc area")
-        self.add_input('rho', 1.225, units="kg/m**3", desc="air density")
-        self.add_input('Vu', 10.0, units="m/s", desc="Freestream air velocity, upstream of rotor")
-
-        # Outputs
-        self.add_output('Vr', 0.0, units="m/s",
-                        desc="Air velocity at rotor exit plane")
-        self.add_output('Vd', 0.0, units="m/s",
-                        desc="Slipstream air velocity, downstream of rotor")
-        self.add_output('Ct', 0.0, desc="Thrust Coefficient")
-        self.add_output('thrust', 0.0, units="N",
-                        desc="Thrust produced by the rotor")
-        self.add_output('Cp', 0.0, desc="Power Coefficient")
-        self.add_output('power', 0.0, units="W", desc="Power produced by the rotor")
-
-        # Every output depends on `a`
-        self.declare_partials(of='*', wrt='a', method='cs')
-
-        # Other dependencies
-        self.declare_partials(of='Vr', wrt=['Vu'], method='cs')
-        self.declare_partials(of=['thrust', 'power'], wrt=['xy', 'rho', 'Vu'], method='cs')
-
-    def compute(self, inputs, outputs):
-        """ Considering the entire rotor as a single disc that extracts
-        velocity uniformly from the incoming flow and converts it to
-        power."""
-
-        a = inputs['a']
-        Vu = inputs['Vu']
-        Area = inputs['A']
-        qA = .5 * inputs['rho'] * Area * Vu ** 2
-
-        outputs['Vd'] = Vd = Vu * (1 - 2 * a)
-        outputs['Vr'] = .5 * (Vu + Vd)
-
-        outputs['Ct'] = Ct = 4 * a * (1 - a)
-        outputs['thrust'] = Ct * qA
-
-        outputs['Cp'] = Cp = Ct * (1 - a)
-        outputs['power'] = Cp * qA * Vu
-
-
-prob = om.Problem()
-model = prob.model
-model.add_subsystem("a_disc", ActuatorDisc(), promotes_inputs=['a', 'xy', 'rho', 'Vu'])
-model.add_design_var('A', lower = 0.1, upper = 10)
-model.add_design_var('a', lower = 0, upper=model.a_disclget_val('A'))
-
-model.add_objective('a_disc.thrust', scaler = 1)
-model.add_objective('a_disc.power', scaler = -1)
-
-prob.driver = om.SimpleGADriver()
-prob.driver.options['bits'] = {"a":8, "xy":32}
-prob.driver.options["pop_size"] = 200
-prob.driver.options["compute_pareto"] = True
-
-prob.setup()
-prob.set_val('a', 0.5)
-prob.set_val('xy', np.array([[2,3],[1,2]]))
-prob.set_val('rho', 1.225, units='kg/m**3')
-prob.set_val('Vu', 10.0, units='m/s')
-prob.run_driver()
-print(prob.get_val('xy'))
-print(prob.get_val('a'))
+#class ActuatorDisc(om.ExplicitComponent):
+#    """Simple wind turbine model based on actuator disc theory"""
+#
+#    def setup(self):
+#
+#        # Inputs
+#        self.add_input('a', 0.5, desc="Induced Velocity Factor")
+#        self.add_input('A', 1, units="m**2", desc="Rotor disc area")
+#        self.add_input('rho', 1.225, units="kg/m**3", desc="air density")
+#        self.add_input('Vu', 10.0, units="m/s", desc="Freestream air velocity, upstream of rotor")
+#
+#        # Outputs
+#        self.add_output('Vr', 0.0, units="m/s",
+#                        desc="Air velocity at rotor exit plane")
+#        self.add_output('Vd', 0.0, units="m/s",
+#                        desc="Slipstream air velocity, downstream of rotor")
+#        self.add_output('Ct', 0.0, desc="Thrust Coefficient")
+#        self.add_output('thrust', 0.0, units="N",
+#                        desc="Thrust produced by the rotor")
+#        self.add_output('Cp', 0.0, desc="Power Coefficient")
+#        self.add_output('power', 0.0, units="W", desc="Power produced by the rotor")
+#
+#        # Every output depends on `a`
+#        self.declare_partials(of='*', wrt='a', method='cs')
+#
+#        # Other dependencies
+#        self.declare_partials(of='Vr', wrt=['Vu'], method='cs')
+#        self.declare_partials(of=['thrust', 'power'], wrt=['xy', 'rho', 'Vu'], method='cs')
+#
+#    def compute(self, inputs, outputs):
+#        """ Considering the entire rotor as a single disc that extracts
+#        velocity uniformly from the incoming flow and converts it to
+#        power."""
+#
+#        a = inputs['a']
+#        Vu = inputs['Vu']
+#        Area = inputs['A']
+#        qA = .5 * inputs['rho'] * Area * Vu ** 2
+#
+#        outputs['Vd'] = Vd = Vu * (1 - 2 * a)
+#        outputs['Vr'] = .5 * (Vu + Vd)
+#
+#        outputs['Ct'] = Ct = 4 * a * (1 - a)
+#        outputs['thrust'] = Ct * qA
+#
+#        outputs['Cp'] = Cp = Ct * (1 - a)
+#        outputs['power'] = Cp * qA * Vu
+#
+#
+#prob = om.Problem()
+#model = prob.model
+#model.add_subsystem("a_disc", ActuatorDisc(), promotes_inputs=['a', 'xy', 'rho', 'Vu'])
+#model.add_design_var('A', lower = 0.1, upper = 10)
+#model.add_design_var('a', lower = 0, upper=model.a_disclget_val('A'))
+#
+#model.add_objective('a_disc.thrust', scaler = 1)
+#model.add_objective('a_disc.power', scaler = -1)
+#
+#prob.driver = om.SimpleGADriver()
+#prob.driver.options['bits'] = {"a":8, "xy":32}
+#prob.driver.options["pop_size"] = 200
+#prob.driver.options["compute_pareto"] = True
+#
+#prob.setup()
+#prob.set_val('a', 0.5)
+#prob.set_val('xy', np.array([[2,3],[1,2]]))
+#prob.set_val('rho', 1.225, units='kg/m**3')
+#prob.set_val('Vu', 10.0, units='m/s')
+#prob.run_driver()
+#print(prob.get_val('xy'))
+#print(prob.get_val('a'))
 # =============================================================================
 #         Testing calculate function
 # =============================================================================
@@ -304,6 +304,68 @@ print(prob.get_val('a'))
 #                        n_harmonic_amplitude_mz**2))[0][0]
 #print(vibration_index)
 #print(mean_thrust)
-#
-#
-#
+# =============================================================================
+# 
+# =============================================================================
+import bisect
+from datetime import datetime
+
+def insert_sorted(filename, new_entry):
+    """
+    Inserts a new entry into a sorted text file while maintaining order.
+    
+    Args:
+        filename (str): The name of the text file.
+        new_entry (tuple): A tuple (datetime, result) to be inserted.
+    """
+    try:
+        # Read existing data from file
+        with open(filename, 'r') as file:
+            lines = file.readlines()
+            lines = [tuple(line.strip().split(' ', 2)) for line in lines]
+            print(lines)
+    except FileNotFoundError:
+        # If file doesn't exist, start with an empty list
+        lines = []
+    
+    # Extract timestamps for sorting manually
+    results = [entry[1] for entry in lines]
+    index = bisect.bisect(results, new_entry[1])
+    lines.insert(index, new_entry)
+    
+    # Write back to file
+    with open(filename, 'w') as file:
+        file.write('\n'.join([f"{dt} {res} {thrust}" for dt, res, thrust in lines]) + '\n')
+    
+def sort_file_by_results(filename):
+    """
+    Sorts the text file based on the results column.
+    
+    Args:
+        filename (str): The name of the text file.
+    """
+    try:
+        # Read existing data from file
+        with open(filename, 'r') as file:
+            lines = file.readlines()
+            lines = [tuple(line.strip().split(' ', 2)) for line in lines]
+            lines_wo_header = lines[1:]
+    except FileNotFoundError:
+        print("File not found.")
+        return
+    
+    # Sort based on the result column
+    lines_wo_header.sort(key=lambda x: x[1])
+    if len(lines_wo_header) > 10:
+        lines_wo_header = lines_wo_header[:10]
+    lines = [lines[0]]+ lines_wo_header
+    print(lines)
+    # Write back to file
+    with open(filename, 'w') as file:
+        file.write('\n'.join([f"{dt} {res} {thrust}" for dt, res, thrust in lines]) + '\n')
+        
+file_path = "./best_designs.dat"
+vibration_index = 4562
+mean_thrust = 3600
+sort_file_by_results(file_path)
+insert_sorted(file_path, (datetime.now().strftime("%Y-%m-%d__%H_%M_%S"), str(vibration_index), str(mean_thrust)))

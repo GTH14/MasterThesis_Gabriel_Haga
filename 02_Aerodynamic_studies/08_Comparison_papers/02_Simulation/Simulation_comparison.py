@@ -3,6 +3,7 @@ import os
 import subprocess
 import mesh_main as mg
 import write_file_inputs as wf
+import numpy as np
 dict_pre = {
     "File names definition" : 
     {
@@ -60,7 +61,7 @@ dict_solver =  {
     },
     "Time parameters": {
         "tstart" :  "0.0", #r
-        "tend" : "0.72", #r
+        "tend" : "0.48", #r
         "timesteps" : "", #r if dt not defined
         "dt" : "0.0006666666666666666", #r if timesteps not defined
         "dt_out" : "0.0006666666666666666", #r
@@ -163,7 +164,7 @@ dict_post = {
         "type" : "viz" , #r
         "name" : "visual_pressure_mesh", #r
         "start_res" : "1", #r
-        "end_res" : "1081", #r
+        "end_res" : "721", #r
         "step_res" : "1", #r
         "format" : "vtk", #r
         "variable" : "pressure", #r
@@ -174,19 +175,19 @@ dict_post = {
         "component" : "Caradonna_blade"
     },
             
-# For integral loads
-    "analysis_loads" : {
-        "type" : "integral_loads" , #r
-        "name" : "dat_loads_base", #r
-        "start_res" : "1", #r
-        "end_res" : "1081", #r
-        "step_res" : "1", #r
-        "format" : "dat", #r
-        "component" : "Caradonna_blade", #r
-        "average" : "",
-        "wake" : "",
-        "reference_tag" : "0"
-    }
+## For integral loads
+#    "analysis_loads" : {
+#        "type" : "integral_loads" , #r
+#        "name" : "dat_loads_base", #r
+#        "start_res" : "1", #r
+#        "end_res" : "721", #r
+#        "step_res" : "1", #r
+#        "format" : "dat", #r
+#        "component" : "Caradonna_blade", #r
+#        "average" : "",
+#        "wake" : "",
+#        "reference_tag" : "0"
+#    }
 }
  
 dict_reference = {"rot_rate" : "130.89969389957471",
@@ -209,45 +210,71 @@ mesh_params = {
         "total_radius" : 1.016,
         "radial_section_pos" : [0, 1],
         "offset_radial" : 0.127,
-        "collective_pitch_angle": 5*3.14/180
+        "collective_pitch_angle": 0*3.14/180
         }
 # =============================================================================
 # Folder creation
 # =============================================================================
-results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-current_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")
-solver_folder =  os.path.join(results_folder, current_time+"_solver")
-post_folder = os.path.join(results_folder, current_time+"_post")
-input_folder = os.path.join(results_folder, current_time+"_input")
-if not(os.path.isdir(input_folder)):
-     os.mkdir(input_folder)
-if not(os.path.isdir(solver_folder)):
-    os.mkdir(solver_folder)
-if not(os.path.isdir(post_folder)):
-    os.mkdir(post_folder)
+results_folder = "/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
+pitch_angles = [5, 12]
+rot_rates_RPM = [1250, 1750]
+step_angle = 5
+num_rotation = 10
+for pitch_angle in pitch_angles:
+    for rot_rate_RPM in rot_rates_RPM:
+#        if pitch_angle == 5 and rot_rate == 1250:
+#            continue
+        
+        conditions = "angle_"+str(pitch_angle)+"_rpm_"+str(rot_rate_RPM)
+        timestep = step_angle/(rot_rate_RPM/60*360)
+        print(timestep)
+        total_time = num_rotation*360/step_angle*timestep
+        print(total_time)
+        num_step = int(num_rotation*360/step_angle)+1
+        print(num_step)
+        solver_folder =  os.path.join(results_folder, conditions+"_solver")
+        post_folder = os.path.join(results_folder, conditions+"_post")
+        input_folder = os.path.join(results_folder, conditions+"_input")
+        if not(os.path.isdir(input_folder)):
+             os.mkdir(input_folder)
+        if not(os.path.isdir(solver_folder)):
+            os.mkdir(solver_folder)
+        if not(os.path.isdir(post_folder)):
+            os.mkdir(post_folder)
+        
+        
+        mg.mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder)
+        dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
+        dict_solver["Time parameters"]["tend"] = str(total_time)
+        dict_solver["Time parameters"]["dt"] = str(timestep)
+        dict_solver["Time parameters"]["dt_out"] = str(timestep)
+        
+        dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
+        dict_post["Data name information"]["basename"] = post_folder+"/post"
+        dict_post["analysis"]["end_res"] = str(num_step)
 
-mg.mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder)
-dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
-dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
-dict_post["Data name information"]["basename"] = post_folder+"/post"
-
-wf.modify_reference("reference", dict_reference, input_folder)
-wf.write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
-wf.write_file_inputs("pre", dict_pre, input_folder)
-wf.write_file_inputs("solver", dict_solver, input_folder)
-wf.write_file_inputs("post", dict_post, input_folder)
-
-cur_dir = os.getcwd()
-if cur_dir != input_folder:
-    os.chdir(input_folder)
-    
-#dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
-#dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
-#dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
-dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
-dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
-dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
-
-subprocess.run(dust_pre)
-subprocess.run(dust)
-subprocess.run(dust_post)
+        
+        dict_reference["rot_rate"] = str(2*np.pi*rot_rate_RPM/60)
+        dict_reference["collective"] = str(pitch_angle)
+        
+        
+        wf.modify_reference("reference", dict_reference, input_folder)
+        wf.write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
+        wf.write_file_inputs("pre", dict_pre, input_folder)
+        wf.write_file_inputs("solver", dict_solver, input_folder)
+        wf.write_file_inputs("post", dict_post, input_folder)
+        
+        cur_dir = os.getcwd()
+        if cur_dir != input_folder:
+            os.chdir(input_folder)
+            
+#        dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
+#        dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
+#        dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+        dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+        dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+        dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+        
+        subprocess.run(dust_pre)
+        subprocess.run(dust)
+        subprocess.run(dust_post)

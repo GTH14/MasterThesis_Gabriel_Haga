@@ -1,0 +1,104 @@
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+
+/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py:942: OMDeprecationWarning:OpenMDAO support for Python version 3.7 will end soon.
+Traceback (most recent call last):
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script.py", line 441, in compute
+    outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
+  File "optimization_script.py", line 302, in calculate_outputs
+    os.rmdir(input_folder)
+OSError: [Errno 39] Directory not empty: '/scratch/ge92sos/Results/03_Optimization/2025-03-05__14_46_45_optimization_results/Input_files/2025-03-05__14_46_45_input'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "optimization_script.py", line 479, in <module>
+    prob.run_driver()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 740, in run_driver
+    return driver.run()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/genetic_algorithm_driver.py", line 399, in run
+    self._randomstate, Pm, Pc)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/genetic_algorithm_driver.py", line 773, in execute_ga
+    fitness[ii, :], success, _ = self.objfun(x, 0)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/genetic_algorithm_driver.py", line 525, in objective_callback
+    model.run_solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 4558, in run_solve_nonlinear
+    self._solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/group.py", line 3669, in _solve_nonlinear
+    self._nonlinear_solver._solve_with_cache_check()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/nonlinear/nonlinear_runonce.py", line 26, in _solve_with_cache_check
+    self.solve()  # don't use caching
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/nonlinear/nonlinear_runonce.py", line 45, in solve
+    self._gs_iter()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/solver.py", line 803, in _gs_iter
+    subsys._solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 318, in _solve_nonlinear
+    self._compute_wrapper()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "/HTOpt/anaconda/3.7/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2681, in _call_user_function
+    f"{self.msginfo}: Error calling {fname}(), {err}").with_traceback(trace)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script.py", line 441, in compute
+    outputs["Vibration_index"], outputs["Thrust"] = calculate_outputs(params_mesh)
+  File "optimization_script.py", line 302, in calculate_outputs
+    os.rmdir(input_folder)
+OSError: 'blade_opt' <class Blade>: Error calling compute(), [Errno 39] Directory not empty: '/scratch/ge92sos/Results/03_Optimization/2025-03-05__14_46_45_optimization_results/Input_files/2025-03-05__14_46_45_input'

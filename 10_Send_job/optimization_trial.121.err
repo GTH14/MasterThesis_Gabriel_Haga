@@ -1,4 +1,0 @@
-Traceback (most recent call last):
-  File "convergence_study_total_time.py", line 54, in <module>
-    os.mkdir(solver_folder)
-FileNotFoundError: [Errno 2] No such file or directory: '/home/HT/ge92sos/Results/02_Aerodynamic_studies/02_Convergence_studies/05_Total_time/01_Trial/dust_out_1'

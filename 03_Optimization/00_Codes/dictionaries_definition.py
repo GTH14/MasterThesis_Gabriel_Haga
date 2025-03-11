@@ -8,7 +8,7 @@ dict_pre = {
     },
     "Trailing edge options" : 
     {
-        "tol_se_wing" : "0.0001", 
+        "tol_se_wing" : "0.00001", 
         "inner_product_te" : "-0.7" 
     }
  }
@@ -33,7 +33,7 @@ dict_geo = {"Mesh information" :
              },
              "Trailing edge options" :
              {
-                 "tol_se_wing" : "0.0001",
+                 "tol_se_wing" : "0.00001",
                  "inner_product_te:" : "-0.7",
                  "proj_te" : "",
                  "proj_te_dir" : "",
@@ -155,21 +155,21 @@ dict_post = {
         "vortex_rad" : "", 
         "cutoff_rad" : ""
     },
-# Pressure visualization
-    "analysis" : {
-        "type" : "viz" , #r
-        "name" : "visual_pressure_mesh", #r
-        "start_res" : "1", #r
-        "end_res" : "101", #r
-        "step_res" : "1", #r
-        "format" : "vtk", #r
-        "variable" : "pressure", #r
-        "wake" : "T",
-        "separate_wake" : "",
-        "average" : "",
-        "avg_res" : "",
-        "component" : ""
-    },
+## Pressure visualization
+#    "analysis" : {
+#        "type" : "viz" , #r
+#        "name" : "visual_pressure_mesh", #r
+#        "start_res" : "1", #r
+#        "end_res" : "101", #r
+#        "step_res" : "1", #r
+#        "format" : "vtk", #r
+#        "variable" : "pressure", #r
+#        "wake" : "T",
+#        "separate_wake" : "",
+#        "average" : "",
+#        "avg_res" : "",
+#        "component" : ""
+#    },
             
 ## For aeroacoustic analysis
 #    "analysis_aeroacoustic" : {

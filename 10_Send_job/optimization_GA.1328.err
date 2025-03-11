@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "optimization_script.py", line 519, in <module>
+    prob.set_val("blade_opt." + name, initial_value)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 573, in set_val
+    raise RuntimeError(f"{self.msginfo}: '{name}' Cannot call set_val before setup.")
+RuntimeError: Problem optimization_script: 'blade_opt.chords' Cannot call set_val before setup.

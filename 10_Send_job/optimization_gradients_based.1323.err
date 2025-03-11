@@ -1,0 +1,12 @@
+/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py:942: OMDeprecationWarning:OpenMDAO support for Python version 3.7 will end soon.
+/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/group.py:873: DerivativesWarning:Constraints or objectives [blade_opt.Thrust] cannot be impacted by the design variables of the problem because no partials were defined for them in their parent component(s).
+Traceback (most recent call last):
+  File "optimization_script.py", line 518, in <module>
+    prob.run_driver()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 717, in run_driver
+    driver.check_relevance()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/driver.py", line 974, in check_relevance
+    raise RuntimeError(f"{self.msginfo}: Constraint '{name}' does not depend on any "
+RuntimeError: ScipyOptimizeDriver: Constraint 'blade_opt.Thrust' does not depend on any design variables. Please check your problem formulation.
