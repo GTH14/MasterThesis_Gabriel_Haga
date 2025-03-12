@@ -388,43 +388,6 @@ def calculate_outputs(params):
         print("Something is wrong with the simulation")
         
         return None, None
-#    fft_fx = 2*np.abs(fft((loads[:, 0]-np.mean(loads[:, 0]))/len(loads[:,0])))
-#    fft_fy = 2*np.abs(fft((loads[:, 1]-np.mean(loads[:, 1]))/len(loads[:,0])))
-#    fft_fz = 2*np.abs(fft((loads[:, 2]-np.mean(loads[:, 2]))/len(loads[:,0])))
-#    fft_mx = 2*np.abs(fft((loads[:, 3]-np.mean(loads[:, 3]))/len(loads[:,0])))
-#    fft_my = 2*np.abs(fft((loads[:, 4]-np.mean(loads[:, 4]))/len(loads[:,0])))
-#    fft_mz = 2*np.abs(fft((loads[:, 5]-np.mean(loads[:, 5]))/len(loads[:,0])))
-#    
-#    freq_fft = fftfreq(fft_fx.size, d=t1-t0)
-#    
-#    index_peak_fx = find_peaks(fft_fx)[0]
-#    index_peak_fy = find_peaks(fft_fy)[0]
-#    index_peak_fz = find_peaks(fft_fz)[0]
-#    index_peak_mx = find_peaks(fft_mx)[0]
-#    index_peak_my = find_peaks(fft_my)[0]
-#    index_peak_mz = find_peaks(fft_mz)[0]
-#    
-#    
-#    peak_fx = fft_fx[index_peak_fx]
-#    peak_fy = fft_fy[index_peak_fy]
-#    peak_fz = fft_fz[index_peak_fz]
-#    peak_mx = fft_mx[index_peak_mx]
-#    peak_my = fft_my[index_peak_my]
-#    peak_mz = fft_mz[index_peak_mz]
-#    
-#    freq_peak_fx = freq_fft[index_peak_fx]
-#    freq_peak_fy = freq_fft[index_peak_fy]
-#    freq_peak_fz = freq_fft[index_peak_fz]
-#    freq_peak_mx = freq_fft[index_peak_mx]
-#    freq_peak_my = freq_fft[index_peak_my]
-#    freq_peak_mz = freq_fft[index_peak_mz]
-#    
-#    n_harmonic_amplitude_fx = peak_fx[np.argwhere(np.abs(freq_peak_fx-harmonic_freq)==np.min(np.abs(freq_peak_fx-harmonic_freq)))]
-#    n_harmonic_amplitude_fy = peak_fy[np.argwhere(np.abs(freq_peak_fy-harmonic_freq)==np.min(np.abs(freq_peak_fy-harmonic_freq)))]
-#    n_harmonic_amplitude_fz = peak_fz[np.argwhere(np.abs(freq_peak_fz-harmonic_freq)==np.min(np.abs(freq_peak_fz-harmonic_freq)))]
-#    n_harmonic_amplitude_mx = peak_mx[np.argwhere(np.abs(freq_peak_mx-harmonic_freq)==np.min(np.abs(freq_peak_mx-harmonic_freq)))]
-#    n_harmonic_amplitude_my = peak_my[np.argwhere(np.abs(freq_peak_my-harmonic_freq)==np.min(np.abs(freq_peak_my-harmonic_freq)))]
-#    n_harmonic_amplitude_mz = peak_mz[np.argwhere(np.abs(freq_peak_mz-harmonic_freq)==np.min(np.abs(freq_peak_mz-harmonic_freq)))]
 #    
     vibration_index = (np.sqrt(n_harmonic_amplitude_fx**2+
                                n_harmonic_amplitude_fy**2+
