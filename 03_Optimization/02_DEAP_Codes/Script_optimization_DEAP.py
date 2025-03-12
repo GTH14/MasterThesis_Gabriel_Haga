@@ -1,8 +1,539 @@
 import random
+import os
+import subprocess
+import datetime as dt
+import numpy as np
 
+#import time
 from deap import base
 from deap import creator
 from deap import tools
+from matplotlib import pyplot as plt
+from mpl_toolkits.mplot3d import axes3d
+from scipy.signal import welch, periodogram, find_peaks
+from scipy.fft import fft, fftfreq
+from scipy.spatial.transform import Rotation as R
+from math import factorial
 
-creator.create("FitnessMulti", base.Fitness, weights=(-1.0, 0.2))
-creator.create("Individual", list, fitness=creator.FitnessMax)
+from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
+from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
+from auxiliary_functions import verify_te
+from mesh_main import mesh_files
+#run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga'
+#current_dir = os.getcwd()
+#if current_dir != run_dir:
+#    os.chdir(run_dir)
+    
+#from package_mesh.write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
+#from package_mesh.dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
+#from package_mesh.auxiliary_functions import verify_te
+#from package_mesh.mesh_main import mesh_files
+
+        
+# =============================================================================
+# Header of the optimization script
+# First define the variables and conditions of the simulation
+# =============================================================================
+starting_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")
+user_defined = {
+        
+        # Simulation parameters
+        "comp_name" : "blade",
+        "file_name" : "blade_input.h5",
+        "u_inf" : "(/57, 0, 0/)",
+        "P_inf" : "101325.0",
+        "a_inf" : "340.0",
+        "mu_inf" : "0.000018",
+        "rho_inf" : "1.225",
+        "rot_rate" : 62, # [rad/s]
+        "inclination" : 5, # [deg]
+        "n_blades" : 2, 
+        "angle_step" : 5, # [deg]
+        "n_rotations" : 4, # number of rotations
+        "loads_dat_file_name" : "dat_loads",
+        "box_length_x" : 3, # Normalized by the radius
+        "box_length_y" : 3, # Normalized by the radius
+        "box_length_z" : 3, # Normalized by the radius
+        "rotations_remove" : 3,
+        "remove_data_end_index" : 10,
+        "mean_thrust_0" : 3000, # N
+        "vibration_index_0" : 10000,
+        
+        # Geometric parameters
+        "total_radius" : 2.1,
+        "offset_radial" : 0.2,
+        "number_points_chord" : 20,
+        "number_points_radial" : 10,
+        "radial_section_pos" : [0, 0.5, 1],
+        "number_optimal_designs" : 10,
+        
+        # Optimization parameters
+        "Num_Generations" : 20, 
+        "Pop_Size" : 120,
+        "Crossover_Prob" : 0.5, # Probability of crossover happen
+        "Mutation_Prob" : 0.1, # Probability of mutation happen
+        
+        # Folders to save simulation files
+        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results"),
+#        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
+        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", "Solver"),
+        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization",  starting_time+"_optimization_results", "Post"),
+        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization", starting_time+"_optimization_results","Input_files"),
+        }
+
+bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
+                     "max" : np.array([0.7, 0.7, 0.7])
+                         },
+
+          "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180, -5*np.pi/180]),
+                      "max" : np.array([20*np.pi/180, 20*np.pi/180, 20*np.pi/180])
+                      },
+          
+          "sweeps" : {"min" : np.array([-0.1, -0.1, -0.1]),
+                      "max" : np.array([0.4, 0.4, 0.4])
+                      },
+          
+          "anhedral" : {"min" : np.array([-0.1, -0.1, -0.1]),
+                        "max" : np.array([0.4, 0.4, 0.4])
+                        },
+          
+          "pos_mid_section" : {"min" : np.array([-0.1, -0.1, -0.1]),
+                               "max" : np.array([0.4, 0.4, 0.4])
+                               },
+              
+          "camber" : {"min" : np.array([[0., 0., 0.],
+                              [0., 0., 0.],
+                              [0., 0., 0.]]),
+                      "max" : np.array([[0.5, 0.7, 0.5],
+                              [0.5, 0.7, 0.5], 
+                              [0.5, 0.7, 0.5]])
+                         },
+          "thickness" : {"min" : np.array([[0.4, 0.05, 0.05],
+                                  [0.4, 0.05, 0.05],
+                                  [0.4, 0.05, 0.05]]),
+                         "max" : np.array([[1, 1, 0.7],
+                                  [1., 1., 0.7], 
+                                  [1., 1., 0.7]])
+                         }
+          }   
+baseline_params = {
+        "chords" : np.array([0.2, 0.2, 0.2]), 
+        "twists" : np.array([0*3.14/180, 0*3.14/180, 0*3.14/180]),
+        "sweeps" : np.array([0., 0., 0.]),
+        "anhedral" : np.array([0., 0., 0.]),
+        
+        "thickness" :np.array( [[0.41, 0.173541, 0.165304], 
+                       [0.41, 0.173541, 0.165304],
+                       [0.41, 0.173541, 0.165304]]),
+                            
+        "camber" : np.array([[0.1, 0.1, 0.1], 
+                   [0.1, 0.1, 0.1],
+                   [0.1, 0.1, 0.1]]),
+        "pos_mid_section" : np.array(0.5)
+       }
+
+all_dict = {"pre": dict_pre, 
+            "solver" : dict_solver, 
+            "post" : dict_post,
+            "geom" : dict_geo,
+            "ref" : dict_reference
+            }
+dict_types = ["pre", "solver", "post", "geom", "ref"]
+
+def update_user_defined():
+# =============================================================================
+#     Calculates parameters dependents from other user defined parametes and
+#    updates the user defined dictionary
+# =============================================================================
+    global user_defined
+    time_step = user_defined["angle_step"]*np.pi / (user_defined["rot_rate"] * 180)
+    number_steps = int(360 * user_defined["n_rotations"] / user_defined["angle_step"]) + 1
+    time_end = 360 * time_step * user_defined["n_rotations"] / user_defined["angle_step"]
+    remove_data_start_index = 360*user_defined["rotations_remove"]/user_defined["angle_step"]
+    
+    rot_matrix = R.from_euler("y", user_defined["inclination"], degrees = True)
+    rot_matrix = rot_matrix.as_matrix()
+    rot_axis = np.matmul(rot_matrix, np.array([0, 0, 1]))
+    rot_axis = "(/" + str(rot_axis.tolist())[1:-2] + "/)"
+    
+    radius = user_defined["total_radius"]
+    box_length_x = user_defined["box_length_x"]
+    box_length_y = user_defined["box_length_y"]
+    box_length_z = user_defined["box_length_z"]
+    box_min = [-radius*box_length_x, -radius*box_length_y,-radius*box_length_z]
+    box_max = [radius*box_length_x, radius*box_length_y,radius*box_length_z]
+    
+    user_defined["remove_data_start_index"] = int(remove_data_start_index)
+    user_defined["dt"] = time_step
+    user_defined["dt_out"] = time_step
+    user_defined["tend"] = time_end
+    user_defined["end_res"] = number_steps
+    user_defined["rot_axis"] = rot_axis
+    user_defined["particles_box_min"] = "(/"+str(box_min)[1:-1]+"/)"
+    user_defined["particles_box_max"] = "(/"+str(box_max)[1:-1]+"/)"
+
+update_user_defined()
+
+# =============================================================================
+# Modification on the dictionaries used for the input files 
+# =============================================================================
+for dict_type in dict_types:
+    modified_dict = all_dict[dict_type]
+    if dict_type == "ref":
+        for opt in user_defined:
+            if opt in modified_dict:
+                modified_dict[opt] = str(user_defined[opt])
+        continue
+    for header in modified_dict:
+        for opt in user_defined:
+            if opt in modified_dict[header]:
+                modified_dict[header][opt] = str(user_defined[opt])
+    all_dict[dict_type] = modified_dict
+    
+def tryFloat(text):
+# =============================================================================
+#     Returns either the float(text) or text itself.
+# =============================================================================
+    try:
+        return float(text)
+    except:
+        return
+    
+def set_axes_equal(ax):
+# =============================================================================
+#     
+#     Make axes of 3D plot have equal scale so that spheres appear as spheres,
+#     cubes as cubes, etc.
+# 
+#     Input
+#       ax: a matplotlib axis, e.g., as output from plt.gca().
+#     
+# =============================================================================
+
+    x_limits = ax.get_xlim3d()
+    y_limits = ax.get_ylim3d()
+    z_limits = ax.get_zlim3d()
+
+    x_range = abs(x_limits[1] - x_limits[0])
+    x_middle = np.mean(x_limits)
+    y_range = abs(y_limits[1] - y_limits[0])
+    y_middle = np.mean(y_limits)
+    z_range = abs(z_limits[1] - z_limits[0])
+    z_middle = np.mean(z_limits)
+
+    # The plot bounding box is a sphere in the sense of the infinity
+    # norm, hence I call half the max range the plot radius.
+    plot_radius = 0.5*max([x_range, y_range, z_range])
+
+    ax.set_xlim3d([x_middle - plot_radius, x_middle + plot_radius])
+    ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
+    ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
+    
+def sort_file_by_results(filename, save_filename):
+# =============================================================================
+#     
+#     Sorts the text file based on the results column.
+#     
+#     Args:
+#         filename (str): The name of the text file.
+#     
+# =============================================================================
+    try:
+        # Read existing data from file
+        with open(filename, 'r') as file:
+            lines = file.readlines()
+            lines = [tuple(line.strip().split(' ', 2)) for line in lines]
+            lines_wo_header = lines[1:]
+    except FileNotFoundError:
+        print("File not found.")
+        return
+    
+    # Sort based on the result column
+    lines_wo_header.sort(key=lambda x: x[1])
+    if len(lines_wo_header) > user_defined["number_optimal_designs"]:
+        lines_wo_header = lines_wo_header[:user_defined["number_optimal_designs"]]
+    lines = [lines[0]]+ lines_wo_header
+    # Write back to file
+    with open(save_filename, 'w') as file:
+        file.write('\n'.join([f"{dt} {res} {thrust}" for dt, res, thrust in lines]) + '\n') 
+        
+def evaluate_func(individual):
+# =============================================================================
+#     Evaluate function: reshape the individual attributes to define the mesh 
+#    parameters
+# =============================================================================
+    global baseline_params
+    mesh_params = dict()
+    old_index = 0
+        
+    for index, name in enumerate(baseline_params):
+        dim = baseline_params[name].shape
+        length = baseline_params[name].size
+        mesh_params[name] = np.reshape(ind[old_index:old_index+length], dim)
+        old_index += length
+    vibe_index, thrust_index = output_func(mesh_params)
+    return vibe_index, thrust_index
+    
+def output_func(params):
+# =============================================================================
+#     Calculate the outputs for the optimization
+#   -Input:
+#        params: dict 
+#           dictionary which containing the geometry information
+#   -Outputs:
+#        vibration_index
+# =============================================================================
+    global user_defined
+# =============================================================================
+# Setting up some variables for the simulation and analysis    
+# =============================================================================
+    print("Starting new iteration")
+    mesh_params = params
+    mesh_params["number_points_chord"] = user_defined["number_points_chord"]
+    mesh_params["number_points_radial"] = user_defined["number_points_radial"]
+    mesh_params["total_radius"] = user_defined["total_radius"]
+    mesh_params["offset_radial"] = user_defined["offset_radial"]
+    mesh_params["radial_section_pos"] = [0, mesh_params["pos_mid_section"][0], 1]
+#    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
+#    n_blades = user_defined["n_blades"]
+    
+    mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
+    mesh_params["anhedral"] = np.concatenate(([0], mesh_params["anhedral"]))
+#    harmonic_freq = n_blades*float(user_defined["rot_rate"])/(2*np.pi)
+    
+    current_time_fmt = dt.datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
+    current_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")
+#    solver_folder = os.path.join(user_defined["results_dir_solver"], current_time+"_solver")
+    
+    solver_folder = user_defined["results_dir_solver"]
+    post_folder = user_defined["results_dir_post"]
+    input_folder = os.path.join(user_defined["results_dir_inputs"], current_time+"_input")
+# =============================================================================
+#     Creating the folder to store the data
+# =============================================================================
+    if not(os.path.isdir(input_folder)):
+        os.mkdir(input_folder)
+    if not(os.path.isdir(solver_folder)):
+        os.mkdir(solver_folder)
+    if not(os.path.isdir(post_folder)):
+        os.mkdir(post_folder)
+    
+# =============================================================================
+#      Simulation part    
+# =============================================================================
+#    try:
+    x ,mesh_grid, z = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"],
+                                            input_folder)
+#    except Exception as e:
+#        print(f"Mesh error :{e}")
+#        return None, None
+    
+#    if not(pass_test):
+#        print("Bad defined mesh")
+#        return None, None
+    
+    dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
+    dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
+    dict_post["Data name information"]["basename"] = post_folder+"/post"
+
+    modify_reference("reference", dict_reference, input_folder)
+    write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
+    write_file_inputs("pre", dict_pre, input_folder)
+    write_file_inputs("solver", dict_solver, input_folder)
+    write_file_inputs("post", dict_post, input_folder)
+    with open(input_folder+"/"+"log_file.txt", "a") as log_file:
+        print("Writing the log_file with the parameters")
+        log_file.write(f"\n Simulation ran in {current_time_fmt} \n")
+        log_file.write("The design variables this simulation are: \n ")
+        log_file.write(f"chord dist: {params['chords']}\n")
+        log_file.write(f"twist dist: {params['twists']}\n")
+        log_file.write(f"anhedral dist: {params['anhedral']}\n")
+        log_file.write(f"sweeps dist: {params['sweeps']}\n")
+        log_file.write(f"total radius: {params['total_radius']}\n")
+        log_file.write(f"camber airfoil: {params['camber']}\n")
+        log_file.write(f"thickness airfoil: {params['thickness']}\n")
+        log_file.write(f"radial pos sections: {params['radial_section_pos']}\n")
+    cur_dir = os.getcwd()
+    if cur_dir != input_folder:
+        os.chdir(input_folder)
+        
+    dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+    dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+    dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+#    dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
+#    dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
+#    dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+    try:
+        subprocess.run(dust_pre)
+    except Exception as e:
+        print(f"Error pre-processing: {e}")
+        return None, None
+        
+    try:
+        subprocess.run(dust)
+    except Exception as e:
+        print(f"Error solver: {e}")
+        return None, None
+    try:
+        subprocess.run(dust_post)
+    except Exception as e:
+        print(f"Error post-processing: {e}")
+        return None, None
+    
+    if len(os.listdir(post_folder)) == 0:
+#        print("Pass through here")
+        os.rmdir(post_folder)
+        os.rmdir(input_folder)
+        return None, None
+    os.chdir(cur_dir)
+# =============================================================================
+#     Extracting data from post-processing
+# =============================================================================
+#    print("Pass through file_name")
+    file_name = dict_post["Data name information"]["basename"]+"_"+dict_post["analysis_loads"]["name"]+".dat"
+    data = open(file_name, 'r')
+    
+    data = data.read().splitlines(True)
+    t0 = list(map(tryFloat, data[4].strip().split()))[0]
+    t1 = list(map(tryFloat, data[5].strip().split()))[0]
+
+    start_index = user_defined["remove_data_start_index"]
+    end_index = user_defined["remove_data_end_index"]
+
+    loads = np.zeros((len(data[start_index:-end_index]), 6))
+    thrust = np.zeros((len(data[start_index:-end_index]),1))
+    for index, line in enumerate(data[start_index:-end_index]):
+        line_float = list(map(tryFloat, line.strip().split()))
+        loads[index, :] = line_float[1:7]
+        thrust = np.sqrt(loads[index, 1]**2+loads[index, 2]**2)
+    
+    mean_thrust = np.mean(thrust)
+    n_harmonic_amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
+    n_harmonic_amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
+    n_harmonic_amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
+    n_harmonic_amplitude_mx = np.max(loads[:,3])-np.min(loads[:,3])
+    n_harmonic_amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
+    n_harmonic_amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
+    if np.isnan(mean_thrust):
+        print("Something is wrong with the simulation")
+        
+        return None, None
+#    
+    vibration_index = (np.sqrt(n_harmonic_amplitude_fx**2+
+                               n_harmonic_amplitude_fy**2+
+                               n_harmonic_amplitude_fz**2)
+                    + 1/params["total_radius"]*np.sqrt(
+                            n_harmonic_amplitude_mx**2+
+                            n_harmonic_amplitude_my**2+
+                            n_harmonic_amplitude_mz**2))
+    vibration_index_normalized = vibration_index/user_defined['vibration_index_0']
+    mean_thrust_normalized = mean_thrust/user_defined["mean_thrust_0"]
+    print(f"Vibration index: {vibration_index}")
+    print(f"Vibration index normalized :{vibration_index_normalized}")
+    print(f"Mean thrust: {mean_thrust}")
+    print(f"Mean thrust normalized: {mean_thrust_normalized}")
+    with open(input_folder+"/"+"log_file.txt", "a") as log_file:
+        log_file.write(f"Thrust : {mean_thrust} \n")
+        log_file.write(f"Vibration index : {vibration_index} \n")
+        log_file.write(f"Vibration index normalized :{vibration_index_normalized}")
+    with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "a") as output_file:
+        output_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
+        print("Saving the Thrust and Vibration")
+    sort_file_by_results(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", 
+                         user_defined["results_dir_optimization"]+"/"+"best_design.dat")
+            
+        
+    np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
+    np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
+    np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
+    
+    return vibration_index_normalized, mean_thrust_normalized
+
+def random_uniform_airfoils(min_bounds, max_bounds):
+    min_bounds_reshaped = np.reshape(min_bounds, (min_bounds.size,1))
+    max_bounds_reshaped = np.reshape(max_bounds, (max_bounds.size,1))
+    attr_list = []
+    for min_value, max_value in zip(min_bounds_reshaped, max_bounds_reshaped):    
+        attr_list.append(random.uniform(min_value, max_value))
+   
+    attr_list = np.array(attr_list)
+    attr_final = np.reshape(attr_list, (len(min_bounds), len(min_bounds[0,:])))
+    
+    return attr_final
+
+def random_uniform_radial_dist(min_bounds, max_bounds):
+    attr_list = []
+    for min_value, max_value in zip(min_bounds, max_bounds):    
+        attr_list.append(random.uniform(min_value, max_value))
+        
+    return attr_list            
+
+def bounds_tolist(bounds_def):
+    bounds_min = []
+    bounds_max = []
+    
+    for name in bounds_def:
+        bound_min_reshaped = np.reshape(bounds_def[name]["min"], (bounds_def[name]["min"].size, 1))
+        bound_max_reshaped = np.reshape(bounds_def[name]["max"], (bounds_def[name]["max"].size, 1))
+        for index in range(len(bound_min_reshaped)):
+            bounds_min.append(bound_min_reshaped[index])
+            bounds_max.append(bound_max_reshaped[index])
+    return bounds_min, bounds_max
+
+def random_uniform_bounded(bounds_min, bounds_max):
+    results = []
+    for index in range(len(bounds_min)):
+        results.append(random.uniform(bounds_min[index], bounds_max[index]))
+    return results
+
+if __name__ == "__main__":
+    
+    NOBJ = 2
+    K = 10
+    NDIM = NOBJ + K - 1
+    P = 20
+    H = factorial(NOBJ + P - 1) / (factorial(P) * factorial(NOBJ - 1))
+
+    MU = int(H + (4 - H % 4))
+    NGEN = 400
+    CXPB = 1.0
+    MUTPB = 0.2
+    
+    ref_points = tools.uniform_reference_points(NOBJ, P)
+    creator.create("FitnessMulti", base.Fitness, weights=(-1.0, 0.2))
+    creator.create("Individual", list, fitness=creator.FitnessMulti)
+    
+    bounds_min, bounds_max = bounds_tolist(bounds)
+    
+# =============================================================================
+#     Create individual with the design variables as attributes
+# =============================================================================
+    toolbox = base.Toolbox()
+#    for index, name in enumerate(bounds):
+#        if name == "thickness" or name == "camber":
+#            toolbox.register(f"attr_{name}", random_uniform_airfoils, bounds[name]["min"], bounds[name]["max"])
+#            continue
+#        toolbox.register(f"attr_{name}", random_uniform_radial_dist, bounds[name]["min"], bounds[name]["max"])
+#     
+    toolbox.register("attr_design_var", random_uniform_bounded, bounds_min, bounds_max)
+    toolbox.register("individual", tools.initIterate, creator.Individual, toolbox.attr_design_var)
+    
+    toolbox.register("population", tools.initRepeat, list, toolbox.individual)
+    
+    toolbox.register("evaluate", evaluate_func)
+    toolbox.register("mate", tools.cxUniform, indpb = 0.3)
+#    toolbox.register("mutate", )
+    toolbox.register("select", tools.selNSGA3, ref_points=ref_points)
+    pop = toolbox.population(n=MU)
+    for ind in pop:
+        print(ind)
+        mesh_params = dict()
+        old_index = 0
+        for index, name in enumerate(baseline_params):
+            dim = baseline_params[name].shape
+            length = baseline_params[name].size
+            mesh_params[name] = np.reshape(ind[old_index:old_index+length], dim)
+            old_index += length
+
+        
+        

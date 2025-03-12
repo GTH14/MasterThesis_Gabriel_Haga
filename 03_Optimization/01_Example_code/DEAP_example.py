@@ -16,19 +16,19 @@ toolbox.register("individual", tools.initRepeat, creator.Individual,
 toolbox.register("population", tools.initRepeat, list, toolbox.individual)
 
 def evalOneMax(individual):
-    time.sleep(0.1)
+#    time.sleep(0.005)
     x = individual[0]**2+3*individual[1]**2-4*individual[2]+individual[3]
     return x
 
 toolbox.register("evaluate", evalOneMax)
 toolbox.register("mate", tools.cxTwoPoint)
-toolbox.register("mutate", tools.mutFlipBit, indpb=0.05)
-toolbox.register("select", tools.selTournament, tournsize=3)
+toolbox.register("mutate", tools.mutFlipBit, indpb=0.1)
+toolbox.register("select", tools.selBest)
 
 
 
 def main():
-    pop = toolbox.population(n=100)
+    pop = toolbox.population(n=1000)
 
     # Evaluate the entire population
     fitnesses = []
@@ -42,7 +42,7 @@ def main():
     #       are crossed
     #
     # MUTPB is the probability for mutating an individual
-    CXPB, MUTPB = 0.7, 0.2
+    CXPB, MUTPB = 1 , 0.1
     
     # Extracting all the fitnesses of 
     fits = [ind.fitness.values[0] for ind in pop]
@@ -53,9 +53,9 @@ def main():
     mean = sum(fits) / length
     sum2 = sum(x*x for x in fits)
     std = abs(sum2 / length - mean**2)**0.5
-    max_diff = max(fits) - min(fits)
+    max_diff = 5-max(fits)
     # Begin the evolution
-    while std>0.1 and g < 1000:
+    while max_diff>0.001 and g < 10000:
         # A new generation
         g = g + 1
         print("-- Generation %i --" % g)
@@ -64,7 +64,7 @@ def main():
         offspring = toolbox.select(pop, len(pop))
         # Clone the selected individuals
         offspring = list(map(toolbox.clone, offspring))
-                # Apply crossover and mutation on the offspring
+        # Apply crossover and mutation on the offspring
         for child1, child2 in zip(offspring[::2], offspring[1::2]):
             if random.random() < CXPB:
                 toolbox.mate(child1, child2)
@@ -91,9 +91,9 @@ def main():
         # Gather all the fitnesses in one list and print the stats
         fits = [ind.fitness.values[0] for ind in pop]
         
-        max_diff = max(fits)-min(fits)
+        max_diff = 5-max(fits)
         
-#        print(max_diff)
+        print(max_diff)
         length = len(pop)
         mean = sum(fits) / length
         sum2 = sum(x*x for x in fits)
