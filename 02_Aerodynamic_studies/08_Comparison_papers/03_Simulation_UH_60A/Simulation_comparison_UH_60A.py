@@ -1,15 +1,16 @@
 import datetime as dt
 import os
 import subprocess
-import mesh_main as mg
+import numpy as np
+import mesh_main_mod as mg
 import write_file_inputs as wf
 dict_pre = {
     "File names definition" : 
     {
-        "comp_name" : "Caradonna_blade" , #r
-        "geo_file" : "Caradonna_blade.in", #r  
+        "comp_name" : "UH_60A_blade" , #r
+        "geo_file" : "UH_60A_blade.in", #r  
         "ref_tag" : "rotor", #r
-        "file_name" : "Caradonna_blade_input.h5" #r 
+        "file_name" : "UH_60A_blade_input.h5" #r 
     },
     "Trailing edge options" : 
     {
@@ -18,7 +19,7 @@ dict_pre = {
     }
  }
 dict_geo = {"Mesh information" : 
-            {"mesh_file" : "Caradonna_blade_mesh_", #r
+            {"mesh_file" : "UH_60A_blade_mesh", #r
              "mesh_file_type" : "basic", #r
              "el_type" : "p"  #r
              },
@@ -77,11 +78,11 @@ dict_solver =  {
         "reference_file" : "reference.in", #r obs.: this file 
 # should be written manually according to the references frames you want to define
 # a default file was written previously based on the most cases
-        "geometry_file" : "Caradonna_blade_input.h5"
+        "geometry_file" : "UH_60A_blade_input.h5"
     },
     "stream_parameters": {
         "u_inf" : "(/0, 0.0, 0.0/)",
-        "u_ref" : "1.0  ",
+        "u_ref" : "",
         "P_inf" : "",
         "rho_inf" : "",
         "a_inf" : "",
@@ -171,31 +172,40 @@ dict_post = {
         "separate_wake" : "",
         "average" : "",
         "avg_res" : "",
-        "component" : "Caradonna_blade"
+        "component" : "UH_60A_blade"
     },
             
-# For integral loads
-    "analysis_loads" : {
-        "type" : "integral_loads" , #r
-        "name" : "dat_loads_base", #r
-        "start_res" : "1", #r
-        "end_res" : "1081", #r
-        "step_res" : "1", #r
-        "format" : "dat", #r
-        "component" : "Caradonna_blade", #r
-        "average" : "",
-        "wake" : "",
-        "reference_tag" : "0"
-    }
+## For integral loads
+#    "analysis_loads" : {
+#        "type" : "integral_loads" , #r
+#        "name" : "dat_loads_base", #r
+#        "start_res" : "1", #r
+#        "end_res" : "1081", #r
+#        "step_res" : "1", #r
+#        "format" : "dat", #r
+#        "component" : "UH_60A_blade", #r
+#        "average" : "",
+#        "wake" : "",
+#        "reference_tag" : "0"
+#    }
 }
  
 dict_reference = {"rot_rate" : "130.89969389957471",
                   "rot_axis" : "(/0, 0, 1/)",
                   "n_blades" : "2",
-                  "collective" : "5",
+                  "collective" : "3",
 }
+
+total_radius = 8.177784
+radius = (1-0.17)*total_radius
+offset = total_radius*0.17
+pos1 = (0.47-0.17)/(1-0.17)
+pos2 = (0.50-0.17)/(1-0.17)
+pos3 = (0.82-0.17)/(1-0.17)
+pos4 = (0.85-0.17)/(1-0.17)
+pos_sweep = (0.938875-0.17)/(1-0.17)
 mesh_params = {
-        "chords" : [0.1693, 0.1693, 0.1693, 0.1693],
+        "chords" : [0.525, 0.525, 0.525, 0.525],
 #        "twists" : [0, 0.01, 0.03, 0.05],
         "twists" : [0*3.14/180, 0*3.14/180, 0*3.14/180, 0*3.14/180],
 #        "sweeps" : [0, 0.0, 0, 0],
@@ -216,20 +226,37 @@ mesh_params = {
                              -0.3262437,  -0.01310092, -0.02706377],
                             [-0.1409259,  -0.06101279, -0.12751875, -0.0547071], 
                             [-0.1409259,  -0.06101279, -0.12751875, -0.0547071]],
-        "number_points_chord" : 20,
-        "number_points_radial" : 35,
-        "total_radius" : 6.5432,
-        "radial_section_pos" : [0, 0.3125, 0.375, 0.775, 0.83125, 1],
-        "offset_radial" : 1.6358
+        "number_points_chord" : 30,
+        "number_points_radial" : 20,
+        "total_radius" : radius,
+        "radial_section_pos" : [0, pos1, pos2, pos3, pos4, 1],
+        "offset_radial" : offset
         }
+radial_dist = np.linspace(0, np.pi/2, mesh_params["number_points_radial"])
+radial_dist = np.sin(radial_dist)
+sweep_dist = np.zeros((1,mesh_params["number_points_radial"]))
+index_sweep = np.argwhere(radial_dist-pos_sweep>=0)
+sweep_dist[0,index_sweep[0][0]:] = np.tan(20*np.pi/180)*(radial_dist[index_sweep[0][0]:] - pos_sweep)*radius
+sweep_dist = np.transpose(sweep_dist)
+n_blades = 4
+rot_rate = 258
+advance_ratio = 0.25
+free_speed = advance_ratio*total_radius*rot_rate*2*np.pi/60
+step_angle = 3
+num_rotation = 5
+num_step = int(5*360/step_angle+1)
+time_step = step_angle/360*60/rot_rate
+time_end = num_rotation*60/rot_rate
+particle_box_min = -total_radius*np.array([4, 4, 4])
+particle_box_max = total_radius*np.array([4, 4, 4])
 # =============================================================================
 # Folder creation
 # =============================================================================
 results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-current_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")
-solver_folder =  os.path.join(results_folder, current_time+"_solver")
-post_folder = os.path.join(results_folder, current_time+"_post")
-input_folder = os.path.join(results_folder, current_time+"_input")
+name_std = "UH_60A_Forward_flight"
+solver_folder =  os.path.join(results_folder, name_std+"_solver")
+post_folder = os.path.join(results_folder, name_std+"_post")
+input_folder = os.path.join(results_folder, name_std+"_input")
 if not(os.path.isdir(input_folder)):
      os.mkdir(input_folder)
 if not(os.path.isdir(solver_folder)):
@@ -237,10 +264,18 @@ if not(os.path.isdir(solver_folder)):
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
 
-mg.mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder)
+mg.mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, sweep_dist)
 dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
+dict_solver["Time parameters"]["dt"] = str(time_step)
+dict_solver["Time parameters"]["tend"] = str(time_end)
+dict_solver["stream_parameters"]["u_inf"] = f"(/{free_speed}, 0., 0. /)"
+dict_solver["wake_parameters"]["particles_box_min"] = "(/" + str(particle_box_min.tolist())[1:-2] + "/)"
+dict_solver["wake_parameters"]["particles_box_max"] = "(/" + str(particle_box_max.tolist())[1:-2] + "/)"
 dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
 dict_post["Data name information"]["basename"] = post_folder+"/post"
+dict_post["analysis"]["end_res"] = str(num_step)
+dict_reference["rot_rate"] = str(rot_rate*2*np.pi/60)
+dict_reference["n_blades"] = str(n_blades)
 
 wf.modify_reference("reference", dict_reference, input_folder)
 wf.write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
@@ -252,9 +287,9 @@ cur_dir = os.getcwd()
 if cur_dir != input_folder:
     os.chdir(input_folder)
     
-#dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
-#dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
-#dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
+dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
+dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
 dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
 dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
 dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"

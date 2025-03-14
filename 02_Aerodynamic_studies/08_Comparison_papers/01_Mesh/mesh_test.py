@@ -31,8 +31,16 @@ def set_axes_equal(ax):
     ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
     ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
 if __name__ == '__main__':   
+    total_radius = 8.177784
+    radius = (1-0.17)*total_radius
+    offset = total_radius*0.17
+    pos1 = (0.47-0.17)/(1-0.17)
+    pos2 = (0.50-0.17)/(1-0.17)
+    pos3 = (0.82-0.17)/(1-0.17)
+    pos4 = (0.85-0.17)/(1-0.17)
+    pos_sweep = (0.938875-0.17)/(1-0.17)
     mesh_params = {
-            "chords" : [0.1693, 0.1693, 0.1693, 0.1693],
+            "chords" : [0.525, 0.525, 0.525, 0.525],
     #        "twists" : [0, 0.01, 0.03, 0.05],
             "twists" : [0*3.14/180, 0*3.14/180, 0*3.14/180, 0*3.14/180],
     #        "sweeps" : [0, 0.0, 0, 0],
@@ -55,15 +63,15 @@ if __name__ == '__main__':
                                 [-0.1409259,  -0.06101279, -0.12751875, -0.0547071]],
             "number_points_chord" : 20,
             "number_points_radial" : 35,
-            "total_radius" : 6.5432,
-            "radial_section_pos" : [0, 0.3125, 0.375, 0.775, 0.83125, 1],
-            "offset_radial" : 1.6358
+            "total_radius" : radius,
+            "radial_section_pos" : [0, pos1, pos2, pos3, pos4, 1],
+            "offset_radial" : offset
             }
     radial_dist = np.linspace(0, np.pi/2, mesh_params["number_points_radial"])
     radial_dist = np.sin(radial_dist)
     sweep_dist = np.zeros((1,mesh_params["number_points_radial"]))
-    index_sweep = np.argwhere(radial_dist-0.90625>=0)
-    sweep_dist[0,index_sweep[0][0]:] = np.sin(20*np.pi/180)*(mesh_params["total_radius"])*(radial_dist[index_sweep[0][0]:] - 0.90625)
+    index_sweep = np.argwhere(radial_dist-pos_sweep>=0)
+    sweep_dist[0,index_sweep[0][0]:] = np.tan(20*np.pi/180)*(radial_dist[index_sweep[0][0]:] - pos_sweep)*radius
     sweep_dist = np.transpose(sweep_dist)
     mesh, mesh_grid, pass_1 = mesh_generator_mod(mesh_params, sweep_dist)
     

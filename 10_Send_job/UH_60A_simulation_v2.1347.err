@@ -1,0 +1,4 @@
+
+WARNING in "initialize_octree", in module "mod_octree"!
+  Particles box bigger than octree box, particles box resized to the octree box
+

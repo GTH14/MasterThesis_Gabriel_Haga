@@ -28,8 +28,8 @@ def tryFloat(text):
 
 
 rot_rate = 1750/60*2*np.pi
-#rho = 1.225
-rho = 1.3
+rho = 1.225
+#rho = 1.3
 P0 = 101325.0
 # =============================================================================
 # angle = 5deg rot = 1250RPM
@@ -306,7 +306,7 @@ data_caradonna_lower = (data_caradonna50_lower, data_caradonna68_lower,
                         data_caradonna80_lower, data_caradonna89_lower, data_caradonna96_lower)
 pos_radius_vector = [0.635, 0.81788, 0.9398, 1.03124, 1.10236]
 pos_radius_normalized = [0.50, 0.68, 0.80, 0.89, 0.96]
-folder_std = "/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/02_Simulation/data_results/"
+folder_std = "/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/02_Simulation/new_data_results/"
 
 file_name_std = folder_std + "Pressure_dist_12deg_1750RPM_pos_"
 save_dir = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/Caradonna_Tung_plots/"

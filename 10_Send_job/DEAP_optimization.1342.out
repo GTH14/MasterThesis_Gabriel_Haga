@@ -1,0 +1,5391 @@
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 7 elements at the trailing edge, with 8 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "blade_input.h5"
+Created geometry in:     0.016 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.105 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.004 s.
+
+------ Completed all preliminary operations in:     0.300 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of   289 simulation time:    0.0000
+Elapsed wall time:     0.300
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.015 s.
+Updated wake in:     0.001 s.
+Updated geometry in:     0.000 s.
+
+--> Step     2 of   289 simulation time:    0.0014
+Elapsed wall time:     0.343
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.002 s.
+Updated geometry in:     0.000 s.
+
+--> Step     3 of   289 simulation time:    0.0028
+Elapsed wall time:     0.369
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.004 s.
+Updated geometry in:     0.000 s.
+
+--> Step     4 of   289 simulation time:    0.0042
+Elapsed wall time:     0.399
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.000 s.
+
+--> Step     5 of   289 simulation time:    0.0056
+Elapsed wall time:     0.430
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.000 s.
+
+--> Step     6 of   289 simulation time:    0.0070
+Elapsed wall time:     0.463
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.000 s.
+
+--> Step     7 of   289 simulation time:    0.0084
+Elapsed wall time:     0.497
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.000 s.
+
+--> Step     8 of   289 simulation time:    0.0099
+Elapsed wall time:     0.532
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.006 s.
+Updated geometry in:     0.000 s.
+
+--> Step     9 of   289 simulation time:    0.0113
+Elapsed wall time:     0.570
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.007 s.
+Updated geometry in:     0.000 s.
+
+--> Step    10 of   289 simulation time:    0.0127
+Elapsed wall time:     0.606
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.008 s.
+Updated geometry in:     0.000 s.
+
+--> Step    11 of   289 simulation time:    0.0141
+Elapsed wall time:     0.646
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.009 s.
+Updated geometry in:     0.000 s.
+
+--> Step    12 of   289 simulation time:    0.0155
+Elapsed wall time:     0.686
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.010 s.
+Updated geometry in:     0.000 s.
+
+--> Step    13 of   289 simulation time:    0.0169
+Elapsed wall time:     0.729
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.010 s.
+Updated geometry in:     0.000 s.
+
+--> Step    14 of   289 simulation time:    0.0183
+Elapsed wall time:     0.772
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.009 s.
+Updated geometry in:     0.000 s.
+
+--> Step    15 of   289 simulation time:    0.0197
+Elapsed wall time:     0.815
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.009 s.
+Updated geometry in:     0.000 s.
+
+--> Step    16 of   289 simulation time:    0.0211
+Elapsed wall time:     0.858
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.011 s.
+Updated geometry in:     0.000 s.
+
+--> Step    17 of   289 simulation time:    0.0225
+Elapsed wall time:     0.901
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.012 s.
+Updated geometry in:     0.000 s.
+
+--> Step    18 of   289 simulation time:    0.0239
+Elapsed wall time:     0.946
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.014 s.
+Updated geometry in:     0.000 s.
+
+--> Step    19 of   289 simulation time:    0.0253
+Elapsed wall time:     0.993
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    20 of   289 simulation time:    0.0267
+Elapsed wall time:     1.046
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.018 s.
+Updated geometry in:     0.000 s.
+
+--> Step    21 of   289 simulation time:    0.0282
+Elapsed wall time:     1.099
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    22 of   289 simulation time:    0.0296
+Elapsed wall time:     1.150
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    23 of   289 simulation time:    0.0310
+Elapsed wall time:     1.201
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    24 of   289 simulation time:    0.0324
+Elapsed wall time:     1.252
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    25 of   289 simulation time:    0.0338
+Elapsed wall time:     1.301
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.014 s.
+Updated geometry in:     0.000 s.
+
+--> Step    26 of   289 simulation time:    0.0352
+Elapsed wall time:     1.350
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.015 s.
+Updated geometry in:     0.000 s.
+
+--> Step    27 of   289 simulation time:    0.0366
+Elapsed wall time:     1.400
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    28 of   289 simulation time:    0.0380
+Elapsed wall time:     1.449
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.019 s.
+Updated geometry in:     0.000 s.
+
+--> Step    29 of   289 simulation time:    0.0394
+Elapsed wall time:     1.499
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.021 s.
+Updated geometry in:     0.000 s.
+
+--> Step    30 of   289 simulation time:    0.0408
+Elapsed wall time:     1.551
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.022 s.
+Updated geometry in:     0.000 s.
+
+--> Step    31 of   289 simulation time:    0.0422
+Elapsed wall time:     1.606
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.022 s.
+Updated geometry in:     0.000 s.
+
+--> Step    32 of   289 simulation time:    0.0436
+Elapsed wall time:     1.660
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.000 s.
+
+--> Step    33 of   289 simulation time:    0.0450
+Elapsed wall time:     1.715
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.000 s.
+
+--> Step    34 of   289 simulation time:    0.0464
+Elapsed wall time:     1.770
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.026 s.
+Updated geometry in:     0.000 s.
+
+--> Step    35 of   289 simulation time:    0.0479
+Elapsed wall time:     1.828
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    36 of   289 simulation time:    0.0493
+Elapsed wall time:     1.889
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    37 of   289 simulation time:    0.0507
+Elapsed wall time:     1.951
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    38 of   289 simulation time:    0.0521
+Elapsed wall time:     2.012
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    39 of   289 simulation time:    0.0535
+Elapsed wall time:     2.076
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    40 of   289 simulation time:    0.0549
+Elapsed wall time:     2.138
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.028 s.
+Updated geometry in:     0.000 s.
+
+--> Step    41 of   289 simulation time:    0.0563
+Elapsed wall time:     2.199
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    42 of   289 simulation time:    0.0577
+Elapsed wall time:     2.260
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    43 of   289 simulation time:    0.0591
+Elapsed wall time:     2.325
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    44 of   289 simulation time:    0.0605
+Elapsed wall time:     2.403
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    45 of   289 simulation time:    0.0619
+Elapsed wall time:     2.475
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    46 of   289 simulation time:    0.0633
+Elapsed wall time:     2.548
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    47 of   289 simulation time:    0.0647
+Elapsed wall time:     2.620
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    48 of   289 simulation time:    0.0662
+Elapsed wall time:     2.693
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    49 of   289 simulation time:    0.0676
+Elapsed wall time:     2.766
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    50 of   289 simulation time:    0.0690
+Elapsed wall time:     2.838
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    51 of   289 simulation time:    0.0704
+Elapsed wall time:     2.911
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    52 of   289 simulation time:    0.0718
+Elapsed wall time:     2.981
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    53 of   289 simulation time:    0.0732
+Elapsed wall time:     3.051
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    54 of   289 simulation time:    0.0746
+Elapsed wall time:     3.121
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    55 of   289 simulation time:    0.0760
+Elapsed wall time:     3.191
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.029 s.
+Updated geometry in:     0.000 s.
+
+--> Step    56 of   289 simulation time:    0.0774
+Elapsed wall time:     3.256
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.029 s.
+Updated geometry in:     0.000 s.
+
+--> Step    57 of   289 simulation time:    0.0788
+Elapsed wall time:     3.322
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    58 of   289 simulation time:    0.0802
+Elapsed wall time:     3.389
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    59 of   289 simulation time:    0.0816
+Elapsed wall time:     3.457
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    60 of   289 simulation time:    0.0830
+Elapsed wall time:     3.525
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    61 of   289 simulation time:    0.0845
+Elapsed wall time:     3.600
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    62 of   289 simulation time:    0.0859
+Elapsed wall time:     3.675
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    63 of   289 simulation time:    0.0873
+Elapsed wall time:     3.743
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    64 of   289 simulation time:    0.0887
+Elapsed wall time:     3.812
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    65 of   289 simulation time:    0.0901
+Elapsed wall time:     3.883
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    66 of   289 simulation time:    0.0915
+Elapsed wall time:     3.956
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    67 of   289 simulation time:    0.0929
+Elapsed wall time:     4.032
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step    68 of   289 simulation time:    0.0943
+Elapsed wall time:     4.110
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    69 of   289 simulation time:    0.0957
+Elapsed wall time:     4.185
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    70 of   289 simulation time:    0.0971
+Elapsed wall time:     4.257
+Assembled linear system in:     0.015 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    71 of   289 simulation time:    0.0985
+Elapsed wall time:     4.338
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    72 of   289 simulation time:    0.0999
+Elapsed wall time:     4.410
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    73 of   289 simulation time:    0.1013
+Elapsed wall time:     4.479
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    74 of   289 simulation time:    0.1027
+Elapsed wall time:     4.548
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    75 of   289 simulation time:    0.1042
+Elapsed wall time:     4.616
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    76 of   289 simulation time:    0.1056
+Elapsed wall time:     4.686
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    77 of   289 simulation time:    0.1070
+Elapsed wall time:     4.757
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    78 of   289 simulation time:    0.1084
+Elapsed wall time:     4.829
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    79 of   289 simulation time:    0.1098
+Elapsed wall time:     4.904
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    80 of   289 simulation time:    0.1112
+Elapsed wall time:     4.981
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    81 of   289 simulation time:    0.1126
+Elapsed wall time:     5.060
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    82 of   289 simulation time:    0.1140
+Elapsed wall time:     5.137
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    83 of   289 simulation time:    0.1154
+Elapsed wall time:     5.214
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    84 of   289 simulation time:    0.1168
+Elapsed wall time:     5.295
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step    85 of   289 simulation time:    0.1182
+Elapsed wall time:     5.374
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    86 of   289 simulation time:    0.1196
+Elapsed wall time:     5.452
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step    87 of   289 simulation time:    0.1210
+Elapsed wall time:     5.532
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step    88 of   289 simulation time:    0.1225
+Elapsed wall time:     5.611
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    89 of   289 simulation time:    0.1239
+Elapsed wall time:     5.690
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    90 of   289 simulation time:    0.1253
+Elapsed wall time:     5.769
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    91 of   289 simulation time:    0.1267
+Elapsed wall time:     5.844
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    92 of   289 simulation time:    0.1281
+Elapsed wall time:     5.922
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    93 of   289 simulation time:    0.1295
+Elapsed wall time:     6.002
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    94 of   289 simulation time:    0.1309
+Elapsed wall time:     6.081
+Assembled linear system in:     0.015 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    95 of   289 simulation time:    0.1323
+Elapsed wall time:     6.171
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    96 of   289 simulation time:    0.1337
+Elapsed wall time:     6.252
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    97 of   289 simulation time:    0.1351
+Elapsed wall time:     6.343
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    98 of   289 simulation time:    0.1365
+Elapsed wall time:     6.422
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    99 of   289 simulation time:    0.1379
+Elapsed wall time:     6.501
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   100 of   289 simulation time:    0.1393
+Elapsed wall time:     6.580
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   101 of   289 simulation time:    0.1408
+Elapsed wall time:     6.656
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   102 of   289 simulation time:    0.1422
+Elapsed wall time:     6.736
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   103 of   289 simulation time:    0.1436
+Elapsed wall time:     6.816
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   104 of   289 simulation time:    0.1450
+Elapsed wall time:     6.898
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   105 of   289 simulation time:    0.1464
+Elapsed wall time:     6.978
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   106 of   289 simulation time:    0.1478
+Elapsed wall time:     7.055
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   107 of   289 simulation time:    0.1492
+Elapsed wall time:     7.130
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   108 of   289 simulation time:    0.1506
+Elapsed wall time:     7.206
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   109 of   289 simulation time:    0.1520
+Elapsed wall time:     7.278
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   110 of   289 simulation time:    0.1534
+Elapsed wall time:     7.350
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   111 of   289 simulation time:    0.1548
+Elapsed wall time:     7.423
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   112 of   289 simulation time:    0.1562
+Elapsed wall time:     7.498
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   113 of   289 simulation time:    0.1576
+Elapsed wall time:     7.573
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   114 of   289 simulation time:    0.1591
+Elapsed wall time:     7.648
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   115 of   289 simulation time:    0.1605
+Elapsed wall time:     7.726
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   116 of   289 simulation time:    0.1619
+Elapsed wall time:     7.805
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   117 of   289 simulation time:    0.1633
+Elapsed wall time:     7.889
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   118 of   289 simulation time:    0.1647
+Elapsed wall time:     7.976
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   119 of   289 simulation time:    0.1661
+Elapsed wall time:     8.058
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   120 of   289 simulation time:    0.1675
+Elapsed wall time:     8.138
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   121 of   289 simulation time:    0.1689
+Elapsed wall time:     8.221
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   122 of   289 simulation time:    0.1703
+Elapsed wall time:     8.301
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   123 of   289 simulation time:    0.1717
+Elapsed wall time:     8.381
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   124 of   289 simulation time:    0.1731
+Elapsed wall time:     8.463
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   125 of   289 simulation time:    0.1745
+Elapsed wall time:     8.543
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   126 of   289 simulation time:    0.1759
+Elapsed wall time:     8.622
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   127 of   289 simulation time:    0.1773
+Elapsed wall time:     8.699
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   128 of   289 simulation time:    0.1788
+Elapsed wall time:     8.776
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   129 of   289 simulation time:    0.1802
+Elapsed wall time:     8.855
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   130 of   289 simulation time:    0.1816
+Elapsed wall time:     8.933
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   131 of   289 simulation time:    0.1830
+Elapsed wall time:     9.011
+Assembled linear system in:     0.015 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   132 of   289 simulation time:    0.1844
+Elapsed wall time:     9.098
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   133 of   289 simulation time:    0.1858
+Elapsed wall time:     9.176
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   134 of   289 simulation time:    0.1872
+Elapsed wall time:     9.252
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   135 of   289 simulation time:    0.1886
+Elapsed wall time:     9.330
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   136 of   289 simulation time:    0.1900
+Elapsed wall time:     9.406
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   137 of   289 simulation time:    0.1914
+Elapsed wall time:     9.484
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   138 of   289 simulation time:    0.1928
+Elapsed wall time:     9.562
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   139 of   289 simulation time:    0.1942
+Elapsed wall time:     9.644
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   140 of   289 simulation time:    0.1956
+Elapsed wall time:     9.724
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   141 of   289 simulation time:    0.1971
+Elapsed wall time:     9.803
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   142 of   289 simulation time:    0.1985
+Elapsed wall time:     9.880
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   143 of   289 simulation time:    0.1999
+Elapsed wall time:     9.954
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   144 of   289 simulation time:    0.2013
+Elapsed wall time:    10.032
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   145 of   289 simulation time:    0.2027
+Elapsed wall time:    10.105
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   146 of   289 simulation time:    0.2041
+Elapsed wall time:    10.178
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   147 of   289 simulation time:    0.2055
+Elapsed wall time:    10.251
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   148 of   289 simulation time:    0.2069
+Elapsed wall time:    10.327
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   149 of   289 simulation time:    0.2083
+Elapsed wall time:    10.402
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   150 of   289 simulation time:    0.2097
+Elapsed wall time:    10.481
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   151 of   289 simulation time:    0.2111
+Elapsed wall time:    10.562
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   152 of   289 simulation time:    0.2125
+Elapsed wall time:    10.641
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   153 of   289 simulation time:    0.2139
+Elapsed wall time:    10.722
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   154 of   289 simulation time:    0.2154
+Elapsed wall time:    10.804
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   155 of   289 simulation time:    0.2168
+Elapsed wall time:    10.886
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   156 of   289 simulation time:    0.2182
+Elapsed wall time:    10.967
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   157 of   289 simulation time:    0.2196
+Elapsed wall time:    11.048
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   158 of   289 simulation time:    0.2210
+Elapsed wall time:    11.128
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   159 of   289 simulation time:    0.2224
+Elapsed wall time:    11.208
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   160 of   289 simulation time:    0.2238
+Elapsed wall time:    11.290
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   161 of   289 simulation time:    0.2252
+Elapsed wall time:    11.372
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   162 of   289 simulation time:    0.2266
+Elapsed wall time:    11.454
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   163 of   289 simulation time:    0.2280
+Elapsed wall time:    11.531
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   164 of   289 simulation time:    0.2294
+Elapsed wall time:    11.607
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   165 of   289 simulation time:    0.2308
+Elapsed wall time:    11.685
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   166 of   289 simulation time:    0.2322
+Elapsed wall time:    11.763
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   167 of   289 simulation time:    0.2336
+Elapsed wall time:    11.840
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   168 of   289 simulation time:    0.2351
+Elapsed wall time:    11.919
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   169 of   289 simulation time:    0.2365
+Elapsed wall time:    11.997
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   170 of   289 simulation time:    0.2379
+Elapsed wall time:    12.072
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   171 of   289 simulation time:    0.2393
+Elapsed wall time:    12.150
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   172 of   289 simulation time:    0.2407
+Elapsed wall time:    12.227
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   173 of   289 simulation time:    0.2421
+Elapsed wall time:    12.304
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   174 of   289 simulation time:    0.2435
+Elapsed wall time:    12.383
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   175 of   289 simulation time:    0.2449
+Elapsed wall time:    12.464
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   176 of   289 simulation time:    0.2463
+Elapsed wall time:    12.553
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   177 of   289 simulation time:    0.2477
+Elapsed wall time:    12.632
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   178 of   289 simulation time:    0.2491
+Elapsed wall time:    12.708
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   179 of   289 simulation time:    0.2505
+Elapsed wall time:    12.783
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   180 of   289 simulation time:    0.2519
+Elapsed wall time:    12.860
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   181 of   289 simulation time:    0.2534
+Elapsed wall time:    12.932
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   182 of   289 simulation time:    0.2548
+Elapsed wall time:    13.006
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   183 of   289 simulation time:    0.2562
+Elapsed wall time:    13.078
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   184 of   289 simulation time:    0.2576
+Elapsed wall time:    13.154
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   185 of   289 simulation time:    0.2590
+Elapsed wall time:    13.229
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   186 of   289 simulation time:    0.2604
+Elapsed wall time:    13.306
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   187 of   289 simulation time:    0.2618
+Elapsed wall time:    13.386
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   188 of   289 simulation time:    0.2632
+Elapsed wall time:    13.466
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   189 of   289 simulation time:    0.2646
+Elapsed wall time:    13.546
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   190 of   289 simulation time:    0.2660
+Elapsed wall time:    13.628
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   191 of   289 simulation time:    0.2674
+Elapsed wall time:    13.710
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   192 of   289 simulation time:    0.2688
+Elapsed wall time:    13.790
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   193 of   289 simulation time:    0.2702
+Elapsed wall time:    13.873
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   194 of   289 simulation time:    0.2717
+Elapsed wall time:    13.954
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   195 of   289 simulation time:    0.2731
+Elapsed wall time:    14.036
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   196 of   289 simulation time:    0.2745
+Elapsed wall time:    14.118
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   197 of   289 simulation time:    0.2759
+Elapsed wall time:    14.198
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   198 of   289 simulation time:    0.2773
+Elapsed wall time:    14.276
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   199 of   289 simulation time:    0.2787
+Elapsed wall time:    14.352
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   200 of   289 simulation time:    0.2801
+Elapsed wall time:    14.429
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   201 of   289 simulation time:    0.2815
+Elapsed wall time:    14.507
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   202 of   289 simulation time:    0.2829
+Elapsed wall time:    14.585
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   203 of   289 simulation time:    0.2843
+Elapsed wall time:    14.663
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   204 of   289 simulation time:    0.2857
+Elapsed wall time:    14.742
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   205 of   289 simulation time:    0.2871
+Elapsed wall time:    14.821
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   206 of   289 simulation time:    0.2885
+Elapsed wall time:    14.899
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   207 of   289 simulation time:    0.2899
+Elapsed wall time:    14.976
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   208 of   289 simulation time:    0.2914
+Elapsed wall time:    15.053
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   209 of   289 simulation time:    0.2928
+Elapsed wall time:    15.131
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   210 of   289 simulation time:    0.2942
+Elapsed wall time:    15.210
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   211 of   289 simulation time:    0.2956
+Elapsed wall time:    15.292
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   212 of   289 simulation time:    0.2970
+Elapsed wall time:    15.373
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   213 of   289 simulation time:    0.2984
+Elapsed wall time:    15.451
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   214 of   289 simulation time:    0.2998
+Elapsed wall time:    15.527
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   215 of   289 simulation time:    0.3012
+Elapsed wall time:    15.601
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   216 of   289 simulation time:    0.3026
+Elapsed wall time:    15.681
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   217 of   289 simulation time:    0.3040
+Elapsed wall time:    15.754
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   218 of   289 simulation time:    0.3054
+Elapsed wall time:    15.827
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   219 of   289 simulation time:    0.3068
+Elapsed wall time:    15.899
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   220 of   289 simulation time:    0.3082
+Elapsed wall time:    15.973
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   221 of   289 simulation time:    0.3097
+Elapsed wall time:    16.048
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   222 of   289 simulation time:    0.3111
+Elapsed wall time:    16.125
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   223 of   289 simulation time:    0.3125
+Elapsed wall time:    16.205
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   224 of   289 simulation time:    0.3139
+Elapsed wall time:    16.285
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   225 of   289 simulation time:    0.3153
+Elapsed wall time:    16.367
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   226 of   289 simulation time:    0.3167
+Elapsed wall time:    16.449
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   227 of   289 simulation time:    0.3181
+Elapsed wall time:    16.530
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   228 of   289 simulation time:    0.3195
+Elapsed wall time:    16.612
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   229 of   289 simulation time:    0.3209
+Elapsed wall time:    16.693
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   230 of   289 simulation time:    0.3223
+Elapsed wall time:    16.774
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   231 of   289 simulation time:    0.3237
+Elapsed wall time:    16.855
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   232 of   289 simulation time:    0.3251
+Elapsed wall time:    16.938
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   233 of   289 simulation time:    0.3265
+Elapsed wall time:    17.018
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   234 of   289 simulation time:    0.3280
+Elapsed wall time:    17.097
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   235 of   289 simulation time:    0.3294
+Elapsed wall time:    17.174
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   236 of   289 simulation time:    0.3308
+Elapsed wall time:    17.252
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   237 of   289 simulation time:    0.3322
+Elapsed wall time:    17.332
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   238 of   289 simulation time:    0.3336
+Elapsed wall time:    17.410
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   239 of   289 simulation time:    0.3350
+Elapsed wall time:    17.489
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   240 of   289 simulation time:    0.3364
+Elapsed wall time:    17.569
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   241 of   289 simulation time:    0.3378
+Elapsed wall time:    17.648
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   242 of   289 simulation time:    0.3392
+Elapsed wall time:    17.724
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   243 of   289 simulation time:    0.3406
+Elapsed wall time:    17.801
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   244 of   289 simulation time:    0.3420
+Elapsed wall time:    17.879
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   245 of   289 simulation time:    0.3434
+Elapsed wall time:    17.958
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   246 of   289 simulation time:    0.3448
+Elapsed wall time:    18.037
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   247 of   289 simulation time:    0.3463
+Elapsed wall time:    18.119
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   248 of   289 simulation time:    0.3477
+Elapsed wall time:    18.200
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   249 of   289 simulation time:    0.3491
+Elapsed wall time:    18.290
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   250 of   289 simulation time:    0.3505
+Elapsed wall time:    18.366
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   251 of   289 simulation time:    0.3519
+Elapsed wall time:    18.441
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   252 of   289 simulation time:    0.3533
+Elapsed wall time:    18.519
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   253 of   289 simulation time:    0.3547
+Elapsed wall time:    18.592
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   254 of   289 simulation time:    0.3561
+Elapsed wall time:    18.665
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   255 of   289 simulation time:    0.3575
+Elapsed wall time:    18.738
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   256 of   289 simulation time:    0.3589
+Elapsed wall time:    18.814
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   257 of   289 simulation time:    0.3603
+Elapsed wall time:    18.891
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   258 of   289 simulation time:    0.3617
+Elapsed wall time:    18.968
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   259 of   289 simulation time:    0.3631
+Elapsed wall time:    19.048
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   260 of   289 simulation time:    0.3645
+Elapsed wall time:    19.129
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   261 of   289 simulation time:    0.3660
+Elapsed wall time:    19.210
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   262 of   289 simulation time:    0.3674
+Elapsed wall time:    19.293
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   263 of   289 simulation time:    0.3688
+Elapsed wall time:    19.376
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   264 of   289 simulation time:    0.3702
+Elapsed wall time:    19.457
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   265 of   289 simulation time:    0.3716
+Elapsed wall time:    19.539
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   266 of   289 simulation time:    0.3730
+Elapsed wall time:    19.619
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   267 of   289 simulation time:    0.3744
+Elapsed wall time:    19.699
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   268 of   289 simulation time:    0.3758
+Elapsed wall time:    19.780
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   269 of   289 simulation time:    0.3772
+Elapsed wall time:    19.860
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   270 of   289 simulation time:    0.3786
+Elapsed wall time:    19.938
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   271 of   289 simulation time:    0.3800
+Elapsed wall time:    20.015
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   272 of   289 simulation time:    0.3814
+Elapsed wall time:    20.092
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   273 of   289 simulation time:    0.3828
+Elapsed wall time:    20.170
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   274 of   289 simulation time:    0.3843
+Elapsed wall time:    20.248
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   275 of   289 simulation time:    0.3857
+Elapsed wall time:    20.326
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   276 of   289 simulation time:    0.3871
+Elapsed wall time:    20.405
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   277 of   289 simulation time:    0.3885
+Elapsed wall time:    20.482
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   278 of   289 simulation time:    0.3899
+Elapsed wall time:    20.558
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   279 of   289 simulation time:    0.3913
+Elapsed wall time:    20.635
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   280 of   289 simulation time:    0.3927
+Elapsed wall time:    20.713
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   281 of   289 simulation time:    0.3941
+Elapsed wall time:    20.790
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   282 of   289 simulation time:    0.3955
+Elapsed wall time:    20.868
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   283 of   289 simulation time:    0.3969
+Elapsed wall time:    20.949
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   284 of   289 simulation time:    0.3983
+Elapsed wall time:    21.029
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   285 of   289 simulation time:    0.3997
+Elapsed wall time:    21.108
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   286 of   289 simulation time:    0.4011
+Elapsed wall time:    21.184
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   287 of   289 simulation time:    0.4026
+Elapsed wall time:    21.259
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   288 of   289 simulation time:    0.4040
+Elapsed wall time:    21.336
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   289 of   289 simulation time:    0.4054
+Elapsed wall time:    21.409
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+\\\\\\\\\\  Computations Finished \\\\\\\\\\
+Completed all computations in    21.526 s
+
+<<<<<< DUST end <<<<<<
+
+
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 integral loads
+
+  Analysing the following components:
+   1) blade
+
+++++++++++ Integral loads done
+
+
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 7 elements at the trailing edge, with 8 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "blade_input.h5"
+Created geometry in:     0.020 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.103 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.004 s.
+
+------ Completed all preliminary operations in:     0.295 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of   289 simulation time:    0.0000
+Elapsed wall time:     0.295
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.009 s.
+Updated wake in:     0.001 s.
+Updated geometry in:     0.000 s.
+
+--> Step     2 of   289 simulation time:    0.0014
+Elapsed wall time:     0.332
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.002 s.
+Updated geometry in:     0.000 s.
+
+--> Step     3 of   289 simulation time:    0.0028
+Elapsed wall time:     0.359
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.004 s.
+Updated geometry in:     0.000 s.
+
+--> Step     4 of   289 simulation time:    0.0042
+Elapsed wall time:     0.389
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.000 s.
+
+--> Step     5 of   289 simulation time:    0.0056
+Elapsed wall time:     0.420
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.004 s.
+Updated geometry in:     0.000 s.
+
+--> Step     6 of   289 simulation time:    0.0070
+Elapsed wall time:     0.454
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.000 s.
+
+--> Step     7 of   289 simulation time:    0.0084
+Elapsed wall time:     0.488
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.006 s.
+Updated geometry in:     0.000 s.
+
+--> Step     8 of   289 simulation time:    0.0099
+Elapsed wall time:     0.526
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.007 s.
+Updated geometry in:     0.000 s.
+
+--> Step     9 of   289 simulation time:    0.0113
+Elapsed wall time:     0.565
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.007 s.
+Updated geometry in:     0.000 s.
+
+--> Step    10 of   289 simulation time:    0.0127
+Elapsed wall time:     0.605
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.009 s.
+Updated geometry in:     0.000 s.
+
+--> Step    11 of   289 simulation time:    0.0141
+Elapsed wall time:     0.647
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.010 s.
+Updated geometry in:     0.000 s.
+
+--> Step    12 of   289 simulation time:    0.0155
+Elapsed wall time:     0.689
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.011 s.
+Updated geometry in:     0.000 s.
+
+--> Step    13 of   289 simulation time:    0.0169
+Elapsed wall time:     0.734
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.012 s.
+Updated geometry in:     0.000 s.
+
+--> Step    14 of   289 simulation time:    0.0183
+Elapsed wall time:     0.781
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.012 s.
+Updated geometry in:     0.000 s.
+
+--> Step    15 of   289 simulation time:    0.0197
+Elapsed wall time:     0.830
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.012 s.
+Updated geometry in:     0.000 s.
+
+--> Step    16 of   289 simulation time:    0.0211
+Elapsed wall time:     0.876
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.011 s.
+Updated geometry in:     0.000 s.
+
+--> Step    17 of   289 simulation time:    0.0225
+Elapsed wall time:     0.920
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.010 s.
+Updated geometry in:     0.000 s.
+
+--> Step    18 of   289 simulation time:    0.0239
+Elapsed wall time:     0.964
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.012 s.
+Updated geometry in:     0.000 s.
+
+--> Step    19 of   289 simulation time:    0.0253
+Elapsed wall time:     1.011
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.016 s.
+Updated geometry in:     0.000 s.
+
+--> Step    20 of   289 simulation time:    0.0267
+Elapsed wall time:     1.062
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.015 s.
+Updated geometry in:     0.000 s.
+
+--> Step    21 of   289 simulation time:    0.0282
+Elapsed wall time:     1.114
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.016 s.
+Updated geometry in:     0.000 s.
+
+--> Step    22 of   289 simulation time:    0.0296
+Elapsed wall time:     1.166
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.016 s.
+Updated geometry in:     0.000 s.
+
+--> Step    23 of   289 simulation time:    0.0310
+Elapsed wall time:     1.217
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.015 s.
+Updated geometry in:     0.000 s.
+
+--> Step    24 of   289 simulation time:    0.0324
+Elapsed wall time:     1.267
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.015 s.
+Updated geometry in:     0.000 s.
+
+--> Step    25 of   289 simulation time:    0.0338
+Elapsed wall time:     1.316
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.013 s.
+Updated geometry in:     0.000 s.
+
+--> Step    26 of   289 simulation time:    0.0352
+Elapsed wall time:     1.367
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.015 s.
+Updated geometry in:     0.000 s.
+
+--> Step    27 of   289 simulation time:    0.0366
+Elapsed wall time:     1.416
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.018 s.
+Updated geometry in:     0.000 s.
+
+--> Step    28 of   289 simulation time:    0.0380
+Elapsed wall time:     1.467
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.021 s.
+Updated geometry in:     0.000 s.
+
+--> Step    29 of   289 simulation time:    0.0394
+Elapsed wall time:     1.522
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.022 s.
+Updated geometry in:     0.000 s.
+
+--> Step    30 of   289 simulation time:    0.0408
+Elapsed wall time:     1.579
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.000 s.
+
+--> Step    31 of   289 simulation time:    0.0422
+Elapsed wall time:     1.636
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.000 s.
+
+--> Step    32 of   289 simulation time:    0.0436
+Elapsed wall time:     1.693
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.000 s.
+
+--> Step    33 of   289 simulation time:    0.0450
+Elapsed wall time:     1.750
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.027 s.
+Updated geometry in:     0.000 s.
+
+--> Step    34 of   289 simulation time:    0.0464
+Elapsed wall time:     1.812
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    35 of   289 simulation time:    0.0479
+Elapsed wall time:     1.876
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    36 of   289 simulation time:    0.0493
+Elapsed wall time:     1.941
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    37 of   289 simulation time:    0.0507
+Elapsed wall time:     2.006
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    38 of   289 simulation time:    0.0521
+Elapsed wall time:     2.072
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    39 of   289 simulation time:    0.0535
+Elapsed wall time:     2.135
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.027 s.
+Updated geometry in:     0.000 s.
+
+--> Step    40 of   289 simulation time:    0.0549
+Elapsed wall time:     2.196
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    41 of   289 simulation time:    0.0563
+Elapsed wall time:     2.261
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    42 of   289 simulation time:    0.0577
+Elapsed wall time:     2.338
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    43 of   289 simulation time:    0.0591
+Elapsed wall time:     2.422
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    44 of   289 simulation time:    0.0605
+Elapsed wall time:     2.498
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    45 of   289 simulation time:    0.0619
+Elapsed wall time:     2.579
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    46 of   289 simulation time:    0.0633
+Elapsed wall time:     2.656
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    47 of   289 simulation time:    0.0647
+Elapsed wall time:     2.735
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    48 of   289 simulation time:    0.0662
+Elapsed wall time:     2.815
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    49 of   289 simulation time:    0.0676
+Elapsed wall time:     2.893
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    50 of   289 simulation time:    0.0690
+Elapsed wall time:     2.970
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    51 of   289 simulation time:    0.0704
+Elapsed wall time:     3.048
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    52 of   289 simulation time:    0.0718
+Elapsed wall time:     3.129
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    53 of   289 simulation time:    0.0732
+Elapsed wall time:     3.205
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    54 of   289 simulation time:    0.0746
+Elapsed wall time:     3.279
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    55 of   289 simulation time:    0.0760
+Elapsed wall time:     3.348
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    56 of   289 simulation time:    0.0774
+Elapsed wall time:     3.418
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    57 of   289 simulation time:    0.0788
+Elapsed wall time:     3.491
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    58 of   289 simulation time:    0.0802
+Elapsed wall time:     3.565
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    59 of   289 simulation time:    0.0816
+Elapsed wall time:     3.658
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    60 of   289 simulation time:    0.0830
+Elapsed wall time:     3.731
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    61 of   289 simulation time:    0.0845
+Elapsed wall time:     3.807
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    62 of   289 simulation time:    0.0859
+Elapsed wall time:     3.883
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    63 of   289 simulation time:    0.0873
+Elapsed wall time:     3.958
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    64 of   289 simulation time:    0.0887
+Elapsed wall time:     4.037
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    65 of   289 simulation time:    0.0901
+Elapsed wall time:     4.112
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    66 of   289 simulation time:    0.0915
+Elapsed wall time:     4.189
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step    67 of   289 simulation time:    0.0929
+Elapsed wall time:     4.268
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    68 of   289 simulation time:    0.0943
+Elapsed wall time:     4.355
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    69 of   289 simulation time:    0.0957
+Elapsed wall time:     4.431
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    70 of   289 simulation time:    0.0971
+Elapsed wall time:     4.507
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    71 of   289 simulation time:    0.0985
+Elapsed wall time:     4.579
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    72 of   289 simulation time:    0.0999
+Elapsed wall time:     4.651
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    73 of   289 simulation time:    0.1013
+Elapsed wall time:     4.721
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    74 of   289 simulation time:    0.1027
+Elapsed wall time:     4.793
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    75 of   289 simulation time:    0.1042
+Elapsed wall time:     4.865
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    76 of   289 simulation time:    0.1056
+Elapsed wall time:     4.939
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    77 of   289 simulation time:    0.1070
+Elapsed wall time:     5.011
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    78 of   289 simulation time:    0.1084
+Elapsed wall time:     5.090
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    79 of   289 simulation time:    0.1098
+Elapsed wall time:     5.168
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    80 of   289 simulation time:    0.1112
+Elapsed wall time:     5.253
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    81 of   289 simulation time:    0.1126
+Elapsed wall time:     5.339
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step    82 of   289 simulation time:    0.1140
+Elapsed wall time:     5.427
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step    83 of   289 simulation time:    0.1154
+Elapsed wall time:     5.514
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step    84 of   289 simulation time:    0.1168
+Elapsed wall time:     5.602
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    85 of   289 simulation time:    0.1182
+Elapsed wall time:     5.687
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step    86 of   289 simulation time:    0.1196
+Elapsed wall time:     5.771
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step    87 of   289 simulation time:    0.1210
+Elapsed wall time:     5.856
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step    88 of   289 simulation time:    0.1225
+Elapsed wall time:     5.942
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    89 of   289 simulation time:    0.1239
+Elapsed wall time:     6.026
+Assembled linear system in:     0.015 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    90 of   289 simulation time:    0.1253
+Elapsed wall time:     6.108
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    91 of   289 simulation time:    0.1267
+Elapsed wall time:     6.198
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    92 of   289 simulation time:    0.1281
+Elapsed wall time:     6.279
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    93 of   289 simulation time:    0.1295
+Elapsed wall time:     6.360
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    94 of   289 simulation time:    0.1309
+Elapsed wall time:     6.444
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    95 of   289 simulation time:    0.1323
+Elapsed wall time:     6.526
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    96 of   289 simulation time:    0.1337
+Elapsed wall time:     6.606
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    97 of   289 simulation time:    0.1351
+Elapsed wall time:     6.686
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    98 of   289 simulation time:    0.1365
+Elapsed wall time:     6.767
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    99 of   289 simulation time:    0.1379
+Elapsed wall time:     6.849
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   100 of   289 simulation time:    0.1393
+Elapsed wall time:     6.931
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   101 of   289 simulation time:    0.1408
+Elapsed wall time:     7.012
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   102 of   289 simulation time:    0.1422
+Elapsed wall time:     7.095
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   103 of   289 simulation time:    0.1436
+Elapsed wall time:     7.176
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   104 of   289 simulation time:    0.1450
+Elapsed wall time:     7.253
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   105 of   289 simulation time:    0.1464
+Elapsed wall time:     7.330
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   106 of   289 simulation time:    0.1478
+Elapsed wall time:     7.410
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   107 of   289 simulation time:    0.1492
+Elapsed wall time:     7.486
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   108 of   289 simulation time:    0.1506
+Elapsed wall time:     7.564
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   109 of   289 simulation time:    0.1520
+Elapsed wall time:     7.643
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   110 of   289 simulation time:    0.1534
+Elapsed wall time:     7.722
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   111 of   289 simulation time:    0.1548
+Elapsed wall time:     7.801
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   112 of   289 simulation time:    0.1562
+Elapsed wall time:     7.881
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   113 of   289 simulation time:    0.1576
+Elapsed wall time:     7.964
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   114 of   289 simulation time:    0.1591
+Elapsed wall time:     8.047
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   115 of   289 simulation time:    0.1605
+Elapsed wall time:     8.129
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   116 of   289 simulation time:    0.1619
+Elapsed wall time:     8.213
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   117 of   289 simulation time:    0.1633
+Elapsed wall time:     8.298
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   118 of   289 simulation time:    0.1647
+Elapsed wall time:     8.385
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   119 of   289 simulation time:    0.1661
+Elapsed wall time:     8.472
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   120 of   289 simulation time:    0.1675
+Elapsed wall time:     8.558
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   121 of   289 simulation time:    0.1689
+Elapsed wall time:     8.644
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   122 of   289 simulation time:    0.1703
+Elapsed wall time:     8.730
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   123 of   289 simulation time:    0.1717
+Elapsed wall time:     8.819
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   124 of   289 simulation time:    0.1731
+Elapsed wall time:     8.905
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   125 of   289 simulation time:    0.1745
+Elapsed wall time:     8.989
+Assembled linear system in:     0.015 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   126 of   289 simulation time:    0.1759
+Elapsed wall time:     9.072
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   127 of   289 simulation time:    0.1773
+Elapsed wall time:     9.163
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   128 of   289 simulation time:    0.1788
+Elapsed wall time:     9.243
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   129 of   289 simulation time:    0.1802
+Elapsed wall time:     9.324
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   130 of   289 simulation time:    0.1816
+Elapsed wall time:     9.405
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   131 of   289 simulation time:    0.1830
+Elapsed wall time:     9.487
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   132 of   289 simulation time:    0.1844
+Elapsed wall time:     9.569
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   133 of   289 simulation time:    0.1858
+Elapsed wall time:     9.649
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   134 of   289 simulation time:    0.1872
+Elapsed wall time:     9.730
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   135 of   289 simulation time:    0.1886
+Elapsed wall time:     9.814
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   136 of   289 simulation time:    0.1900
+Elapsed wall time:     9.895
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   137 of   289 simulation time:    0.1914
+Elapsed wall time:     9.977
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   138 of   289 simulation time:    0.1928
+Elapsed wall time:    10.059
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   139 of   289 simulation time:    0.1942
+Elapsed wall time:    10.142
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   140 of   289 simulation time:    0.1956
+Elapsed wall time:    10.220
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   141 of   289 simulation time:    0.1971
+Elapsed wall time:    10.298
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   142 of   289 simulation time:    0.1985
+Elapsed wall time:    10.377
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   143 of   289 simulation time:    0.1999
+Elapsed wall time:    10.454
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   144 of   289 simulation time:    0.2013
+Elapsed wall time:    10.530
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   145 of   289 simulation time:    0.2027
+Elapsed wall time:    10.609
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   146 of   289 simulation time:    0.2041
+Elapsed wall time:    10.688
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   147 of   289 simulation time:    0.2055
+Elapsed wall time:    10.767
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   148 of   289 simulation time:    0.2069
+Elapsed wall time:    10.846
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   149 of   289 simulation time:    0.2083
+Elapsed wall time:    10.925
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   150 of   289 simulation time:    0.2097
+Elapsed wall time:    11.007
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   151 of   289 simulation time:    0.2111
+Elapsed wall time:    11.089
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   152 of   289 simulation time:    0.2125
+Elapsed wall time:    11.172
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   153 of   289 simulation time:    0.2139
+Elapsed wall time:    11.259
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   154 of   289 simulation time:    0.2154
+Elapsed wall time:    11.346
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   155 of   289 simulation time:    0.2168
+Elapsed wall time:    11.436
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   156 of   289 simulation time:    0.2182
+Elapsed wall time:    11.524
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   157 of   289 simulation time:    0.2196
+Elapsed wall time:    11.610
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   158 of   289 simulation time:    0.2210
+Elapsed wall time:    11.697
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.045 s.
+Updated geometry in:     0.000 s.
+
+--> Step   159 of   289 simulation time:    0.2224
+Elapsed wall time:    11.786
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   160 of   289 simulation time:    0.2238
+Elapsed wall time:    11.873
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   161 of   289 simulation time:    0.2252
+Elapsed wall time:    11.956
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   162 of   289 simulation time:    0.2266
+Elapsed wall time:    12.037
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   163 of   289 simulation time:    0.2280
+Elapsed wall time:    12.117
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   164 of   289 simulation time:    0.2294
+Elapsed wall time:    12.199
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   165 of   289 simulation time:    0.2308
+Elapsed wall time:    12.278
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   166 of   289 simulation time:    0.2322
+Elapsed wall time:    12.360
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   167 of   289 simulation time:    0.2336
+Elapsed wall time:    12.442
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   168 of   289 simulation time:    0.2351
+Elapsed wall time:    12.526
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   169 of   289 simulation time:    0.2365
+Elapsed wall time:    12.607
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   170 of   289 simulation time:    0.2379
+Elapsed wall time:    12.687
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   171 of   289 simulation time:    0.2393
+Elapsed wall time:    12.769
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   172 of   289 simulation time:    0.2407
+Elapsed wall time:    12.850
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   173 of   289 simulation time:    0.2421
+Elapsed wall time:    12.931
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   174 of   289 simulation time:    0.2435
+Elapsed wall time:    13.013
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   175 of   289 simulation time:    0.2449
+Elapsed wall time:    13.095
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   176 of   289 simulation time:    0.2463
+Elapsed wall time:    13.173
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   177 of   289 simulation time:    0.2477
+Elapsed wall time:    13.252
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   178 of   289 simulation time:    0.2491
+Elapsed wall time:    13.333
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   179 of   289 simulation time:    0.2505
+Elapsed wall time:    13.412
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   180 of   289 simulation time:    0.2519
+Elapsed wall time:    13.490
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   181 of   289 simulation time:    0.2534
+Elapsed wall time:    13.567
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   182 of   289 simulation time:    0.2548
+Elapsed wall time:    13.647
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   183 of   289 simulation time:    0.2562
+Elapsed wall time:    13.727
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   184 of   289 simulation time:    0.2576
+Elapsed wall time:    13.807
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   185 of   289 simulation time:    0.2590
+Elapsed wall time:    13.885
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   186 of   289 simulation time:    0.2604
+Elapsed wall time:    13.968
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   187 of   289 simulation time:    0.2618
+Elapsed wall time:    14.050
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   188 of   289 simulation time:    0.2632
+Elapsed wall time:    14.133
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   189 of   289 simulation time:    0.2646
+Elapsed wall time:    14.221
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   190 of   289 simulation time:    0.2660
+Elapsed wall time:    14.307
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   191 of   289 simulation time:    0.2674
+Elapsed wall time:    14.393
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   192 of   289 simulation time:    0.2688
+Elapsed wall time:    14.481
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   193 of   289 simulation time:    0.2702
+Elapsed wall time:    14.568
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   194 of   289 simulation time:    0.2717
+Elapsed wall time:    14.656
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.045 s.
+Updated geometry in:     0.000 s.
+
+--> Step   195 of   289 simulation time:    0.2731
+Elapsed wall time:    14.744
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   196 of   289 simulation time:    0.2745
+Elapsed wall time:    14.831
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   197 of   289 simulation time:    0.2759
+Elapsed wall time:    14.916
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   198 of   289 simulation time:    0.2773
+Elapsed wall time:    14.996
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   199 of   289 simulation time:    0.2787
+Elapsed wall time:    15.076
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   200 of   289 simulation time:    0.2801
+Elapsed wall time:    15.158
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   201 of   289 simulation time:    0.2815
+Elapsed wall time:    15.237
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   202 of   289 simulation time:    0.2829
+Elapsed wall time:    15.319
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   203 of   289 simulation time:    0.2843
+Elapsed wall time:    15.401
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   204 of   289 simulation time:    0.2857
+Elapsed wall time:    15.480
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   205 of   289 simulation time:    0.2871
+Elapsed wall time:    15.560
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   206 of   289 simulation time:    0.2885
+Elapsed wall time:    15.641
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   207 of   289 simulation time:    0.2899
+Elapsed wall time:    15.723
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   208 of   289 simulation time:    0.2914
+Elapsed wall time:    15.805
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   209 of   289 simulation time:    0.2928
+Elapsed wall time:    15.885
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   210 of   289 simulation time:    0.2942
+Elapsed wall time:    15.968
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   211 of   289 simulation time:    0.2956
+Elapsed wall time:    16.048
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   212 of   289 simulation time:    0.2970
+Elapsed wall time:    16.126
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   213 of   289 simulation time:    0.2984
+Elapsed wall time:    16.203
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   214 of   289 simulation time:    0.2998
+Elapsed wall time:    16.283
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   215 of   289 simulation time:    0.3012
+Elapsed wall time:    16.360
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   216 of   289 simulation time:    0.3026
+Elapsed wall time:    16.436
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   217 of   289 simulation time:    0.3040
+Elapsed wall time:    16.513
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   218 of   289 simulation time:    0.3054
+Elapsed wall time:    16.592
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   219 of   289 simulation time:    0.3068
+Elapsed wall time:    16.671
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   220 of   289 simulation time:    0.3082
+Elapsed wall time:    16.750
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   221 of   289 simulation time:    0.3097
+Elapsed wall time:    16.828
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   222 of   289 simulation time:    0.3111
+Elapsed wall time:    16.909
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   223 of   289 simulation time:    0.3125
+Elapsed wall time:    16.991
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   224 of   289 simulation time:    0.3139
+Elapsed wall time:    17.073
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   225 of   289 simulation time:    0.3153
+Elapsed wall time:    17.159
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   226 of   289 simulation time:    0.3167
+Elapsed wall time:    17.247
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   227 of   289 simulation time:    0.3181
+Elapsed wall time:    17.334
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   228 of   289 simulation time:    0.3195
+Elapsed wall time:    17.421
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   229 of   289 simulation time:    0.3209
+Elapsed wall time:    17.508
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   230 of   289 simulation time:    0.3223
+Elapsed wall time:    17.593
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.045 s.
+Updated geometry in:     0.000 s.
+
+--> Step   231 of   289 simulation time:    0.3237
+Elapsed wall time:    17.682
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   232 of   289 simulation time:    0.3251
+Elapsed wall time:    17.768
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   233 of   289 simulation time:    0.3265
+Elapsed wall time:    17.851
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   234 of   289 simulation time:    0.3280
+Elapsed wall time:    17.932
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   235 of   289 simulation time:    0.3294
+Elapsed wall time:    18.011
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   236 of   289 simulation time:    0.3308
+Elapsed wall time:    18.092
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   237 of   289 simulation time:    0.3322
+Elapsed wall time:    18.172
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   238 of   289 simulation time:    0.3336
+Elapsed wall time:    18.253
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   239 of   289 simulation time:    0.3350
+Elapsed wall time:    18.336
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   240 of   289 simulation time:    0.3364
+Elapsed wall time:    18.417
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   241 of   289 simulation time:    0.3378
+Elapsed wall time:    18.498
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   242 of   289 simulation time:    0.3392
+Elapsed wall time:    18.579
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   243 of   289 simulation time:    0.3406
+Elapsed wall time:    18.662
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   244 of   289 simulation time:    0.3420
+Elapsed wall time:    18.743
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   245 of   289 simulation time:    0.3434
+Elapsed wall time:    18.823
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   246 of   289 simulation time:    0.3448
+Elapsed wall time:    18.906
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   247 of   289 simulation time:    0.3463
+Elapsed wall time:    18.987
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   248 of   289 simulation time:    0.3477
+Elapsed wall time:    19.064
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   249 of   289 simulation time:    0.3491
+Elapsed wall time:    19.143
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   250 of   289 simulation time:    0.3505
+Elapsed wall time:    19.222
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   251 of   289 simulation time:    0.3519
+Elapsed wall time:    19.298
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   252 of   289 simulation time:    0.3533
+Elapsed wall time:    19.374
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   253 of   289 simulation time:    0.3547
+Elapsed wall time:    19.451
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   254 of   289 simulation time:    0.3561
+Elapsed wall time:    19.529
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   255 of   289 simulation time:    0.3575
+Elapsed wall time:    19.608
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   256 of   289 simulation time:    0.3589
+Elapsed wall time:    19.687
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   257 of   289 simulation time:    0.3603
+Elapsed wall time:    19.766
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   258 of   289 simulation time:    0.3617
+Elapsed wall time:    19.848
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   259 of   289 simulation time:    0.3631
+Elapsed wall time:    19.929
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   260 of   289 simulation time:    0.3645
+Elapsed wall time:    20.012
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   261 of   289 simulation time:    0.3660
+Elapsed wall time:    20.100
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   262 of   289 simulation time:    0.3674
+Elapsed wall time:    20.186
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   263 of   289 simulation time:    0.3688
+Elapsed wall time:    20.272
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   264 of   289 simulation time:    0.3702
+Elapsed wall time:    20.360
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   265 of   289 simulation time:    0.3716
+Elapsed wall time:    20.447
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   266 of   289 simulation time:    0.3730
+Elapsed wall time:    20.532
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.045 s.
+Updated geometry in:     0.000 s.
+
+--> Step   267 of   289 simulation time:    0.3744
+Elapsed wall time:    20.620
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step   268 of   289 simulation time:    0.3758
+Elapsed wall time:    20.707
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   269 of   289 simulation time:    0.3772
+Elapsed wall time:    20.790
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   270 of   289 simulation time:    0.3786
+Elapsed wall time:    20.871
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   271 of   289 simulation time:    0.3800
+Elapsed wall time:    20.952
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   272 of   289 simulation time:    0.3814
+Elapsed wall time:    21.033
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   273 of   289 simulation time:    0.3828
+Elapsed wall time:    21.113
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   274 of   289 simulation time:    0.3843
+Elapsed wall time:    21.194
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   275 of   289 simulation time:    0.3857
+Elapsed wall time:    21.277
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   276 of   289 simulation time:    0.3871
+Elapsed wall time:    21.357
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   277 of   289 simulation time:    0.3885
+Elapsed wall time:    21.437
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   278 of   289 simulation time:    0.3899
+Elapsed wall time:    21.518
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   279 of   289 simulation time:    0.3913
+Elapsed wall time:    21.601
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   280 of   289 simulation time:    0.3927
+Elapsed wall time:    21.683
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   281 of   289 simulation time:    0.3941
+Elapsed wall time:    21.764
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   282 of   289 simulation time:    0.3955
+Elapsed wall time:    21.847
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   283 of   289 simulation time:    0.3969
+Elapsed wall time:    21.929
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   284 of   289 simulation time:    0.3983
+Elapsed wall time:    22.007
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   285 of   289 simulation time:    0.3997
+Elapsed wall time:    22.084
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   286 of   289 simulation time:    0.4011
+Elapsed wall time:    22.164
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   287 of   289 simulation time:    0.4026
+Elapsed wall time:    22.240
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   288 of   289 simulation time:    0.4040
+Elapsed wall time:    22.318
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   289 of   289 simulation time:    0.4054
+Elapsed wall time:    22.395
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+\\\\\\\\\\  Computations Finished \\\\\\\\\\
+Completed all computations in    22.517 s
+
+<<<<<< DUST end <<<<<<
+
+
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 integral loads
+
+  Analysing the following components:
+   1) blade
+
+++++++++++ Integral loads done
+
+
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 7 elements at the trailing edge, with 8 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "blade_input.h5"
+Created geometry in:     0.015 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.100 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+Initialized linear system in:     0.004 s.
+
+------ Completed all preliminary operations in:     0.283 s.
+
+////////// Performing Computations //////////
+
+--> Step     1 of   289 simulation time:    0.0000
+Elapsed wall time:     0.283
+Assembled linear system in:     0.016 s.
+Solved linear system in:     0.011 s.
+Updated wake in:     0.001 s.
+Updated geometry in:     0.000 s.
+
+--> Step     2 of   289 simulation time:    0.0014
+Elapsed wall time:     0.324
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.002 s.
+Updated geometry in:     0.000 s.
+
+--> Step     3 of   289 simulation time:    0.0028
+Elapsed wall time:     0.351
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.004 s.
+Updated geometry in:     0.000 s.
+
+--> Step     4 of   289 simulation time:    0.0042
+Elapsed wall time:     0.380
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.005 s.
+Updated geometry in:     0.000 s.
+
+--> Step     5 of   289 simulation time:    0.0056
+Elapsed wall time:     0.411
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.006 s.
+Updated geometry in:     0.000 s.
+
+--> Step     6 of   289 simulation time:    0.0070
+Elapsed wall time:     0.443
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.006 s.
+Updated geometry in:     0.000 s.
+
+--> Step     7 of   289 simulation time:    0.0084
+Elapsed wall time:     0.480
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.006 s.
+Updated geometry in:     0.000 s.
+
+--> Step     8 of   289 simulation time:    0.0099
+Elapsed wall time:     0.525
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.006 s.
+Updated geometry in:     0.000 s.
+
+--> Step     9 of   289 simulation time:    0.0113
+Elapsed wall time:     0.578
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.006 s.
+Updated geometry in:     0.000 s.
+
+--> Step    10 of   289 simulation time:    0.0127
+Elapsed wall time:     0.626
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.009 s.
+Updated geometry in:     0.000 s.
+
+--> Step    11 of   289 simulation time:    0.0141
+Elapsed wall time:     0.669
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.011 s.
+Updated geometry in:     0.000 s.
+
+--> Step    12 of   289 simulation time:    0.0155
+Elapsed wall time:     0.713
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.010 s.
+Updated geometry in:     0.000 s.
+
+--> Step    13 of   289 simulation time:    0.0169
+Elapsed wall time:     0.755
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.011 s.
+Updated geometry in:     0.000 s.
+
+--> Step    14 of   289 simulation time:    0.0183
+Elapsed wall time:     0.801
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.012 s.
+Updated geometry in:     0.000 s.
+
+--> Step    15 of   289 simulation time:    0.0197
+Elapsed wall time:     0.847
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.011 s.
+Updated geometry in:     0.000 s.
+
+--> Step    16 of   289 simulation time:    0.0211
+Elapsed wall time:     0.891
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.011 s.
+Updated geometry in:     0.000 s.
+
+--> Step    17 of   289 simulation time:    0.0225
+Elapsed wall time:     0.937
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.013 s.
+Updated geometry in:     0.000 s.
+
+--> Step    18 of   289 simulation time:    0.0239
+Elapsed wall time:     0.984
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.016 s.
+Updated geometry in:     0.000 s.
+
+--> Step    19 of   289 simulation time:    0.0253
+Elapsed wall time:     1.048
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    20 of   289 simulation time:    0.0267
+Elapsed wall time:     1.095
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.018 s.
+Updated geometry in:     0.000 s.
+
+--> Step    21 of   289 simulation time:    0.0282
+Elapsed wall time:     1.143
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.021 s.
+Updated geometry in:     0.000 s.
+
+--> Step    22 of   289 simulation time:    0.0296
+Elapsed wall time:     1.193
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.021 s.
+Updated geometry in:     0.000 s.
+
+--> Step    23 of   289 simulation time:    0.0310
+Elapsed wall time:     1.244
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.021 s.
+Updated geometry in:     0.000 s.
+
+--> Step    24 of   289 simulation time:    0.0324
+Elapsed wall time:     1.295
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.017 s.
+Updated geometry in:     0.000 s.
+
+--> Step    25 of   289 simulation time:    0.0338
+Elapsed wall time:     1.346
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.015 s.
+Updated geometry in:     0.000 s.
+
+--> Step    26 of   289 simulation time:    0.0352
+Elapsed wall time:     1.397
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.015 s.
+Updated geometry in:     0.000 s.
+
+--> Step    27 of   289 simulation time:    0.0366
+Elapsed wall time:     1.443
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.018 s.
+Updated geometry in:     0.000 s.
+
+--> Step    28 of   289 simulation time:    0.0380
+Elapsed wall time:     1.492
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.019 s.
+Updated geometry in:     0.000 s.
+
+--> Step    29 of   289 simulation time:    0.0394
+Elapsed wall time:     1.542
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.021 s.
+Updated geometry in:     0.000 s.
+
+--> Step    30 of   289 simulation time:    0.0408
+Elapsed wall time:     1.594
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.023 s.
+Updated geometry in:     0.000 s.
+
+--> Step    31 of   289 simulation time:    0.0422
+Elapsed wall time:     1.648
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.025 s.
+Updated geometry in:     0.000 s.
+
+--> Step    32 of   289 simulation time:    0.0436
+Elapsed wall time:     1.705
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.026 s.
+Updated geometry in:     0.000 s.
+
+--> Step    33 of   289 simulation time:    0.0450
+Elapsed wall time:     1.762
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.028 s.
+Updated geometry in:     0.000 s.
+
+--> Step    34 of   289 simulation time:    0.0464
+Elapsed wall time:     1.821
+Assembled linear system in:     0.012 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.029 s.
+Updated geometry in:     0.000 s.
+
+--> Step    35 of   289 simulation time:    0.0479
+Elapsed wall time:     1.883
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    36 of   289 simulation time:    0.0493
+Elapsed wall time:     1.946
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    37 of   289 simulation time:    0.0507
+Elapsed wall time:     2.011
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    38 of   289 simulation time:    0.0521
+Elapsed wall time:     2.077
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    39 of   289 simulation time:    0.0535
+Elapsed wall time:     2.142
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    40 of   289 simulation time:    0.0549
+Elapsed wall time:     2.206
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.030 s.
+Updated geometry in:     0.000 s.
+
+--> Step    41 of   289 simulation time:    0.0563
+Elapsed wall time:     2.269
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    42 of   289 simulation time:    0.0577
+Elapsed wall time:     2.335
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    43 of   289 simulation time:    0.0591
+Elapsed wall time:     2.413
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    44 of   289 simulation time:    0.0605
+Elapsed wall time:     2.483
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    45 of   289 simulation time:    0.0619
+Elapsed wall time:     2.556
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    46 of   289 simulation time:    0.0633
+Elapsed wall time:     2.630
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    47 of   289 simulation time:    0.0647
+Elapsed wall time:     2.703
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    48 of   289 simulation time:    0.0662
+Elapsed wall time:     2.780
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    49 of   289 simulation time:    0.0676
+Elapsed wall time:     2.855
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    50 of   289 simulation time:    0.0690
+Elapsed wall time:     2.927
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    51 of   289 simulation time:    0.0704
+Elapsed wall time:     3.002
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    52 of   289 simulation time:    0.0718
+Elapsed wall time:     3.074
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    53 of   289 simulation time:    0.0732
+Elapsed wall time:     3.147
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    54 of   289 simulation time:    0.0746
+Elapsed wall time:     3.219
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    55 of   289 simulation time:    0.0760
+Elapsed wall time:     3.288
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.029 s.
+Updated geometry in:     0.000 s.
+
+--> Step    56 of   289 simulation time:    0.0774
+Elapsed wall time:     3.353
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.028 s.
+Updated geometry in:     0.000 s.
+
+--> Step    57 of   289 simulation time:    0.0788
+Elapsed wall time:     3.414
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.028 s.
+Updated geometry in:     0.000 s.
+
+--> Step    58 of   289 simulation time:    0.0802
+Elapsed wall time:     3.477
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.029 s.
+Updated geometry in:     0.000 s.
+
+--> Step    59 of   289 simulation time:    0.0816
+Elapsed wall time:     3.540
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.031 s.
+Updated geometry in:     0.000 s.
+
+--> Step    60 of   289 simulation time:    0.0830
+Elapsed wall time:     3.604
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    61 of   289 simulation time:    0.0845
+Elapsed wall time:     3.675
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    62 of   289 simulation time:    0.0859
+Elapsed wall time:     3.749
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    63 of   289 simulation time:    0.0873
+Elapsed wall time:     3.819
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.032 s.
+Updated geometry in:     0.000 s.
+
+--> Step    64 of   289 simulation time:    0.0887
+Elapsed wall time:     3.886
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    65 of   289 simulation time:    0.0901
+Elapsed wall time:     3.958
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    66 of   289 simulation time:    0.0915
+Elapsed wall time:     4.031
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    67 of   289 simulation time:    0.0929
+Elapsed wall time:     4.098
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.033 s.
+Updated geometry in:     0.000 s.
+
+--> Step    68 of   289 simulation time:    0.0943
+Elapsed wall time:     4.166
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    69 of   289 simulation time:    0.0957
+Elapsed wall time:     4.236
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    70 of   289 simulation time:    0.0971
+Elapsed wall time:     4.304
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    71 of   289 simulation time:    0.0985
+Elapsed wall time:     4.384
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    72 of   289 simulation time:    0.0999
+Elapsed wall time:     4.455
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    73 of   289 simulation time:    0.1013
+Elapsed wall time:     4.526
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    74 of   289 simulation time:    0.1027
+Elapsed wall time:     4.598
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step    75 of   289 simulation time:    0.1042
+Elapsed wall time:     4.667
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    76 of   289 simulation time:    0.1056
+Elapsed wall time:     4.737
+Assembled linear system in:     0.013 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step    77 of   289 simulation time:    0.1070
+Elapsed wall time:     4.807
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    78 of   289 simulation time:    0.1084
+Elapsed wall time:     4.880
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    79 of   289 simulation time:    0.1098
+Elapsed wall time:     4.955
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    80 of   289 simulation time:    0.1112
+Elapsed wall time:     5.034
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    81 of   289 simulation time:    0.1126
+Elapsed wall time:     5.114
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    82 of   289 simulation time:    0.1140
+Elapsed wall time:     5.195
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    83 of   289 simulation time:    0.1154
+Elapsed wall time:     5.281
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step    84 of   289 simulation time:    0.1168
+Elapsed wall time:     5.365
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.044 s.
+Updated geometry in:     0.000 s.
+
+--> Step    85 of   289 simulation time:    0.1182
+Elapsed wall time:     5.449
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    86 of   289 simulation time:    0.1196
+Elapsed wall time:     5.529
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step    87 of   289 simulation time:    0.1210
+Elapsed wall time:     5.609
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step    88 of   289 simulation time:    0.1225
+Elapsed wall time:     5.688
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    89 of   289 simulation time:    0.1239
+Elapsed wall time:     5.765
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    90 of   289 simulation time:    0.1253
+Elapsed wall time:     5.843
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step    91 of   289 simulation time:    0.1267
+Elapsed wall time:     5.918
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    92 of   289 simulation time:    0.1281
+Elapsed wall time:     5.995
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    93 of   289 simulation time:    0.1295
+Elapsed wall time:     6.073
+Assembled linear system in:     0.015 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    94 of   289 simulation time:    0.1309
+Elapsed wall time:     6.150
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    95 of   289 simulation time:    0.1323
+Elapsed wall time:     6.233
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    96 of   289 simulation time:    0.1337
+Elapsed wall time:     6.311
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step    97 of   289 simulation time:    0.1351
+Elapsed wall time:     6.390
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step    98 of   289 simulation time:    0.1365
+Elapsed wall time:     6.466
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step    99 of   289 simulation time:    0.1379
+Elapsed wall time:     6.544
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   100 of   289 simulation time:    0.1393
+Elapsed wall time:     6.622
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   101 of   289 simulation time:    0.1408
+Elapsed wall time:     6.699
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   102 of   289 simulation time:    0.1422
+Elapsed wall time:     6.774
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   103 of   289 simulation time:    0.1436
+Elapsed wall time:     6.852
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   104 of   289 simulation time:    0.1450
+Elapsed wall time:     6.929
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   105 of   289 simulation time:    0.1464
+Elapsed wall time:     7.005
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   106 of   289 simulation time:    0.1478
+Elapsed wall time:     7.080
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step   107 of   289 simulation time:    0.1492
+Elapsed wall time:     7.153
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   108 of   289 simulation time:    0.1506
+Elapsed wall time:     7.229
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   109 of   289 simulation time:    0.1520
+Elapsed wall time:     7.306
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   110 of   289 simulation time:    0.1534
+Elapsed wall time:     7.384
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   111 of   289 simulation time:    0.1548
+Elapsed wall time:     7.461
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   112 of   289 simulation time:    0.1562
+Elapsed wall time:     7.540
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   113 of   289 simulation time:    0.1576
+Elapsed wall time:     7.620
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   114 of   289 simulation time:    0.1591
+Elapsed wall time:     7.700
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   115 of   289 simulation time:    0.1605
+Elapsed wall time:     7.782
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   116 of   289 simulation time:    0.1619
+Elapsed wall time:     7.867
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   117 of   289 simulation time:    0.1633
+Elapsed wall time:     7.955
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   118 of   289 simulation time:    0.1647
+Elapsed wall time:     8.046
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   119 of   289 simulation time:    0.1661
+Elapsed wall time:     8.133
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   120 of   289 simulation time:    0.1675
+Elapsed wall time:     8.221
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   121 of   289 simulation time:    0.1689
+Elapsed wall time:     8.310
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   122 of   289 simulation time:    0.1703
+Elapsed wall time:     8.394
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   123 of   289 simulation time:    0.1717
+Elapsed wall time:     8.476
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   124 of   289 simulation time:    0.1731
+Elapsed wall time:     8.559
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   125 of   289 simulation time:    0.1745
+Elapsed wall time:     8.640
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   126 of   289 simulation time:    0.1759
+Elapsed wall time:     8.722
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   127 of   289 simulation time:    0.1773
+Elapsed wall time:     8.800
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   128 of   289 simulation time:    0.1788
+Elapsed wall time:     8.878
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   129 of   289 simulation time:    0.1802
+Elapsed wall time:     8.955
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   130 of   289 simulation time:    0.1816
+Elapsed wall time:     9.034
+Assembled linear system in:     0.015 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   131 of   289 simulation time:    0.1830
+Elapsed wall time:     9.121
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   132 of   289 simulation time:    0.1844
+Elapsed wall time:     9.199
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   133 of   289 simulation time:    0.1858
+Elapsed wall time:     9.278
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   134 of   289 simulation time:    0.1872
+Elapsed wall time:     9.354
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   135 of   289 simulation time:    0.1886
+Elapsed wall time:     9.433
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   136 of   289 simulation time:    0.1900
+Elapsed wall time:     9.512
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   137 of   289 simulation time:    0.1914
+Elapsed wall time:     9.589
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   138 of   289 simulation time:    0.1928
+Elapsed wall time:     9.665
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   139 of   289 simulation time:    0.1942
+Elapsed wall time:     9.743
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   140 of   289 simulation time:    0.1956
+Elapsed wall time:     9.822
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   141 of   289 simulation time:    0.1971
+Elapsed wall time:     9.899
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   142 of   289 simulation time:    0.1985
+Elapsed wall time:     9.973
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.034 s.
+Updated geometry in:     0.000 s.
+
+--> Step   143 of   289 simulation time:    0.1999
+Elapsed wall time:    10.047
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.035 s.
+Updated geometry in:     0.000 s.
+
+--> Step   144 of   289 simulation time:    0.2013
+Elapsed wall time:    10.121
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   145 of   289 simulation time:    0.2027
+Elapsed wall time:    10.198
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   146 of   289 simulation time:    0.2041
+Elapsed wall time:    10.273
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   147 of   289 simulation time:    0.2055
+Elapsed wall time:    10.349
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   148 of   289 simulation time:    0.2069
+Elapsed wall time:    10.426
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   149 of   289 simulation time:    0.2083
+Elapsed wall time:    10.504
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   150 of   289 simulation time:    0.2097
+Elapsed wall time:    10.587
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   151 of   289 simulation time:    0.2111
+Elapsed wall time:    10.669
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   152 of   289 simulation time:    0.2125
+Elapsed wall time:    10.754
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   153 of   289 simulation time:    0.2139
+Elapsed wall time:    10.842
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   154 of   289 simulation time:    0.2154
+Elapsed wall time:    10.930
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   155 of   289 simulation time:    0.2168
+Elapsed wall time:    11.017
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   156 of   289 simulation time:    0.2182
+Elapsed wall time:    11.105
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.043 s.
+Updated geometry in:     0.000 s.
+
+--> Step   157 of   289 simulation time:    0.2196
+Elapsed wall time:    11.192
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.041 s.
+Updated geometry in:     0.000 s.
+
+--> Step   158 of   289 simulation time:    0.2210
+Elapsed wall time:    11.275
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   159 of   289 simulation time:    0.2224
+Elapsed wall time:    11.358
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.042 s.
+Updated geometry in:     0.000 s.
+
+--> Step   160 of   289 simulation time:    0.2238
+Elapsed wall time:    11.446
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   161 of   289 simulation time:    0.2252
+Elapsed wall time:    11.528
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.040 s.
+Updated geometry in:     0.000 s.
+
+--> Step   162 of   289 simulation time:    0.2266
+Elapsed wall time:    11.610
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   163 of   289 simulation time:    0.2280
+Elapsed wall time:    11.689
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.036 s.
+Updated geometry in:     0.000 s.
+
+--> Step   164 of   289 simulation time:    0.2294
+Elapsed wall time:    11.766
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   165 of   289 simulation time:    0.2308
+Elapsed wall time:    11.844
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.038 s.
+Updated geometry in:     0.000 s.
+
+--> Step   166 of   289 simulation time:    0.2322
+Elapsed wall time:    11.921
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   167 of   289 simulation time:    0.2336
+Elapsed wall time:    12.000
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   168 of   289 simulation time:    0.2351
+Elapsed wall time:    12.078
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.039 s.
+Updated geometry in:     0.000 s.
+
+--> Step   169 of   289 simulation time:    0.2365
+Elapsed wall time:    12.158
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.
+Updated wake in:     0.037 s.
+Updated geometry in:     0.000 s.
+
+--> Step   170 of   289 simulation time:    0.2379
+Elapsed wall time:    12.236
+Assembled linear system in:     0.014 s.
+Solved linear system in:     0.001 s.

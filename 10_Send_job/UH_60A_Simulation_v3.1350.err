@@ -1,0 +1,50 @@
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+

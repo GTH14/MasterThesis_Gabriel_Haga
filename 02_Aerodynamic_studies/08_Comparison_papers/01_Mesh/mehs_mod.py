@@ -34,9 +34,6 @@ def mesh_generator_mod(params, sweep_dist):
     
     number_points_chord = params["number_points_chord"]
     number_points_radial = params["number_points_radial"]
-    
-    print(params["number_points_radial"])
-
     total_radius = params["total_radius"]
     
     radial_section_pos = params["radial_section_pos"]
@@ -59,7 +56,7 @@ def mesh_generator_mod(params, sweep_dist):
 # =============================================================================
 #   Calculating the distributions and the airfoil shape
 # =============================================================================
-    chord_dist = total_radius*cst_spanwise_dist(chord_control_points, radius_normalized_pos, N1, N2)
+    chord_dist = cst_spanwise_dist(chord_control_points, radius_normalized_pos, N1, N2)
     twist_dist = -cst_spanwise_dist(twist_control_points, radius_normalized_pos, N1, N2)
     quarter_chord_pos = sweep_dist
 #    quarter_chord_pos = np.concatenate(([0], quarter_chord_pos[1::]))
@@ -136,7 +133,6 @@ def mesh_generator_mod(params, sweep_dist):
 # =============================================================================
     chord_dist_interp = np.interp(radius_interp, radius_normalized_pos, chord_dist)
     twist_dist_interp = np.interp(radius_interp, radius_normalized_pos, twist_dist)
-    print(quarter_chord_pos)
     quarter_chord_pos_interp = quarter_chord_pos
 #    quarter_chord_pos_interp = np.interp(radius_interp, radius_normalized_pos, quarter_chord_pos)
     anhedral_dist_interp = np.interp(radius_interp, radius_normalized_pos, anhedral_dist)

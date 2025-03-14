@@ -92,8 +92,8 @@ dict_solver =  {
         "n_wake_panels" : "1",
         "n_wake_particles" : "1000000",
         "ndt_update_wake" : "",
-        "particles_box_min" : "",
-        "particles_box_max" : "",
+        "particles_box_min" : "(/-10,-10, -20/)",
+        "particles_box_max" : "(/10,10, 0.02/)",
         "implicit_panel_scale" : "",
         "implicit_panel_min_vel" : "",
         "rigid_wake" : "",
@@ -232,9 +232,9 @@ for pitch_angle in pitch_angles:
         print(total_time)
         num_step = int(num_rotation*360/step_angle)+1
         print(num_step)
-        solver_folder =  os.path.join(results_folder, conditions+"_solver")
-        post_folder = os.path.join(results_folder, conditions+"_post")
-        input_folder = os.path.join(results_folder, conditions+"_input")
+        solver_folder =  os.path.join(results_folder, conditions+"_solver_new_v1")
+        post_folder = os.path.join(results_folder, conditions+"_post_new_v1")
+        input_folder = os.path.join(results_folder, conditions+"_input_new_v1")
         if not(os.path.isdir(input_folder)):
              os.mkdir(input_folder)
         if not(os.path.isdir(solver_folder)):

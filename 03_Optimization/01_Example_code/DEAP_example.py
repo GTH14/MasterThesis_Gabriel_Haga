@@ -32,8 +32,8 @@ def main():
 
     # Evaluate the entire population
     fitnesses = []
-    for index in range(len(pop)):
-        fitnesses.append([toolbox.evaluate(pop[index])])
+    for ind in pop:
+        fitnesses.append([toolbox.evaluate(ind)])
 
     for ind, fit in zip(pop, fitnesses):
         ind.fitness.values = fit

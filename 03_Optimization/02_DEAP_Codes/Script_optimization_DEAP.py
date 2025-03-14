@@ -3,11 +3,13 @@ import os
 import subprocess
 import datetime as dt
 import numpy as np
+import pickle
 
 #import time
 from deap import base
 from deap import creator
 from deap import tools
+from deap import algorithms
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 from scipy.signal import welch, periodogram, find_peaks
@@ -56,7 +58,7 @@ user_defined = {
         "box_length_z" : 3, # Normalized by the radius
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
-        "mean_thrust_0" : 3000, # N
+        "mean_thrust_0" : 10000, # N
         "vibration_index_0" : 10000,
         
         # Geometric parameters
@@ -68,10 +70,10 @@ user_defined = {
         "number_optimal_designs" : 10,
         
         # Optimization parameters
-        "Num_Generations" : 20, 
-        "Pop_Size" : 120,
-        "Crossover_Prob" : 0.5, # Probability of crossover happen
-        "Mutation_Prob" : 0.1, # Probability of mutation happen
+        "Num_Generations" : 30, 
+        "Pop_Size" : 10,
+        "Crossover_Prob" : 1, # Probability of crossover happen
+        "Mutation_Prob" : 0.2, # Probability of mutation happen
         
         # Folders to save simulation files
         "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results"),
@@ -97,10 +99,6 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
                         "max" : np.array([0.4, 0.4, 0.4])
                         },
           
-          "pos_mid_section" : {"min" : np.array([-0.1, -0.1, -0.1]),
-                               "max" : np.array([0.4, 0.4, 0.4])
-                               },
-              
           "camber" : {"min" : np.array([[0., 0., 0.],
                               [0., 0., 0.],
                               [0., 0., 0.]]),
@@ -114,7 +112,11 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
                          "max" : np.array([[1, 1, 0.7],
                                   [1., 1., 0.7], 
                                   [1., 1., 0.7]])
-                         }
+                         },
+          "pos_mid_section" : {"min" : np.array(0.1),
+                               "max" : np.array(0.9),
+                               },
+              
           }   
 baseline_params = {
         "chords" : np.array([0.2, 0.2, 0.2]), 
@@ -173,6 +175,15 @@ def update_user_defined():
     user_defined["particles_box_max"] = "(/"+str(box_max)[1:-1]+"/)"
 
 update_user_defined()
+# =============================================================================
+# Organizational step: create folders, modify the dictionaries according to 
+# user defined variables and also calculate auxiliar variables
+# =============================================================================
+for var in user_defined:
+    if "results" in var:
+        os.makedirs(user_defined[var])
+        print(f"Created a folder for {var}: {user_defined[var]} \n")
+
 
 # =============================================================================
 # Modification on the dictionaries used for the input files 
@@ -257,7 +268,7 @@ def sort_file_by_results(filename, save_filename):
     with open(save_filename, 'w') as file:
         file.write('\n'.join([f"{dt} {res} {thrust}" for dt, res, thrust in lines]) + '\n') 
         
-def evaluate_func(individual):
+def evaluate_func(individual, ngen):
 # =============================================================================
 #     Evaluate function: reshape the individual attributes to define the mesh 
 #    parameters
@@ -269,12 +280,12 @@ def evaluate_func(individual):
     for index, name in enumerate(baseline_params):
         dim = baseline_params[name].shape
         length = baseline_params[name].size
-        mesh_params[name] = np.reshape(ind[old_index:old_index+length], dim)
+        mesh_params[name] = np.reshape(individual[old_index:old_index+length], dim)
         old_index += length
-    vibe_index, thrust_index = output_func(mesh_params)
+    vibe_index, thrust_index = output_func(mesh_params, ngen)
     return vibe_index, thrust_index
     
-def output_func(params):
+def output_func(params, ngen):
 # =============================================================================
 #     Calculate the outputs for the optimization
 #   -Input:
@@ -287,13 +298,13 @@ def output_func(params):
 # =============================================================================
 # Setting up some variables for the simulation and analysis    
 # =============================================================================
-    print("Starting new iteration")
+    print("Starting new iteration \n")
     mesh_params = params
     mesh_params["number_points_chord"] = user_defined["number_points_chord"]
     mesh_params["number_points_radial"] = user_defined["number_points_radial"]
     mesh_params["total_radius"] = user_defined["total_radius"]
     mesh_params["offset_radial"] = user_defined["offset_radial"]
-    mesh_params["radial_section_pos"] = [0, mesh_params["pos_mid_section"][0], 1]
+    mesh_params["radial_section_pos"] = [0, mesh_params["pos_mid_section"], 1]
 #    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
 #    n_blades = user_defined["n_blades"]
     
@@ -307,10 +318,13 @@ def output_func(params):
     
     solver_folder = user_defined["results_dir_solver"]
     post_folder = user_defined["results_dir_post"]
-    input_folder = os.path.join(user_defined["results_dir_inputs"], current_time+"_input")
+    gen_folder = os.path.join(user_defined["results_dir_inputs"], f"generation_{ngen}")
+    input_folder = os.path.join(gen_folder, current_time+"_input")
 # =============================================================================
 #     Creating the folder to store the data
 # =============================================================================
+    if not(os.path.isdir(gen_folder)):
+        os.mkdir(gen_folder)
     if not(os.path.isdir(input_folder)):
         os.mkdir(input_folder)
     if not(os.path.isdir(solver_folder)):
@@ -321,16 +335,8 @@ def output_func(params):
 # =============================================================================
 #      Simulation part    
 # =============================================================================
-#    try:
     x ,mesh_grid, z = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"],
                                             input_folder)
-#    except Exception as e:
-#        print(f"Mesh error :{e}")
-#        return None, None
-    
-#    if not(pass_test):
-#        print("Bad defined mesh")
-#        return None, None
     
     dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
     dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
@@ -357,12 +363,12 @@ def output_func(params):
     if cur_dir != input_folder:
         os.chdir(input_folder)
         
-    dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
-    dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
-    dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
-#    dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
-#    dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
-#    dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+#    dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+#    dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+#    dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+    dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
+    dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
+    dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
     try:
         subprocess.run(dust_pre)
     except Exception as e:
@@ -438,7 +444,7 @@ def output_func(params):
         log_file.write(f"Vibration index normalized :{vibration_index_normalized}")
     with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "a") as output_file:
         output_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
-        print("Saving the Thrust and Vibration")
+        print("Saving the Thrust and Vibration \n")
     sort_file_by_results(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", 
                          user_defined["results_dir_optimization"]+"/"+"best_design.dat")
             
@@ -450,8 +456,8 @@ def output_func(params):
     return vibration_index_normalized, mean_thrust_normalized
 
 def random_uniform_airfoils(min_bounds, max_bounds):
-    min_bounds_reshaped = np.reshape(min_bounds, (min_bounds.size,1))
-    max_bounds_reshaped = np.reshape(max_bounds, (max_bounds.size,1))
+    min_bounds_reshaped = np.reshape(min_bounds, (min_bounds.size,))
+    max_bounds_reshaped = np.reshape(max_bounds, (max_bounds.size,))
     attr_list = []
     for min_value, max_value in zip(min_bounds_reshaped, max_bounds_reshaped):    
         attr_list.append(random.uniform(min_value, max_value))
@@ -476,8 +482,8 @@ def bounds_tolist(bounds_def):
         bound_min_reshaped = np.reshape(bounds_def[name]["min"], (bounds_def[name]["min"].size, 1))
         bound_max_reshaped = np.reshape(bounds_def[name]["max"], (bounds_def[name]["max"].size, 1))
         for index in range(len(bound_min_reshaped)):
-            bounds_min.append(bound_min_reshaped[index])
-            bounds_max.append(bound_max_reshaped[index])
+            bounds_min.append(bound_min_reshaped[index][0])
+            bounds_max.append(bound_max_reshaped[index][0])
     return bounds_min, bounds_max
 
 def random_uniform_bounded(bounds_min, bounds_max):
@@ -486,18 +492,16 @@ def random_uniform_bounded(bounds_min, bounds_max):
         results.append(random.uniform(bounds_min[index], bounds_max[index]))
     return results
 
+
 if __name__ == "__main__":
     
     NOBJ = 2
-    K = 10
-    NDIM = NOBJ + K - 1
-    P = 20
+    P = 33
     H = factorial(NOBJ + P - 1) / (factorial(P) * factorial(NOBJ - 1))
-
-    MU = int(H + (4 - H % 4))
-    NGEN = 400
-    CXPB = 1.0
-    MUTPB = 0.2
+    MU = user_defined["Pop_Size"]
+    NGEN = user_defined["Num_Generations"]
+    CXPB = user_defined["Crossover_Prob"]
+    MUTPB = user_defined["Mutation_Prob"]
     
     ref_points = tools.uniform_reference_points(NOBJ, P)
     creator.create("FitnessMulti", base.Fitness, weights=(-1.0, 0.2))
@@ -521,19 +525,72 @@ if __name__ == "__main__":
     toolbox.register("population", tools.initRepeat, list, toolbox.individual)
     
     toolbox.register("evaluate", evaluate_func)
-    toolbox.register("mate", tools.cxUniform, indpb = 0.3)
-#    toolbox.register("mutate", )
+    toolbox.register("mate", tools.cxUniform, indpb = CXPB)
+    toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 10.0, indpb = 0.5)
     toolbox.register("select", tools.selNSGA3, ref_points=ref_points)
-    pop = toolbox.population(n=MU)
-    for ind in pop:
-        print(ind)
-        mesh_params = dict()
-        old_index = 0
-        for index, name in enumerate(baseline_params):
-            dim = baseline_params[name].shape
-            length = baseline_params[name].size
-            mesh_params[name] = np.reshape(ind[old_index:old_index+length], dim)
-            old_index += length
-
+    with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "w") as output_file:
+        output_file.write(f"Datetime Vibration_index Thrust \n")
+        print("Creating the Thrust and Vibration file \n")
+    def main(seed=None):
+        random.seed(seed)
+        stats = tools.Statistics(lambda ind: ind.fitness.values)
+        stats.register("avg", np.mean, axis=0)
+        stats.register("std", np.std, axis=0)
+        stats.register("min", np.min, axis=0)
+        stats.register("max", np.max, axis=0)
+        pop = toolbox.population(n=MU)
+        logbook = tools.Logbook()
+        logbook.header = "gen", "evals", "std", "min", "avg", "max"
+        # Evaluate the individuals with an invalid fitness
+        invalid_ind = [ind for ind in pop if not ind.fitness.valid]
+        fitnesses = []
+        gen_init = 0
+        print("------------------------------------------------------------\n")
+        print(f"--------------- STARTING GENERATION 0 ----------------------\n")
+        print("------------------------------------------------------------\n")
+        iter_counter = 0
+        for ind in invalid_ind:
+            print("------------------------------------------------------------\n")
+            print(f"--------------- ITERATION INDIVIDUAL {iter_counter} ---------------------\n")
+            print("------------------------------------------------------------\n")
+            fitnesses.append(toolbox.evaluate(ind, gen_init))
+            iter_counter += 1
         
-        
+        for ind, fit in zip(invalid_ind, fitnesses):
+            ind.fitness.values = fit
+    
+        # Compile statistics about the population
+        record = stats.compile(pop)
+        logbook.record(gen=0, evals=len(invalid_ind), **record)
+#        print(logbook.stream)
+    
+        # Begin the generational process
+        for gen in range(1, NGEN):
+            print("------------------------------------------------------------\n")
+            print(f"--------------- STARTING GENERATION {gen} ---------------------\n")
+            print("------------------------------------------------------------\n")
+            offspring = algorithms.varAnd(pop, toolbox, CXPB, MUTPB)
+    
+            # Evaluate the individuals with an invalid fitness
+            invalid_ind = [ind for ind in offspring if not ind.fitness.valid]
+            iter_counter = 0
+            for ind in invalid_ind:
+                print("------------------------------------------------------------\n")
+                print(f"--------------- ITERATION INDIVIDUAL {iter_counter} - GEN {gen}------------------\n")
+                print("------------------------------------------------------------\n")
+                fitnesses.append(toolbox.evaluate(ind, gen))
+                iter_counter += 1
+            for ind, fit in zip(invalid_ind, fitnesses):
+                ind.fitness.values = fit
+    
+            # Select the next generation population from parents and offspring
+            pop = toolbox.select(pop + offspring, MU)
+    
+            # Compile statistics about the new population
+            record = stats.compile(pop)
+            logbook.record(gen=gen, evals=len(invalid_ind), **record)
+        with open(os.path.join(user_defined["results_dir_optimization"],"logbookfile.pkl"), "w") as logbook_file:
+            pickle.dump(logbook, logbook_file)
+            
+            
+    main(seed = 1)

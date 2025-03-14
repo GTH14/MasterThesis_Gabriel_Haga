@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J optimization_twist_chord_DE
+#SBATCH -J DEAP_optimization
 #SBATCH -D ./
 #SBATCH -o ./%x.%j.out
 #SBATCH -e ./%x.%j.err
@@ -11,5 +11,5 @@
  
 
 source ../Optimization_Env/bin/activate
-cd ../03_Optimization/00_Codes
-python optimization_script.py
+cd ../03_Optimization/02_DEAP_Codes
+python Script_optimization_DEAP.py

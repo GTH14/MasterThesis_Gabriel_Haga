@@ -1,0 +1,327 @@
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+
+
+ERROR in "build_connectivity_general", in module "mod_build_geo"!
+  Neighbouring elements with opposed normal orientation,this is not allowed.
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Hinges' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Hinges
+
+HDF5-DIAG: Error detected in HDF5 (1.10.7) thread 1:
+  #000: ../../../src/H5G.c line 463 in H5Gopen2(): unable to open group
+    major: Symbol table
+    minor: Can't open object
+  #001: ../../../src/H5Gint.c line 280 in H5G__open_name(): group not found
+    major: Symbol table
+    minor: Object not found
+  #002: ../../../src/H5Gloc.c line 420 in H5G_loc_find(): can't find object
+    major: Symbol table
+    minor: Object not found
+  #003: ../../../src/H5Gtraverse.c line 848 in H5G_traverse(): internal path traversal failed
+    major: Symbol table
+    minor: Object not found
+  #004: ../../../src/H5Gtraverse.c line 624 in H5G__traverse_real(): traversal operator failed
+    major: Symbol table
+    minor: Callback failed
+  #005: ../../../src/H5Gloc.c line 376 in H5G__loc_find_cb(): object 'Comp001' doesn't exist
+    major: Symbol table
+    minor: Object not found
+
+ERROR in "mod_hdf5_io", in module "open_hdf5_group"!
+  Problems opening hdf5 group Comp001
+
+Script_optimization_DEAP.py:414: RuntimeWarning: overflow encountered in double_scalars
+  thrust = np.sqrt(loads[index, 1]**2+loads[index, 2]**2)
+Script_optimization_DEAP.py:429: RuntimeWarning: overflow encountered in double_scalars
+  n_harmonic_amplitude_fy**2+
+Script_optimization_DEAP.py:430: RuntimeWarning: overflow encountered in double_scalars
+  n_harmonic_amplitude_fz**2)
+Script_optimization_DEAP.py:433: RuntimeWarning: overflow encountered in double_scalars
+  n_harmonic_amplitude_my**2+
+Script_optimization_DEAP.py:434: RuntimeWarning: overflow encountered in double_scalars
+  n_harmonic_amplitude_mz**2))
+Traceback (most recent call last):
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/deap/base.py", line 190, in setValues
+    self.wvalues = tuple(map(mul, values, self.weights))
+TypeError: unsupported operand type(s) for *: 'NoneType' and 'float'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "Script_optimization_DEAP.py", line 580, in <module>
+    main(seed = 1)
+  File "Script_optimization_DEAP.py", line 552, in main
+    ind.fitness.values = fit
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/deap/base.py", line 198, in setValues
+    self.weights)).with_traceback(traceback)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/deap/base.py", line 190, in setValues
+    self.wvalues = tuple(map(mul, values, self.weights))
+TypeError: Both weights and assigned values must be a sequence of numbers when assigning to values of <class 'deap.creator.FitnessMulti'>. Currently assigning value(s) (None, None) of <class 'tuple'> to a fitness with weights (-1.0, 0.2).
