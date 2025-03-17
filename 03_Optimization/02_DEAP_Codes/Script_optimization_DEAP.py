@@ -70,8 +70,8 @@ user_defined = {
         "number_optimal_designs" : 10,
         
         # Optimization parameters
-        "Num_Generations" : 30, 
-        "Pop_Size" : 10,
+        "Num_Generations" : 10, 
+        "Pop_Size" : 50,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.2, # Probability of mutation happen
         
@@ -87,42 +87,42 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
                      "max" : np.array([0.7, 0.7, 0.7])
                          },
 
-          "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180, -5*np.pi/180]),
-                      "max" : np.array([20*np.pi/180, 20*np.pi/180, 20*np.pi/180])
+          "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180]),
+                      "max" : np.array([20*np.pi/180, 20*np.pi/180])
                       },
           
-          "sweeps" : {"min" : np.array([-0.1, -0.1, -0.1]),
-                      "max" : np.array([0.4, 0.4, 0.4])
-                      },
-          
-          "anhedral" : {"min" : np.array([-0.1, -0.1, -0.1]),
-                        "max" : np.array([0.4, 0.4, 0.4])
-                        },
-          
-          "camber" : {"min" : np.array([[0., 0., 0.],
-                              [0., 0., 0.],
-                              [0., 0., 0.]]),
-                      "max" : np.array([[0.5, 0.7, 0.5],
-                              [0.5, 0.7, 0.5], 
-                              [0.5, 0.7, 0.5]])
-                         },
-          "thickness" : {"min" : np.array([[0.4, 0.05, 0.05],
-                                  [0.4, 0.05, 0.05],
-                                  [0.4, 0.05, 0.05]]),
-                         "max" : np.array([[1, 1, 0.7],
-                                  [1., 1., 0.7], 
-                                  [1., 1., 0.7]])
-                         },
-          "pos_mid_section" : {"min" : np.array(0.1),
-                               "max" : np.array(0.9),
-                               },
+#          "sweeps" : {"min" : np.array([-0.1, -0.1]),
+#                      "max" : np.array([0.4, 0.4])
+#                      },
+#          
+#          "anhedral" : {"min" : np.array([-0.1, -0.1]),
+#                        "max" : np.array([0.4, 0.4])
+#                        },
+#          
+#          "camber" : {"min" : np.array([[0., 0., 0.],
+#                              [0., 0., 0.],
+#                              [0., 0., 0.]]),
+#                      "max" : np.array([[0.5, 0.7, 0.5],
+#                              [0.5, 0.7, 0.5], 
+#                              [0.5, 0.7, 0.5]])
+#                         },
+#          "thickness" : {"min" : np.array([[0.4, 0.05, 0.05],
+#                                  [0.4, 0.05, 0.05],
+#                                  [0.4, 0.05, 0.05]]),
+#                         "max" : np.array([[1, 1, 0.7],
+#                                  [1., 1., 0.7], 
+#                                  [1., 1., 0.7]])
+#                         },
+#          "pos_mid_section" : {"min" : np.array(0.1),
+#                               "max" : np.array(0.9),
+#                               },
               
           }   
 baseline_params = {
         "chords" : np.array([0.2, 0.2, 0.2]), 
-        "twists" : np.array([0*3.14/180, 0*3.14/180, 0*3.14/180]),
-        "sweeps" : np.array([0., 0., 0.]),
-        "anhedral" : np.array([0., 0., 0.]),
+        "twists" : np.array([0*3.14/180, 0*3.14/180]),
+        "sweeps" : np.array([0., 0.]),
+        "anhedral" : np.array([0., 0.]),
         
         "thickness" :np.array( [[0.41, 0.173541, 0.165304], 
                        [0.41, 0.173541, 0.165304],
@@ -274,12 +274,14 @@ def evaluate_func(individual, ngen):
 #    parameters
 # =============================================================================
     global baseline_params
+    global bounds
+
     mesh_params = dict()
     old_index = 0
         
-    for index, name in enumerate(baseline_params):
-        dim = baseline_params[name].shape
-        length = baseline_params[name].size
+    for index, name in enumerate(bounds):
+        dim = bounds[name]['max'].shape
+        length = bounds[name]['max'].size
         mesh_params[name] = np.reshape(individual[old_index:old_index+length], dim)
         old_index += length
     vibe_index, thrust_index = output_func(mesh_params, ngen)
@@ -295,21 +297,25 @@ def output_func(params, ngen):
 #        vibration_index
 # =============================================================================
     global user_defined
+    global baseline_params
 # =============================================================================
 # Setting up some variables for the simulation and analysis    
 # =============================================================================
-    print("Starting new iteration \n")
+#    print("Starting new iteration \n")
     mesh_params = params
     mesh_params["number_points_chord"] = user_defined["number_points_chord"]
     mesh_params["number_points_radial"] = user_defined["number_points_radial"]
     mesh_params["total_radius"] = user_defined["total_radius"]
     mesh_params["offset_radial"] = user_defined["offset_radial"]
-    mesh_params["radial_section_pos"] = [0, mesh_params["pos_mid_section"], 1]
+    mesh_params["radial_section_pos"] = [0, baseline_params["pos_mid_section"], 1]
 #    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
 #    n_blades = user_defined["n_blades"]
     
-    mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
-    mesh_params["anhedral"] = np.concatenate(([0], mesh_params["anhedral"]))
+    mesh_params["sweeps"] = np.concatenate(([0], baseline_params["sweeps"]))
+    mesh_params["anhedral"] = np.concatenate(([0], baseline_params["anhedral"]))
+    mesh_params["twists"] = np.concatenate(([0], baseline_params["anhedral"]))
+    mesh_params["thickness"] = baseline_params["thickness"]
+    mesh_params["camber"] = baseline_params["camber"]
 #    harmonic_freq = n_blades*float(user_defined["rot_rate"])/(2*np.pi)
     
     current_time_fmt = dt.datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
@@ -508,7 +514,8 @@ if __name__ == "__main__":
     creator.create("Individual", list, fitness=creator.FitnessMulti)
     
     bounds_min, bounds_max = bounds_tolist(bounds)
-    
+    print(bounds_min)
+    print(bounds_max)
 # =============================================================================
 #     Create individual with the design variables as attributes
 # =============================================================================
@@ -551,7 +558,7 @@ if __name__ == "__main__":
         iter_counter = 0
         for ind in invalid_ind:
             print("------------------------------------------------------------\n")
-            print(f"--------------- ITERATION INDIVIDUAL {iter_counter} ---------------------\n")
+            print(f"--------------- ITERATION INDIVIDUAL {iter_counter} - GEN 0 ---------------------\n")
             print("------------------------------------------------------------\n")
             fitnesses.append(toolbox.evaluate(ind, gen_init))
             iter_counter += 1
@@ -589,7 +596,7 @@ if __name__ == "__main__":
             # Compile statistics about the new population
             record = stats.compile(pop)
             logbook.record(gen=gen, evals=len(invalid_ind), **record)
-        with open(os.path.join(user_defined["results_dir_optimization"],"logbookfile.pkl"), "w") as logbook_file:
+        with open(os.path.join(user_defined["results_dir_optimization"],"logbookfile.pkl"), "wb") as logbook_file:
             pickle.dump(logbook, logbook_file)
             
             

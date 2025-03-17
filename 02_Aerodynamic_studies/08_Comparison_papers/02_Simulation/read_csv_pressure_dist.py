@@ -28,7 +28,7 @@ def tryFloat(text):
 
 
 rot_rate = 1750/60*2*np.pi
-rho = 1.225
+rho = 1.3
 #rho = 1.3
 P0 = 101325.0
 # =============================================================================
@@ -226,10 +226,10 @@ P0 = 101325.0
 #    [0.63, 0.9273E-01], [0.74, 0.5247E-01], [0.85, 0.1220E-01]
 #])
 
-# =============================================================================
-# angle = 12deg rot = 1750RPM
-# =============================================================================
-    
+## =============================================================================
+## angle = 12deg rot = 1750RPM
+## =============================================================================
+#    
 data_caradonna50_upper = np.array([
     [0.00, -0.4714E+00], [0.03, 0.1421E+01], [0.12, 0.8598E+00], 
     [0.26, 0.6068E+00], [0.47, 0.3922E+00], [0.69, 0.2217E+00], 
@@ -304,11 +304,11 @@ data_caradonna_upper = (data_caradonna50_upper, data_caradonna68_upper,
                         data_caradonna80_upper, data_caradonna89_upper, data_caradonna96_upper)
 data_caradonna_lower = (data_caradonna50_lower, data_caradonna68_lower, 
                         data_caradonna80_lower, data_caradonna89_lower, data_caradonna96_lower)
-pos_radius_vector = [0.635, 0.81788, 0.9398, 1.03124, 1.10236]
+pos_radius_vector = [0.5715, 0.77724,  0.9144, 1.01727, 1.09728]
 pos_radius_normalized = [0.50, 0.68, 0.80, 0.89, 0.96]
 folder_std = "/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/02_Simulation/new_data_results/"
 
-file_name_std = folder_std + "Pressure_dist_12deg_1750RPM_pos_"
+file_name_std = folder_std + "v2_Pressure_dist_12deg_1750RPM_pos_"
 save_dir = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/Caradonna_Tung_plots/"
 for index in range(len(pos_radius_vector)):
     radius = pos_radius_vector[index]
@@ -352,7 +352,7 @@ for index in range(len(pos_radius_vector)):
         ax.grid(True)
 #        plt.show()
         
-        fig_name = f"plot_12deg_1750RPM_at_{int(100*pos_radius_normalized[index])}.pdf"
+        fig_name = f"plot_12deg_1750RPM@{int(100*pos_radius_normalized[index])}_v2.pdf"
         plt.savefig(save_dir+fig_name)
         # plt.figure(index)
         # plt.scatter(chord, cp)

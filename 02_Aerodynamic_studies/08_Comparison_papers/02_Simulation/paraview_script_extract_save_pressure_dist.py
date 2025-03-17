@@ -7,7 +7,7 @@
 from paraview.simple import *
 import numpy as np
 
-folder = '/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation/angle_12_rpm_1750_post_new/post_visual_pressure_mesh_no_wake-0721.vtu'
+folder = '/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation/angle_12_rpm_1250_post_new_v1/post_visual_pressure_mesh_no_wake-0721.vtu'
 #### disable automatic camera reset on 'Show'
 paraview.simple._DisableFirstRenderCameraReset()
 
@@ -52,11 +52,10 @@ renderView1.Update()
 
 # create a new 'Slice'
 slice1 = Slice(registrationName='Slice1', Input=cellDatatoPointData1)
-pos_radius_vector = [0.635, 0.81788, 0.9398, 1.03124, 1.10236]
+pos_radius_vector = [0.5715, 0.77724,  0.9144, 1.01727, 1.09728]
 for index in range(len(pos_radius_vector)):
     pos_radial = pos_radius_vector[index]
 # Properties modified on slice1.SliceType
-    print(pos_radial)
     slice1.SliceType.Origin = [pos_radial, 0.0, 0.0]
     
     # show data in view
@@ -99,7 +98,7 @@ for index in range(len(pos_radius_vector)):
     # Properties modified on plotOnSortedLines1Display
     plotOnSortedLines1Display.XArrayName = 'Points_Y'
     
-    ExportView(f'/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/02_Simulation/new_data_results/Pressure_dist_12deg_1750RPM_pos_'+str(pos_radial)+'.csv', view=lineChartView1, RealNumberPrecision=12)
+    ExportView(f'/home/HT/ge92sos/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/02_Simulation/new_data_results/v2_Pressure_dist_12deg_1250RPM_pos_'+str(pos_radial)+'.csv', view=lineChartView1, RealNumberPrecision=12)
     #================================================================
     # addendum: following script captures some of the application
     # state to faithfully reproduce the visualization during playback

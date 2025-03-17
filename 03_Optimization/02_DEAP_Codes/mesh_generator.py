@@ -91,17 +91,10 @@ def mesh_generator(params):
 #   Interpolating the points to generate the mesh in the nondimensional unrotated
 #   coordinates (x/c, y/R)       
 # =============================================================================
-
-#    zero_index = np.where(chord_normalized_pos == 0)[0][0]
-#    chord_normalized_pos_lower = chord_normalized_pos[:zero_index]
-#    chord_normalized_pos_lower = chord_normalized_pos_lower[::-1]
-#    chord_normalized_pos_upper = chord_normalized_pos[zero_index:]
     
     points_ref_lower = (chord_pos_normalized[1:], radial_section_pos)
     points_ref_upper = (chord_pos_normalized, radial_section_pos)
     
-#    zeta_interp = np.linspace(-np.pi/2, np.pi/2, 2*number_points_chord+1)
-#    chord_normalized_interp = (-np.cos(zeta_interp) + 1)
     zeta_interp = np.linspace(0, 2*np.pi, 2*number_points_chord+1)
     chord_normalized_interp = 0.5*(np.cos(zeta_interp) + 1)
     zero_index_interp = np.where(chord_normalized_interp == 0)[0][0]
@@ -115,19 +108,12 @@ def mesh_generator(params):
 
     chord_lower_interp, radius_lower_interp = np.meshgrid(chord_lower_interp, radius_interp)
     chord_upper_interp, radius_upper_interp = np.meshgrid(chord_upper_interp, radius_interp)   
-    
-#    lower_surf = np.flip(lower_surf, axis = 0)
-#    print((chord_upper_interp, radius_upper_interp))
+
     lower_surf_mesh = interpn(points_ref_lower, lower_surf,
                               (chord_lower_interp, radius_lower_interp))
     upper_surf_mesh = interpn(points_ref_upper, upper_surf, 
                               (chord_upper_interp, radius_upper_interp))
-    
-#    plt.figure(1)
-#    plt.plot(chord_upper_interp[0,:],upper_surf_mesh[0,:])
-#    plt.plot(chord_lower_interp[0,:],lower_surf_mesh[0,:])
-#    print(chord_normalized_pos_upper)
-#    print( radial_section_pos)
+
 # =============================================================================
 #     Interpolating the curves
 # =============================================================================
