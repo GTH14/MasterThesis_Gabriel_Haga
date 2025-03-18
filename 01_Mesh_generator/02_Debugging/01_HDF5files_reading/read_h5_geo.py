@@ -1,7 +1,7 @@
 import h5py
 import numpy as np
 
-file = h5py.File('sim_res_0059.h5', 'r')
+file = h5py.File('sim_res_0001.h5', 'r')
 comp_name = list(file['Components'])
 atributes = []
 for components in comp_name:
@@ -10,10 +10,11 @@ for components in comp_name:
     except:
         continue
 dMom = []
-mesh = list(file["Components"]["Comp001"]["Geometry"]['rr'])
-dMom.append(list(file["Components"]["Comp001"]["Solution"]["dMom"]))
-pressure = list(file["Components"]["Comp001"]["Solution"]["Pres"])
-unkonwn = list(file["Components"]["Comp001"]["Solution"]["didou_dt"])  
+print(list(file["Components"]["Comp001"]["Solution"]["dF"]))
+#mesh = list(file["Components"]["Comp001"]["Geometry"]['rr'])
+#dMom.append(list(file["Components"]["Comp001"]["Solution"]["dMom"]))
+#pressure = list(file["Components"]["Comp001"]["Solution"]["Pres"])
+#unkonwn = list(file["Components"]["Comp001"]["Solution"]["didou_dt"])  
 #for index in range(len(atributes)):
 #    for attr in atributes[index]:
 #        if attr == "Geometry":

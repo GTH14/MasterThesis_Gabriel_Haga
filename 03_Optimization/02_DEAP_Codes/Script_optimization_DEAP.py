@@ -70,8 +70,8 @@ user_defined = {
         "number_optimal_designs" : 10,
         
         # Optimization parameters
-        "Num_Generations" : 10, 
-        "Pop_Size" : 50,
+        "Num_Generations" : 20, 
+        "Pop_Size" : 100,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.2, # Probability of mutation happen
         
@@ -313,7 +313,7 @@ def output_func(params, ngen):
     
     mesh_params["sweeps"] = np.concatenate(([0], baseline_params["sweeps"]))
     mesh_params["anhedral"] = np.concatenate(([0], baseline_params["anhedral"]))
-    mesh_params["twists"] = np.concatenate(([0], baseline_params["anhedral"]))
+#    mesh_params["twists"] = np.concatenate(([0], baseline_params["anhedral"]))
     mesh_params["thickness"] = baseline_params["thickness"]
     mesh_params["camber"] = baseline_params["camber"]
 #    harmonic_freq = n_blades*float(user_defined["rot_rate"])/(2*np.pi)
@@ -369,12 +369,12 @@ def output_func(params, ngen):
     if cur_dir != input_folder:
         os.chdir(input_folder)
         
-#    dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
-#    dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
-#    dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
-    dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
-    dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
-    dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+    dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+    dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+    dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+#    dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
+#    dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
+#    dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
     try:
         subprocess.run(dust_pre)
     except Exception as e:

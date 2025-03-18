@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J DEAP_optimization
+#SBATCH -J DEAP_optimization_final
 #SBATCH -D ./
 #SBATCH -o ./%x.%j.out
 #SBATCH -e ./%x.%j.err

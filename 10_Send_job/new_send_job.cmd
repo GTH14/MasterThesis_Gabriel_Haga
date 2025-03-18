@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J UH_60A_Simulation_v4
+#SBATCH -J BO105_simulation
 #SBATCH -D ./
 #SBATCH -o ./%x.%j.out
 #SBATCH -e ./%x.%j.err
@@ -11,5 +11,5 @@
  
 
 source ../Optimization_Env/bin/activate
-cd ../02_Aerodynamic_studies/08_Comparison_papers/03_Simulation_UH_60A/
-python Simulation_comparison_UH_60A.py
+cd ../02_Aerodynamic_studies/08_Comparison_papers/04_Simulation_BO105/
+python Simulation_comparison_BO105.py

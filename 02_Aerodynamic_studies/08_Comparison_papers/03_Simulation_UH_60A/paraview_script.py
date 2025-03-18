@@ -111,45 +111,22 @@ for step in steps:
     print(angle)
     # get the time-keeper
     timeKeeper1 = GetTimeKeeper()
-    
-    # create a new 'Slice'
-    slice1 = Slice(registrationName='Slice1', Input=cellDatatoPointData1)
-    slice1.SliceType = 'Plane'
-    slice1.HyperTreeGridSlicer = 'Plane'
-    slice1.SliceOffsetValues = [0.0]
-    
-    # init the 'Plane' selected for 'SliceType'
-    slice1.SliceType.Origin = [0.0, 0.0, 0.0014122948050498962]
-    
-    # init the 'Plane' selected for 'HyperTreeGridSlicer'
-    slice1.HyperTreeGridSlicer.Origin = [0.0, 0.0, 0.0014122948050498962]
-    
-#    print([radial_pos*np.cos(angle*rad_coeff), radial_pos*np.sin(angle*rad_coeff), 0.0])
-    # Properties modified on slice1.SliceType
-    slice1.SliceType.Origin = [radial_pos*np.cos(angle*rad_coeff+np.pi), radial_pos*np.sin(angle*rad_coeff+np.pi), 0.0]
-    
-#    print([np.cos(angle*rad_coeff), np.sin(angle*rad_coeff), 0.0])
-    slice1.SliceType.Normal = [np.cos(angle*rad_coeff+np.pi), np.sin(angle*rad_coeff+np.pi), 0.0]
-    # show data in view
-    slice1Display = Show(slice1, renderView1, 'GeometryRepresentation')
-#    
-    # hide data in view
-    Hide(cellDatatoPointData1, renderView1)
-    
-    # update the view to ensure updated data information
-    renderView1.Update()
-    
-        # create a new 'Plot On Sorted Lines'
+    cellDatatoPointData1 = FindSource('CellDatatoPointData1')
+
     # create a new 'Plot On Intersection Curves'
     plotOnIntersectionCurves1 = PlotOnIntersectionCurves(registrationName='PlotOnIntersectionCurves1', Input=cellDatatoPointData1)
     plotOnIntersectionCurves1.SliceType = 'Plane'
     
-    # find source
-    post_visual_pressure_mesh_no_wake0 = FindSource('post_visual_pressure_mesh_no_wake-0*')
+    # toggle 3D widget visibility (only when running from the GUI)
+    Show3DWidgets(proxy=plotOnIntersectionCurves1.SliceType)
+    
+    # Properties modified on plotOnIntersectionCurves1
+    plotOnIntersectionCurves1.SliceType = 'Cylinder'
     
     # Properties modified on plotOnIntersectionCurves1.SliceType
-    plotOnIntersectionCurves1.SliceType.Origin = [radial_pos*np.cos(rad_coeff*angle), radial_pos*np.sin(rad_coeff*angle), 0.0]
-    plotOnIntersectionCurves1.SliceType.Normal = [np.cos(rad_coeff*angle), np.sin(rad_coeff*angle), 0.0]
+    plotOnIntersectionCurves1.SliceType.Axis = [0.0, 0.0, 1.0]
+    plotOnIntersectionCurves1.SliceType.Radius = 7.07378316
+    
     # Create a new 'Line Chart View'
     lineChartView1 = CreateView('XYChartView')
     
@@ -169,7 +146,40 @@ for step in steps:
     plotOnIntersectionCurves1Display.SeriesMarkerStyle = ['arc_length (1)', '0', 'Pressure (1)', '0', 'Points_X (1)', '0', 'Points_Y (1)', '0', 'Points_Z (1)', '0', 'Points_Magnitude (1)', '0']
     plotOnIntersectionCurves1Display.SeriesMarkerSize = ['arc_length (1)', '4', 'Pressure (1)', '4', 'Points_X (1)', '4', 'Points_Y (1)', '4', 'Points_Z (1)', '4', 'Points_Magnitude (1)', '4']
     
-        
+    # get layout
+    layout1 = GetLayoutByName("Layout #1")
+    
+    # add view to a layout so it's visible in UI
+    AssignViewToLayout(view=lineChartView1, layout=layout1, hint=0)
+    
+    # Properties modified on plotOnIntersectionCurves1Display
+    plotOnIntersectionCurves1Display.SeriesPlotCorner = ['Points_Magnitude (1)', '0', 'Points_X (1)', '0', 'Points_Y (1)', '0', 'Points_Z (1)', '0', 'Pressure (1)', '0', 'arc_length (1)', '0']
+    plotOnIntersectionCurves1Display.SeriesLineStyle = ['Points_Magnitude (1)', '1', 'Points_X (1)', '1', 'Points_Y (1)', '1', 'Points_Z (1)', '1', 'Pressure (1)', '1', 'arc_length (1)', '1']
+    plotOnIntersectionCurves1Display.SeriesLineThickness = ['Points_Magnitude (1)', '2', 'Points_X (1)', '2', 'Points_Y (1)', '2', 'Points_Z (1)', '2', 'Pressure (1)', '2', 'arc_length (1)', '2']
+    plotOnIntersectionCurves1Display.SeriesMarkerStyle = ['Points_Magnitude (1)', '0', 'Points_X (1)', '0', 'Points_Y (1)', '0', 'Points_Z (1)', '0', 'Pressure (1)', '0', 'arc_length (1)', '0']
+    plotOnIntersectionCurves1Display.SeriesMarkerSize = ['Points_Magnitude (1)', '4', 'Points_X (1)', '4', 'Points_Y (1)', '4', 'Points_Z (1)', '4', 'Pressure (1)', '4', 'arc_length (1)', '4']
+    
+    # find source
+    post_visual_pressure_mesh_no_wake0 = FindSource('post_visual_pressure_mesh_no_wake-0*')
+    
+    # find view
+    renderView1 = FindViewOrCreate('RenderView1', viewtype='RenderView')
+    
+    # update the view to ensure updated data information
+    renderView1.Update()
+    
+    #================================================================
+    # addendum: following script captures some of the application
+    # state to faithfully reproduce the visualization during playback
+    #================================================================
+    
+    #--------------------------------
+    # saving layout sizes for layouts
+    
+    # layout/tab size in pixels
+    layout1.SetSize(1316, 640)
+
+
     # export view
     ExportView(f'/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/UH_60A_Results/pressure_dist_{angle:03d}deg.csv', view=lineChartView1, RealNumberPrecision=12)
     

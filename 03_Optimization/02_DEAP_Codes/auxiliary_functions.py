@@ -26,7 +26,8 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
 #     mesh_rotated : list or numpy array
 #         mesh with the rotational transformation applied
 # =============================================================================
-
+# OBS.: Anhedral angles are not longer used, now the quarter position in the 
+#    z-direction is now used. But it is still available to use.
     
     dict_rotation = {"anhedral" : "x", "twist" : "y"}
     
@@ -35,6 +36,8 @@ def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per
     
     mesh_rotated = mesh_unrotated.copy()
     if type_rotation == "twist":
+#        add_term is used to move the quarter chord positions along the radius
+#        to zero turning the quarter chord the rotation axis 
         add_term = quarter_pos[0]
         for index_rot in range(len(angle_dist)):
             mesh_rotated[0,index_rot*number_points_per_section:(index_rot+1)*number_points_per_section] -= add_term[index_rot]
