@@ -100,7 +100,7 @@ Hide(post_visual_pressure_mesh_no_wake0, renderView1)
 steps = np.arange(480.0, 601.0, 1.0)
 step_angle = 3
 rad_coeff = np.pi/180
-radial_pos = 7.07378316
+radial_pos = 1.74
 for step in steps:
     # update the view to ensure updated data information
     renderView1.Update()
