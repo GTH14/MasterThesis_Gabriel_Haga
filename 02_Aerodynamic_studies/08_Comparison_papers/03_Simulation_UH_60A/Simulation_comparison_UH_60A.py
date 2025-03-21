@@ -277,23 +277,23 @@ dict_post["analysis"]["end_res"] = str(num_step)
 dict_reference["rot_rate"] = str(rot_rate*2*np.pi/60)
 dict_reference["n_blades"] = str(n_blades)
 
-wf.modify_reference("reference", dict_reference, input_folder)
-wf.write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
-wf.write_file_inputs("pre", dict_pre, input_folder)
-wf.write_file_inputs("solver", dict_solver, input_folder)
-wf.write_file_inputs("post", dict_post, input_folder)
-
-cur_dir = os.getcwd()
-if cur_dir != input_folder:
-    os.chdir(input_folder)
-    
-dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
-dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
-dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
-dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
-dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
-dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
-
-subprocess.run(dust_pre)
-subprocess.run(dust)
-subprocess.run(dust_post)
+#wf.modify_reference("reference", dict_reference, input_folder)
+#wf.write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
+#wf.write_file_inputs("pre", dict_pre, input_folder)
+#wf.write_file_inputs("solver", dict_solver, input_folder)
+#wf.write_file_inputs("post", dict_post, input_folder)
+#
+#cur_dir = os.getcwd()
+#if cur_dir != input_folder:
+#    os.chdir(input_folder)
+#    
+#dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
+#dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
+#dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+#dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+#dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+#dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+#
+#subprocess.run(dust_pre)
+#subprocess.run(dust)
+#subprocess.run(dust_post)

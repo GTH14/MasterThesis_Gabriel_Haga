@@ -2,46 +2,65 @@
 #import paraview
 #paraview.compatibility.major = 5
 #paraview.compatibility.minor = 10
-
+import os
 #### import the simple module from the paraview
 from paraview.simple import *
 #### disable automatic camera reset on 'Show'
 paraview.simple._DisableFirstRenderCameraReset()
+folder = '/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/UH_60A_Forward_flight_post'
+name_std ='post_visual_pressure_mesh_no_wake-'
+num_total_steps = 601
+file_names = []
+for num_file in range(1,num_total_steps+1):
+    file_names.append(os.path.join(folder, name_std+f"{num_file:04d}.vtu"))
 
-# create a new 'XML Unstructured Grid Reader'
-post_visual_pressure_mesh_no_wake0001vtu = XMLUnstructuredGridReader(registrationName='post_visual_pressure_mesh_no_wake-0001.vtu', FileName=['/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation/BO105_descent_flight_post/post_visual_pressure_mesh_no_wake-0001.vtu'])
-post_visual_pressure_mesh_no_wake0001vtu.CellArrayStatus = ['Pressure']
+radial_pos = 7.07378316
+#normal_vec = [0.995724698184582, 0.0, 0.09237058744656158]
+normal_vec = [1, 0.0, 0]
+step_angle = 3
+num_steps = int(360/step_angle)
+init_step = 480
+post_visual_pressure_mesh_no_wake0 = XMLUnstructuredGridReader(registrationName='post_visual_pressure_mesh_no_wake-0*', FileName = file_names)
+post_visual_pressure_mesh_no_wake0.CellArrayStatus = ['Pressure']
 
-# Properties modified on post_visual_pressure_mesh_no_wake0001vtu
-post_visual_pressure_mesh_no_wake0001vtu.TimeArray = 'None'
+# get animation scene
+animationScene1 = GetAnimationScene()
+
+animationScene1.AnimationTime = init_step
+# update animation scene based on data timesteps
+animationScene1.UpdateAnimationUsingDataTimeSteps()
+# get the time-keeper
+timeKeeper1 = GetTimeKeeper()
+# Properties modified on post_visual_pressure_mesh_no_wake0
+post_visual_pressure_mesh_no_wake0.TimeArray = 'None'
 
 # get active view
 renderView1 = GetActiveViewOrCreate('RenderView')
 
 # show data in view
-post_visual_pressure_mesh_no_wake0001vtuDisplay = Show(post_visual_pressure_mesh_no_wake0001vtu, renderView1, 'UnstructuredGridRepresentation')
+post_visual_pressure_mesh_no_wake0Display = Show(post_visual_pressure_mesh_no_wake0, renderView1, 'UnstructuredGridRepresentation')
 
 # trace defaults for the display properties.
-post_visual_pressure_mesh_no_wake0001vtuDisplay.Representation = 'Surface'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.ColorArrayName = [None, '']
-post_visual_pressure_mesh_no_wake0001vtuDisplay.SelectTCoordArray = 'None'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.SelectNormalArray = 'None'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.SelectTangentArray = 'None'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.OSPRayScaleFunction = 'PiecewiseFunction'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.SelectOrientationVectors = 'None'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.ScaleFactor = 0.4
-post_visual_pressure_mesh_no_wake0001vtuDisplay.SelectScaleArray = 'None'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.GlyphType = 'Arrow'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.GlyphTableIndexArray = 'None'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.GaussianRadius = 0.02
-post_visual_pressure_mesh_no_wake0001vtuDisplay.SetScaleArray = [None, '']
-post_visual_pressure_mesh_no_wake0001vtuDisplay.ScaleTransferFunction = 'PiecewiseFunction'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.OpacityArray = [None, '']
-post_visual_pressure_mesh_no_wake0001vtuDisplay.OpacityTransferFunction = 'PiecewiseFunction'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.DataAxesGrid = 'GridAxesRepresentation'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.PolarAxes = 'PolarAxesRepresentation'
-post_visual_pressure_mesh_no_wake0001vtuDisplay.ScalarOpacityUnitDistance = 0.33927523109548363
-post_visual_pressure_mesh_no_wake0001vtuDisplay.OpacityArrayName = ['CELLS', 'Pressure']
+post_visual_pressure_mesh_no_wake0Display.Representation = 'Surface'
+post_visual_pressure_mesh_no_wake0Display.ColorArrayName = [None, '']
+post_visual_pressure_mesh_no_wake0Display.SelectTCoordArray = 'None'
+post_visual_pressure_mesh_no_wake0Display.SelectNormalArray = 'None'
+post_visual_pressure_mesh_no_wake0Display.SelectTangentArray = 'None'
+post_visual_pressure_mesh_no_wake0Display.OSPRayScaleFunction = 'PiecewiseFunction'
+post_visual_pressure_mesh_no_wake0Display.SelectOrientationVectors = 'None'
+post_visual_pressure_mesh_no_wake0Display.ScaleFactor = 1.6355567932128907
+post_visual_pressure_mesh_no_wake0Display.SelectScaleArray = 'None'
+post_visual_pressure_mesh_no_wake0Display.GlyphType = 'Arrow'
+post_visual_pressure_mesh_no_wake0Display.GlyphTableIndexArray = 'None'
+post_visual_pressure_mesh_no_wake0Display.GaussianRadius = 0.08177783966064453
+post_visual_pressure_mesh_no_wake0Display.SetScaleArray = [None, '']
+post_visual_pressure_mesh_no_wake0Display.ScaleTransferFunction = 'PiecewiseFunction'
+post_visual_pressure_mesh_no_wake0Display.OpacityArray = [None, '']
+post_visual_pressure_mesh_no_wake0Display.OpacityTransferFunction = 'PiecewiseFunction'
+post_visual_pressure_mesh_no_wake0Display.DataAxesGrid = 'GridAxesRepresentation'
+post_visual_pressure_mesh_no_wake0Display.PolarAxes = 'PolarAxesRepresentation'
+post_visual_pressure_mesh_no_wake0Display.ScalarOpacityUnitDistance = 1.3948507889383783
+post_visual_pressure_mesh_no_wake0Display.OpacityArrayName = ['CELLS', 'Pressure']
 
 # reset view to fit data
 renderView1.ResetCamera(False)
@@ -53,7 +72,7 @@ materialLibrary1 = GetMaterialLibrary()
 renderView1.Update()
 
 # create a new 'Cell Data to Point Data'
-cellDatatoPointData1 = CellDatatoPointData(registrationName='CellDatatoPointData1', Input=post_visual_pressure_mesh_no_wake0001vtu)
+cellDatatoPointData1 = CellDatatoPointData(registrationName='CellDatatoPointData1', Input=post_visual_pressure_mesh_no_wake0)
 cellDatatoPointData1.CellDataArraytoprocess = ['Pressure']
 
 # show data in view
@@ -68,28 +87,28 @@ cellDatatoPointData1Display.SelectTangentArray = 'None'
 cellDatatoPointData1Display.OSPRayScaleArray = 'Pressure'
 cellDatatoPointData1Display.OSPRayScaleFunction = 'PiecewiseFunction'
 cellDatatoPointData1Display.SelectOrientationVectors = 'None'
-cellDatatoPointData1Display.ScaleFactor = 0.4
+cellDatatoPointData1Display.ScaleFactor = 1.6355567932128907
 cellDatatoPointData1Display.SelectScaleArray = 'None'
 cellDatatoPointData1Display.GlyphType = 'Arrow'
 cellDatatoPointData1Display.GlyphTableIndexArray = 'None'
-cellDatatoPointData1Display.GaussianRadius = 0.02
+cellDatatoPointData1Display.GaussianRadius = 0.08177783966064453
 cellDatatoPointData1Display.SetScaleArray = ['POINTS', 'Pressure']
 cellDatatoPointData1Display.ScaleTransferFunction = 'PiecewiseFunction'
 cellDatatoPointData1Display.OpacityArray = ['POINTS', 'Pressure']
 cellDatatoPointData1Display.OpacityTransferFunction = 'PiecewiseFunction'
 cellDatatoPointData1Display.DataAxesGrid = 'GridAxesRepresentation'
 cellDatatoPointData1Display.PolarAxes = 'PolarAxesRepresentation'
-cellDatatoPointData1Display.ScalarOpacityUnitDistance = 0.33927523109548363
+cellDatatoPointData1Display.ScalarOpacityUnitDistance = 1.3948507889383783
 cellDatatoPointData1Display.OpacityArrayName = ['POINTS', 'Pressure']
 
 # init the 'PiecewiseFunction' selected for 'ScaleTransferFunction'
-cellDatatoPointData1Display.ScaleTransferFunction.Points = [76649.546875, 0.0, 0.5, 0.0, 139886.625, 1.0, 0.5, 0.0]
+cellDatatoPointData1Display.ScaleTransferFunction.Points = [59671.1875, 0.0, 0.5, 0.0, 161365.953125, 1.0, 0.5, 0.0]
 
 # init the 'PiecewiseFunction' selected for 'OpacityTransferFunction'
-cellDatatoPointData1Display.OpacityTransferFunction.Points = [76649.546875, 0.0, 0.5, 0.0, 139886.625, 1.0, 0.5, 0.0]
+cellDatatoPointData1Display.OpacityTransferFunction.Points = [59671.1875, 0.0, 0.5, 0.0, 161365.953125, 1.0, 0.5, 0.0]
 
 # hide data in view
-Hide(post_visual_pressure_mesh_no_wake0001vtu, renderView1)
+Hide(post_visual_pressure_mesh_no_wake0, renderView1)
 
 # update the view to ensure updated data information
 renderView1.Update()
@@ -99,7 +118,7 @@ transform1 = Transform(registrationName='Transform1', Input=cellDatatoPointData1
 transform1.Transform = 'Transform'
 
 # Properties modified on transform1.Transform
-transform1.Transform.Rotate = [0.0, 0.0, 1.0]
+transform1.Transform.Rotate = [0.0, 0.0, 0]
 
 # show data in view
 transform1Display = Show(transform1, renderView1, 'UnstructuredGridRepresentation')
@@ -113,25 +132,25 @@ transform1Display.SelectTangentArray = 'None'
 transform1Display.OSPRayScaleArray = 'Pressure'
 transform1Display.OSPRayScaleFunction = 'PiecewiseFunction'
 transform1Display.SelectOrientationVectors = 'None'
-transform1Display.ScaleFactor = 0.40025432109832765
+transform1Display.ScaleFactor = 1.6327854156494142
 transform1Display.SelectScaleArray = 'None'
 transform1Display.GlyphType = 'Arrow'
 transform1Display.GlyphTableIndexArray = 'None'
-transform1Display.GaussianRadius = 0.020012716054916384
+transform1Display.GaussianRadius = 0.0816392707824707
 transform1Display.SetScaleArray = ['POINTS', 'Pressure']
 transform1Display.ScaleTransferFunction = 'PiecewiseFunction'
 transform1Display.OpacityArray = ['POINTS', 'Pressure']
 transform1Display.OpacityTransferFunction = 'PiecewiseFunction'
 transform1Display.DataAxesGrid = 'GridAxesRepresentation'
 transform1Display.PolarAxes = 'PolarAxesRepresentation'
-transform1Display.ScalarOpacityUnitDistance = 0.3394331137240525
+transform1Display.ScalarOpacityUnitDistance = 1.392487299475068
 transform1Display.OpacityArrayName = ['POINTS', 'Pressure']
 
 # init the 'PiecewiseFunction' selected for 'ScaleTransferFunction'
-transform1Display.ScaleTransferFunction.Points = [76649.546875, 0.0, 0.5, 0.0, 139886.625, 1.0, 0.5, 0.0]
+transform1Display.ScaleTransferFunction.Points = [59671.1875, 0.0, 0.5, 0.0, 161365.953125, 1.0, 0.5, 0.0]
 
 # init the 'PiecewiseFunction' selected for 'OpacityTransferFunction'
-transform1Display.OpacityTransferFunction.Points = [76649.546875, 0.0, 0.5, 0.0, 139886.625, 1.0, 0.5, 0.0]
+transform1Display.OpacityTransferFunction.Points = [59671.1875, 0.0, 0.5, 0.0, 161365.953125, 1.0, 0.5, 0.0]
 
 # hide data in view
 Hide(cellDatatoPointData1, renderView1)
@@ -146,14 +165,13 @@ slice1.HyperTreeGridSlicer = 'Plane'
 slice1.SliceOffsetValues = [0.0]
 
 # init the 'Plane' selected for 'SliceType'
-slice1.SliceType.Origin = [0.0002823472023010254, 4.887580871582031e-06, 0.0019178837537765503]
+slice1.SliceType.Origin = [0.0, 0.0, 0.0014122948050498962]
 
 # init the 'Plane' selected for 'HyperTreeGridSlicer'
-slice1.HyperTreeGridSlicer.Origin = [0.0002823472023010254, 4.887580871582031e-06, 0.0019178837537765503]
+slice1.HyperTreeGridSlicer.Origin = [0.0, 0.0, 0.0014122948050498962]
 
 # Properties modified on slice1.SliceType
-slice1.SliceType.Origin = [1.74, 0.0, 0.0]
-slice1.SliceType.Normal = [0.995724698184582, 0.0, 0.09237058744656158]
+slice1.SliceType.Origin = [0.0, 0.0, 0.0]
 
 # show data in view
 slice1Display = Show(slice1, renderView1, 'GeometryRepresentation')
@@ -167,11 +185,11 @@ slice1Display.SelectTangentArray = 'None'
 slice1Display.OSPRayScaleArray = 'Pressure'
 slice1Display.OSPRayScaleFunction = 'PiecewiseFunction'
 slice1Display.SelectOrientationVectors = 'None'
-slice1Display.ScaleFactor = 0.012100918963551522
+slice1Display.ScaleFactor = 0.5008798599243164
 slice1Display.SelectScaleArray = 'None'
 slice1Display.GlyphType = 'Arrow'
 slice1Display.GlyphTableIndexArray = 'None'
-slice1Display.GaussianRadius = 0.0006050459481775761
+slice1Display.GaussianRadius = 0.02504399299621582
 slice1Display.SetScaleArray = ['POINTS', 'Pressure']
 slice1Display.ScaleTransferFunction = 'PiecewiseFunction'
 slice1Display.OpacityArray = ['POINTS', 'Pressure']
@@ -180,10 +198,10 @@ slice1Display.DataAxesGrid = 'GridAxesRepresentation'
 slice1Display.PolarAxes = 'PolarAxesRepresentation'
 
 # init the 'PiecewiseFunction' selected for 'ScaleTransferFunction'
-slice1Display.ScaleTransferFunction.Points = [87233.9296875, 0.0, 0.5, 0.0, 120816.7890625, 1.0, 0.5, 0.0]
+slice1Display.ScaleTransferFunction.Points = [97172.0625, 0.0, 0.5, 0.0, 111350.4375, 1.0, 0.5, 0.0]
 
 # init the 'PiecewiseFunction' selected for 'OpacityTransferFunction'
-slice1Display.OpacityTransferFunction.Points = [87233.9296875, 0.0, 0.5, 0.0, 120816.7890625, 1.0, 0.5, 0.0]
+slice1Display.OpacityTransferFunction.Points = [97172.0625, 0.0, 0.5, 0.0, 111350.4375, 1.0, 0.5, 0.0]
 
 # hide data in view
 Hide(transform1, renderView1)
@@ -192,8 +210,8 @@ Hide(transform1, renderView1)
 renderView1.Update()
 
 # Properties modified on slice1.SliceType
-slice1.SliceType.Normal = [0.995724698184582, 0.0, -0.09237058744656158]
-
+slice1.SliceType.Origin = [radial_pos, 0.0, 0.0]
+slice1.SliceType.Normal = normal_vec
 # update the view to ensure updated data information
 renderView1.Update()
 
@@ -235,27 +253,46 @@ plotOnSortedLines1Display.SeriesMarkerSize = ['Points_Magnitude (1)', '4', 'Poin
 # Properties modified on plotOnSortedLines1Display
 plotOnSortedLines1Display.XArrayName = 'Points_Y'
 
-#================================================================
-# addendum: following script captures some of the application
-# state to faithfully reproduce the visualization during playback
-#================================================================
+ExportView(f'/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/UH_60A_Results/pressure_dist_000deg.csv', view=lineChartView1, RealNumberPrecision=12)
+for step in range(init_step+1, init_step+num_steps+1):
+    current_angle = int((step-init_step)*step_angle)
+    print(step)
+    # Properties modified on animationScene1
+    
+    # export view
+    
+    #================================================================
+    # addendum: following script captures some of the application
+    # state to faithfully reproduce the visualization during playback
+    #================================================================
+    
+    #--------------------------------
+    # saving layout sizes for layouts
+    
+    # layout/tab size in pixels
+    layout1.SetSize(1316, 640)
+    
+    #-----------------------------------
+    # saving camera placements for views
+    
+    # current camera placement for renderView1
+    renderView1.CameraPosition = [-4.711456208092581, -44.101548880359765, 5.437970236104747]
+    renderView1.CameraFocalPoint = [-1.6559086463029038e-20, -8.042984853471247e-20, 0.0014122948050498956]
+    renderView1.CameraViewUp = [-0.19013191027169443, 0.14009851059176925, 0.9717109982018338]
+    renderView1.CameraParallelScale = 11.56518819658881
 
-#--------------------------------
-# saving layout sizes for layouts
-
-# layout/tab size in pixels
-layout1.SetSize(1316, 640)
-
-#-----------------------------------
-# saving camera placements for views
-
-# current camera placement for renderView1
-renderView1.CameraPosition = [-1.5880967522485954, -8.991409423527159, 6.01357283219773]
-renderView1.CameraFocalPoint = [0.00017786026000976552, -4.676603335318938e-19, 0.0019178837537765496]
-renderView1.CameraViewUp = [-0.08213844901002808, 0.5639205178697907, 0.8217340961160698]
-renderView1.CameraParallelScale = 2.8294030640557715
-
-#--------------------------------------------
-# uncomment the following to render all views
-# RenderAllViews()
-# alternatively, if you want to write images, you can use SaveScreenshot(...).
+    animationScene1.GoToNext()
+    # set active source
+    SetActiveSource(transform1)
+    
+    # toggle 3D widget visibility (only when running from the GUI)
+    Show3DWidgets(proxy=transform1.Transform)
+    
+    # Properties modified on transform1.Transform
+    transform1.Transform.Rotate = [0.0, 0.0, -current_angle]
+    
+    # update the view to ensure updated data information
+    renderView1.Update()
+    
+    lineChartView1.Update()
+    ExportView(f'/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/UH_60A_Results/pressure_dist_{current_angle:03d}deg.csv', view=lineChartView1, RealNumberPrecision=12)

@@ -58,7 +58,7 @@ user_defined = {
         "box_length_z" : 3, # Normalized by the radius
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
-        "mean_thrust_0" : 10000, # N
+        "mean_thrust_0" : 6000, # N
         "vibration_index_0" : 10000,
         
         # Geometric parameters
@@ -70,19 +70,22 @@ user_defined = {
         "number_optimal_designs" : 10,
         
         # Optimization parameters
-        "Num_Generations" : 20, 
-        "Pop_Size" : 100,
+        "Num_Generations" : 50, 
+        "Pop_Size" : 250,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.2, # Probability of mutation happen
         
         # Folders to save simulation files
-        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results"),
+        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
-        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", "Solver"),
-        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization",  starting_time+"_optimization_results", "Post"),
-        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization", starting_time+"_optimization_results","Input_files"),
+        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3",starting_time+"_optimization_results", "Solver"),
+        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_OptimizationTrial_ch3tw2sw2airfoil3",  starting_time+"_optimization_results", "Post"),
+        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3", starting_time+"_optimization_results","Input_files"),
         }
 
+# =============================================================================
+# Definition of the bounds
+# =============================================================================
 bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
                      "max" : np.array([0.7, 0.7, 0.7])
                          },
@@ -91,28 +94,28 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
                       "max" : np.array([20*np.pi/180, 20*np.pi/180])
                       },
           
-#          "sweeps" : {"min" : np.array([-0.1, -0.1]),
-#                      "max" : np.array([0.4, 0.4])
-#                      },
-#          
+          "sweeps" : {"min" : np.array([-0.1, -0.1]),
+                      "max" : np.array([0.4, 0.4])
+                      },
+          
 #          "anhedral" : {"min" : np.array([-0.1, -0.1]),
 #                        "max" : np.array([0.4, 0.4])
 #                        },
-#          
-#          "camber" : {"min" : np.array([[0., 0., 0.],
-#                              [0., 0., 0.],
-#                              [0., 0., 0.]]),
-#                      "max" : np.array([[0.5, 0.7, 0.5],
-#                              [0.5, 0.7, 0.5], 
-#                              [0.5, 0.7, 0.5]])
-#                         },
-#          "thickness" : {"min" : np.array([[0.4, 0.05, 0.05],
-#                                  [0.4, 0.05, 0.05],
-#                                  [0.4, 0.05, 0.05]]),
-#                         "max" : np.array([[1, 1, 0.7],
-#                                  [1., 1., 0.7], 
-#                                  [1., 1., 0.7]])
-#                         },
+          
+          "camber" : {"min" : np.array([[0., 0., 0.],
+                              [0., 0., 0.],
+                              [0., 0., 0.]]),
+                      "max" : np.array([[0.5, 0.7, 0.5],
+                              [0.5, 0.7, 0.5], 
+                              [0.5, 0.7, 0.5]])
+                         },
+          "thickness" : {"min" : np.array([[0.4, 0.05, 0.05],
+                                  [0.4, 0.05, 0.05],
+                                  [0.4, 0.05, 0.05]]),
+                         "max" : np.array([[1, 1, 0.7],
+                                  [1., 1., 0.7], 
+                                  [1., 1., 0.7]])
+                         },
 #          "pos_mid_section" : {"min" : np.array(0.1),
 #                               "max" : np.array(0.9),
 #                               },
@@ -121,8 +124,8 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
 baseline_params = {
         "chords" : np.array([0.2, 0.2, 0.2]), 
         "twists" : np.array([0*3.14/180, 0*3.14/180]),
-        "sweeps" : np.array([0., 0.]),
-        "anhedral" : np.array([0., 0.]),
+        "sweeps" : np.array([0., 0., 0.]),
+        "anhedral" : np.array([0., 0., 0.]),
         
         "thickness" :np.array( [[0.41, 0.173541, 0.165304], 
                        [0.41, 0.173541, 0.165304],
@@ -278,7 +281,7 @@ def evaluate_func(individual, ngen):
 
     mesh_params = dict()
     old_index = 0
-        
+    
     for index, name in enumerate(bounds):
         dim = bounds[name]['max'].shape
         length = bounds[name]['max'].size
@@ -311,11 +314,11 @@ def output_func(params, ngen):
 #    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
 #    n_blades = user_defined["n_blades"]
     
-    mesh_params["sweeps"] = np.concatenate(([0], baseline_params["sweeps"]))
+    mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
     mesh_params["anhedral"] = np.concatenate(([0], baseline_params["anhedral"]))
 #    mesh_params["twists"] = np.concatenate(([0], baseline_params["anhedral"]))
-    mesh_params["thickness"] = baseline_params["thickness"]
-    mesh_params["camber"] = baseline_params["camber"]
+#    mesh_params["thickness"] = baseline_params["thickness"]
+#    mesh_params["camber"] = baseline_params["camber"]
 #    harmonic_freq = n_blades*float(user_defined["rot_rate"])/(2*np.pi)
     
     current_time_fmt = dt.datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
@@ -406,8 +409,6 @@ def output_func(params, ngen):
     data = open(file_name, 'r')
     
     data = data.read().splitlines(True)
-    t0 = list(map(tryFloat, data[4].strip().split()))[0]
-    t1 = list(map(tryFloat, data[5].strip().split()))[0]
 
     start_index = user_defined["remove_data_start_index"]
     end_index = user_defined["remove_data_end_index"]
@@ -437,17 +438,15 @@ def output_func(params, ngen):
                     + 1/params["total_radius"]*np.sqrt(
                             n_harmonic_amplitude_mx**2+
                             n_harmonic_amplitude_my**2+
-                            n_harmonic_amplitude_mz**2))
-    vibration_index_normalized = vibration_index/user_defined['vibration_index_0']
+                            n_harmonic_amplitude_mz**2))/ mean_thrust
     mean_thrust_normalized = mean_thrust/user_defined["mean_thrust_0"]
     print(f"Vibration index: {vibration_index}")
-    print(f"Vibration index normalized :{vibration_index_normalized}")
     print(f"Mean thrust: {mean_thrust}")
     print(f"Mean thrust normalized: {mean_thrust_normalized}")
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
         log_file.write(f"Thrust : {mean_thrust} \n")
         log_file.write(f"Vibration index : {vibration_index} \n")
-        log_file.write(f"Vibration index normalized :{vibration_index_normalized}")
+
     with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "a") as output_file:
         output_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
         print("Saving the Thrust and Vibration \n")
@@ -459,7 +458,7 @@ def output_func(params, ngen):
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
-    return vibration_index_normalized, mean_thrust_normalized
+    return vibration_index, mean_thrust_normalized
 
 def random_uniform_airfoils(min_bounds, max_bounds):
     min_bounds_reshaped = np.reshape(min_bounds, (min_bounds.size,))
@@ -502,7 +501,7 @@ def random_uniform_bounded(bounds_min, bounds_max):
 if __name__ == "__main__":
     
     NOBJ = 2
-    P = 33
+    P = 30
     H = factorial(NOBJ + P - 1) / (factorial(P) * factorial(NOBJ - 1))
     MU = user_defined["Pop_Size"]
     NGEN = user_defined["Num_Generations"]
@@ -585,7 +584,7 @@ if __name__ == "__main__":
                 print("------------------------------------------------------------\n")
                 print(f"--------------- ITERATION INDIVIDUAL {iter_counter} - GEN {gen}------------------\n")
                 print("------------------------------------------------------------\n")
-                fitnesses.append(toolbox.evaluate(ind, gen))
+                fitnesses.append(toolbox.evaluate(ind, gen, record))
                 iter_counter += 1
             for ind, fit in zip(invalid_ind, fitnesses):
                 ind.fitness.values = fit
@@ -595,9 +594,9 @@ if __name__ == "__main__":
     
             # Compile statistics about the new population
             record = stats.compile(pop)
-            logbook.record(gen=gen, evals=len(invalid_ind), **record)
+            logbook.record(gen=gen, evals=len(invalid_ind))
         with open(os.path.join(user_defined["results_dir_optimization"],"logbookfile.pkl"), "wb") as logbook_file:
             pickle.dump(logbook, logbook_file)
             
             
-    main(seed = 1)
+    main(seed = 2)

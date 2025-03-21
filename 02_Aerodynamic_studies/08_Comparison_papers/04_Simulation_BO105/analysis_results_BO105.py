@@ -58,8 +58,9 @@ for angle in angles:
     current_filename = os.path.join(folder, std_filename+f"{int(angle):03d}deg.csv")
     with open(current_filename, 'r') as csvfile:
         file = csv.reader(csvfile,delimiter=',')
+        print(file)
         pressure = list([list(map(tryFloat, line)) for line in file])
-        pressure = np.array(pressure[1:])
+#        pressure = np.array(pressure[1:])
 #        d_pressure = [(pressure[index,1]+pressure[index+1,1])/2 - P0 for index in range(len(pressure[:,1])-1)]
 #        d_forces = d_pressure*np.array(areas)
 #        
