@@ -1,0 +1,96 @@
+import os
+import time
+from math import floor
+import numpy as np
+import matplotlib.pyplot as plt
+import keyboard  # Requires 'keyboard' package
+
+# Define the file to monitor
+starting_time = "2025-03-21__17_29_38"
+FILE_PATH = os.path.join("/scratch/ge92sos/Results/03_Optimization",
+                         starting_time+"_optimization_results","vibration_index_thrust.dat")
+pop_size = 250
+
+def tryFloat(text):
+    """Returns either the float(text) or text itself."""
+    try:
+        return float(text)
+    except:
+        return
+def gather_by_generation(results, **kwargs):
+    previous_data = kwargs.get("previous_stats", None)
+#    flag = kwargs.get("flag", None)
+    for gen_num in range(len(previous_data), floor(len(results)/pop_size)):
+        start_index = gen_num*pop_size
+        end_index = (gen_num+1)*pop_size
+        mean = np.mean(results[start_index:end_index, 0])
+        std = np.std(results[start_index:end_index, 0])
+        previous_data.append([mean, std])
+    return np.array(previous_data)
+def read_file():
+    """Read the content of the file."""
+    with open(FILE_PATH, 'r') as file:
+        data = file.read().splitlines(True)
+        results = []
+        for line in data[1:]:
+            results.append(list(map(tryFloat, line.strip().split()))[1:])
+        return np.array(results)
+
+def main():
+    print(f"Monitoring file: {FILE_PATH}")
+    if not os.path.exists(FILE_PATH):
+        print(f"File '{FILE_PATH}' does not exist. Creating it.")
+        os.makedirs(os.path.dirname(FILE_PATH), exist_ok=True)
+        open(FILE_PATH, 'w').close()
+
+    plt.ion()  # Turn on interactive mode
+    fig, ax = plt.subplots()
+    line, = ax.plot([], [], 'b-')
+    ax.set_title('Real-Time Vibration Index Thrust')
+    ax.set_xlabel('Iteration')
+    ax.set_ylabel('Vibration Index')
+    
+    plt.ion()  # Turn on interactive mode
+    fig1, ax1 = plt.subplots()
+#    line1, = ax1.scatter([], [], 'b')
+    ax1.set_title('Generation Mean Vibration Index Thrust')
+    ax1.set_xlabel('Generation')
+    ax1.set_ylabel('Average Vibration Index')
+
+    previous_length = 0
+    stats = []
+#    print("Press 'Esc' to stop the monitoring.")
+
+    while True:
+        current_content = read_file()
+        current_length = len(current_content)
+        
+#        if keyboard.is_pressed('esc'):
+#            print("\nStop button pressed. Exiting the program.")
+#            break
+
+        if current_length != previous_length:
+            print(f"\nUpdate detected! Current iterations: {current_length}")
+            iter_num = np.arange((current_length-99), current_length + 1, 1)
+            
+            line.set_data(iter_num, current_content[(current_length-100):, 0])
+            ax.relim()
+            ax.autoscale_view()
+            
+            plt.draw()
+            plt.pause(1)
+            previous_length = current_length
+            
+            if current_length%pop_size == 0 or len(stats) == 0:
+                stats = gather_by_generation(current_content, previous_stats = stats)
+                gen_num = np.arange(1, floor(len(current_content)/pop_size)+1, 1)
+                ax1.errorbar(gen_num, stats[:,0], yerr= stats[:,1], fmt='o', ecolor='r', capsize=5)
+                
+                plt.draw()
+                plt.pause(1)
+        else:
+            print("\nNo changes detected.")
+            time.sleep(30)
+
+if __name__ == "__main__":
+    main()

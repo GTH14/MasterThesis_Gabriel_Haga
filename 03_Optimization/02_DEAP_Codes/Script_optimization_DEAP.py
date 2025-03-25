@@ -59,7 +59,7 @@ user_defined = {
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
         "mean_thrust_0" : 6000, # N
-        "vibration_index_0" : 10000,
+        "vibration_index_0" : 8000,
         
         # Geometric parameters
         "total_radius" : 2.1,
@@ -73,7 +73,7 @@ user_defined = {
         "Num_Generations" : 50, 
         "Pop_Size" : 250,
         "Crossover_Prob" : 1, # Probability of crossover happen
-        "Mutation_Prob" : 0.2, # Probability of mutation happen
+        "Mutation_Prob" : 0.3, # Probability of mutation happen
         
         # Folders to save simulation files
         "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3",starting_time+"_optimization_results"),
@@ -438,7 +438,8 @@ def output_func(params, ngen):
                     + 1/params["total_radius"]*np.sqrt(
                             n_harmonic_amplitude_mx**2+
                             n_harmonic_amplitude_my**2+
-                            n_harmonic_amplitude_mz**2))/ mean_thrust
+                            n_harmonic_amplitude_mz**2))
+    vibration_index_normalized = vibration_index/user_defined["vibration_index_0"]
     mean_thrust_normalized = mean_thrust/user_defined["mean_thrust_0"]
     print(f"Vibration index: {vibration_index}")
     print(f"Mean thrust: {mean_thrust}")
@@ -458,7 +459,7 @@ def output_func(params, ngen):
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
-    return vibration_index, mean_thrust_normalized
+    return vibration_index_normalized, mean_thrust_normalized
 
 def random_uniform_airfoils(min_bounds, max_bounds):
     min_bounds_reshaped = np.reshape(min_bounds, (min_bounds.size,))
@@ -532,7 +533,7 @@ if __name__ == "__main__":
     
     toolbox.register("evaluate", evaluate_func)
     toolbox.register("mate", tools.cxUniform, indpb = CXPB)
-    toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 10.0, indpb = 0.5)
+    toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 5.0, indpb = 0.4)
     toolbox.register("select", tools.selNSGA3, ref_points=ref_points)
     with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "w") as output_file:
         output_file.write(f"Datetime Vibration_index Thrust \n")
@@ -584,7 +585,7 @@ if __name__ == "__main__":
                 print("------------------------------------------------------------\n")
                 print(f"--------------- ITERATION INDIVIDUAL {iter_counter} - GEN {gen}------------------\n")
                 print("------------------------------------------------------------\n")
-                fitnesses.append(toolbox.evaluate(ind, gen, record))
+                fitnesses.append(toolbox.evaluate(ind, gen))
                 iter_counter += 1
             for ind, fit in zip(invalid_ind, fitnesses):
                 ind.fitness.values = fit

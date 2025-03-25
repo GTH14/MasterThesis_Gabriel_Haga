@@ -65,9 +65,9 @@ user_defined = {
         "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization", starting_time+"_optimization_results","Input_files"),
         }
 
-bounds = {"chords" : [0.05, 0.6],
+bounds = {"chords" : [0.05, 0.7],
           "twists" : [-5*np.pi/180, 20*np.pi/180],
-          "sweeps" : [-0.1, 0.3],
+          "sweeps" : [-0.1, 0.4],
           "anhedral" : [0, 0.5],
           "camber" : {"min" : np.array([[0., 0., 0.],
                               [0., 0., 0.],
@@ -265,11 +265,9 @@ def calculate_outputs(params):
     mesh_params["offset_radial"] = user_defined["offset_radial"]
     mesh_params["radial_section_pos"] = [0, mesh_params["pos_mid_section"][0], 1]
 #    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
-#    n_blades = user_defined["n_blades"]
     
     mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
     mesh_params["anhedral"] = np.concatenate(([0], mesh_params["anhedral"]))
-#    harmonic_freq = n_blades*float(user_defined["rot_rate"])/(2*np.pi)
     
     current_time_fmt = dt.datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
     current_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")
@@ -396,7 +394,7 @@ def calculate_outputs(params):
                             n_harmonic_amplitude_mx**2+
                             n_harmonic_amplitude_my**2+
                             n_harmonic_amplitude_mz**2))
-    vibration_index_normalized = vibration_index/user_defined['vibration_index_0']
+    vibration_index_normalized = vibration_index/mean_thrust
     print(f"Vibration index: {vibration_index}")
     print(f"Vibration index normalized :{vibration_index_normalized}")
     print(f"Mean thrust: {mean_thrust}")
@@ -430,8 +428,8 @@ class Blade(om.ExplicitComponent):
         self.add_output("Vibration_index", val = user_defined["vibration_index_0"])
         self.add_output("Thrust", val = user_defined["mean_thrust_0"])
     def setup_partials(self):
-        self.declare_partials(of='*', wrt="chords", method='fd', step = 0.001)
-        self.declare_partials(of='*', wrt="twists", method='fd', step = 0.0005)
+        self.declare_partials(of='*', wrt="*", method='fd', step = 0.0001)
+#        self.declare_partials(of='*', wrt="twists", method='fd', step = 0.0005)
 #        for name, bound in bounds.items():
 #            if name == "camber" or name == "thickness":
 #                param_step = (max(bound["max"][1]) - min(bound["min"][0]))/10
@@ -443,9 +441,6 @@ class Blade(om.ExplicitComponent):
         
         params_mesh = dict()
         for name in baseline_params:
-#            if name == "chords":
-#                params_mesh[name] = np.array([inputs["root_chord"][0], 0.2, 0.15])
-#                continue
             params_mesh[name] = inputs[name]
 #        params_mesh["pos_mid_section"] = inputs["pos_mid_section"]
 
@@ -460,43 +455,40 @@ if __name__ == "__main__":
     model = prob.model
     model.add_subsystem('blade_opt', Blade())
 #    bits = dict()
-#    for index, name in enumerate(baseline_params):
-#        bits[name] = 32.
-#        if name == "camber" or name == "thickness":
-#            model.add_design_var("blade_opt."+name, lower = bounds[name]["min"], 
-#                             upper = bounds[name]["max"])
-#            continue
-#        model.add_design_var("blade_opt."+name, lower = bounds[name][0], 
-#                             upper = bounds[name][1])
-    model.add_design_var("blade_opt.chords", lower = 0.05,
-                             upper = 1)
-    model.add_design_var("blade_opt.twists", lower = bounds["twists"][0],
-                             upper = bounds["twists"][1])
+    for index, name in enumerate(baseline_params):
+        if name == "camber" or name == "thickness":
+            model.add_design_var("blade_opt."+name, lower = bounds[name]["min"], 
+                             upper = bounds[name]["max"])
+            continue
+        elif name == "anhedral" or name == "pos_mid_section":
+            continue
+        model.add_design_var("blade_opt."+name, lower = bounds[name][0], 
+                             upper = bounds[name][1])
+#    model.add_design_var("blade_opt.chords", lower = 0.05,
+#                             upper = 1)
+#    model.add_design_var("blade_opt.twists", lower = bounds["twists"][0],
+#                             upper = bounds["twists"][1])
 #    prob.driver = om.ScipyOptimizeDriver()
     prob.driver = om.DifferentialEvolutionDriver()
 #    prob.driver.options["optimizer"] = "SLSQP"
 #    prob.driver.options["tol"] = 1e-3
 #    prob.driver.options['maxiter'] = 200
 #    prob.driver = om.SimpleGADriver()
-    prob.driver.options['pop_size'] = 120
-    prob.driver.options['max_gen'] = 20
-    prob.driver.options["Pc"] = 0.5
+    prob.driver.options['pop_size'] = 250
+    prob.driver.options['max_gen'] = 50
+    prob.driver.options["Pc"] = 0.9
+    prob.driver.options["F"] = 0.8
 #    prob.driver.options["Pm"] = 0.05
 #    prob.driver.options["run_parallel"] = True
-#    prob.driver.options["bits"] = {"root_chord":32}
     prob.driver.options['penalty_parameter'] = 3.
     prob.driver.options['penalty_exponent'] = 1.
-#    prob.model.add_objective('blade_opt.Thrust', scaler = -1)
     prob.model.add_objective('blade_opt.Vibration_index', scaler = 1)
     prob.model.add_constraint('blade_opt.Thrust', lower = 1.)
-#    prob.driver.options["compute_pareto"] = True
     prob.setup()  
 #      
     with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "w") as output_file:
         output_file.write("Datetime Vibration_Index  Mean_Thrust \n")
     for name, initial_value in baseline_params.items():
-#        if name == "chords":
-#            continue
-        prob.set_val("blade_opt." + name, initial_value)
-#    prob.set_val("blade_opt.root_chord", 0.3)
+        if name == "anhedral" or name == "pos_mid_sectuion":
+            prob.set_val("blade_opt." + name, initial_value)
     prob.run_driver()
