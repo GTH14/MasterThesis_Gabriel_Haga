@@ -1,13 +1,12 @@
 import os
 import time
-from math import floor
+from math import floor, ceil
 import numpy as np
 import matplotlib.pyplot as plt
-import keyboard  # Requires 'keyboard' package
-
+import signal
 # Define the file to monitor
-starting_time = "2025-03-21__17_29_38"
-FILE_PATH = os.path.join("/scratch/ge92sos/Results/03_Optimization",
+starting_time = "2025-03-21__17_56_42"
+FILE_PATH = os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3/",
                          starting_time+"_optimization_results","vibration_index_thrust.dat")
 pop_size = 250
 
@@ -27,6 +26,25 @@ def gather_by_generation(results, **kwargs):
         std = np.std(results[start_index:end_index, 0])
         previous_data.append([mean, std])
     return np.array(previous_data)
+
+def pareto_front_calculate(results, passed, pareto_fronts):
+    if not(passed):
+        for gen_num in range(ceil(len(results)/pop_size)):
+            start_index = gen_num*pop_size
+            end_index = (gen_num+1)*pop_size
+            pareto_front = np.sort(results[start_index:end_index], axis = 0)
+            pareto_fronts.append(pareto_front)
+            passed = True
+    else:
+        gen_num = ceil(len(results)/pop_size)
+        start_index = gen_num*pop_size
+        end_index = len(results)
+        pareto_front = np.sort(results[start_index:end_index], axis = 0)
+        pareto_fronts.pop()
+        pareto_fronts.append(pareto_front)
+        
+    return pareto_fronts
+        
 def read_file():
     """Read the content of the file."""
     with open(FILE_PATH, 'r') as file:
@@ -35,7 +53,11 @@ def read_file():
         for line in data[1:]:
             results.append(list(map(tryFloat, line.strip().split()))[1:])
         return np.array(results)
-
+def signal_handler(sig, frame):
+    global run
+    print("\nStop signal received. Exiting the program.")
+#    exit(0)
+    run = False
 def main():
     print(f"Monitoring file: {FILE_PATH}")
     if not os.path.exists(FILE_PATH):
@@ -45,49 +67,38 @@ def main():
 
     plt.ion()  # Turn on interactive mode
     fig, ax = plt.subplots()
-    line, = ax.plot([], [], 'b-')
-    ax.set_title('Real-Time Vibration Index Thrust')
-    ax.set_xlabel('Iteration')
-    ax.set_ylabel('Vibration Index')
+#    line, = ax.plot([], [], 'b-')
+    fig.gca().invert_yaxis()
+    ax.set_title('Real-Time Pareto Front')
+    ax.set_xlabel('Thrust')
+    ax.set_ylabel('-Vibration Index')
     
-    plt.ion()  # Turn on interactive mode
-    fig1, ax1 = plt.subplots()
-#    line1, = ax1.scatter([], [], 'b')
-    ax1.set_title('Generation Mean Vibration Index Thrust')
-    ax1.set_xlabel('Generation')
-    ax1.set_ylabel('Average Vibration Index')
-
     previous_length = 0
-    stats = []
-#    print("Press 'Esc' to stop the monitoring.")
+    print("Press Ctrl+c to stop the monitoring.")
 
-    while True:
+    signal.signal(signal.SIGINT, signal_handler)
+    
+    pareto_fronts = []
+    passed = False
+    while run:
         current_content = read_file()
         current_length = len(current_content)
-        
 #        if keyboard.is_pressed('esc'):
 #            print("\nStop button pressed. Exiting the program.")
 #            break
 
         if current_length != previous_length:
             print(f"\nUpdate detected! Current iterations: {current_length}")
-            iter_num = np.arange((current_length-99), current_length + 1, 1)
-            
-            line.set_data(iter_num, current_content[(current_length-100):, 0])
+            pareto_fronts = pareto_front_calculate(current_content, passed, pareto_fronts)
+            for gen_num in range(ceil(len(current_content)/pop_size)):
+                ax.plot(pareto_fronts[gen_num][:,1], pareto_fronts[gen_num][:,0],'o-', label = f"Generation {gen_num}")
             ax.relim()
             ax.autoscale_view()
-            
+            ax.legend()
             plt.draw()
             plt.pause(1)
             previous_length = current_length
             
-            if current_length%pop_size == 0 or len(stats) == 0:
-                stats = gather_by_generation(current_content, previous_stats = stats)
-                gen_num = np.arange(1, floor(len(current_content)/pop_size)+1, 1)
-                ax1.errorbar(gen_num, stats[:,0], yerr= stats[:,1], fmt='o', ecolor='r', capsize=5)
-                
-                plt.draw()
-                plt.pause(1)
         else:
             print("\nNo changes detected.")
             time.sleep(30)

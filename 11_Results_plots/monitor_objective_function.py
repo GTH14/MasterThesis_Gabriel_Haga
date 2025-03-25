@@ -3,14 +3,14 @@ import time
 from math import floor
 import numpy as np
 import matplotlib.pyplot as plt
-import keyboard  # Requires 'keyboard' package
-
+import signal
 # Define the file to monitor
 starting_time = "2025-03-21__17_29_38"
 FILE_PATH = os.path.join("/scratch/ge92sos/Results/03_Optimization",
                          starting_time+"_optimization_results","vibration_index_thrust.dat")
 pop_size = 250
 
+run = True
 def tryFloat(text):
     """Returns either the float(text) or text itself."""
     try:
@@ -35,6 +35,11 @@ def read_file():
         for line in data[1:]:
             results.append(list(map(tryFloat, line.strip().split()))[1:])
         return np.array(results)
+def signal_handler(sig, frame):
+    global run
+    print("\nStop signal received. Exiting the program.")
+#    exit(0)
+    run = False
 
 def main():
     print(f"Monitoring file: {FILE_PATH}")
@@ -59,21 +64,18 @@ def main():
 
     previous_length = 0
     stats = []
-#    print("Press 'Esc' to stop the monitoring.")
+    print("Press Ctrl+c to stop the monitoring.")
 
-    while True:
+    signal.signal(signal.SIGINT, signal_handler)
+    while run:
         current_content = read_file()
         current_length = len(current_content)
         
-#        if keyboard.is_pressed('esc'):
-#            print("\nStop button pressed. Exiting the program.")
-#            break
-
         if current_length != previous_length:
             print(f"\nUpdate detected! Current iterations: {current_length}")
-            iter_num = np.arange((current_length-99), current_length + 1, 1)
+            iter_num = np.arange((current_length-249), current_length + 1, 1)
             
-            line.set_data(iter_num, current_content[(current_length-100):, 0])
+            line.set_data(iter_num, current_content[(current_length-250):, 0])
             ax.relim()
             ax.autoscale_view()
             
@@ -90,7 +92,7 @@ def main():
                 plt.pause(1)
         else:
             print("\nNo changes detected.")
-            time.sleep(30)
+            time.sleep(5)
 
 if __name__ == "__main__":
     main()
