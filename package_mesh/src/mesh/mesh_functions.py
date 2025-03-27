@@ -4,6 +4,7 @@ from scipy.spatial.transform import Rotation as R
 from matplotlib import pyplot as plt
 from mpl_toolkits.mplot3d import axes3d
 from scipy.interpolate import interpn
+from geomdl import BSpline
 
 def rotate_function(mesh_unrotated, angle_dist, type_rotation, number_points_per_section,
                     *quarter_pos):
@@ -127,6 +128,18 @@ def cst_spanwise_dist(weights, span_dist, N1, N2):
     
     return zeta
 
+def cubic_b_spline_spanwise_dist(control_points, span_dist):
+# =============================================================================
+# 
+# =============================================================================
+    b0 = control_points[0]
+    b1 = control_points[1]
+    b2 = control_points[2]
+    b3 = control_points[3]
+    C = lambda t: 1/6*((-b0 + 3*b1 - 3*b2 + b3)*t**3 + (3*b0 -6*b1 + 3*b2)*t**2
+                       +(-3*b0 + 3*b1)*t +  (b0 + 4*b1 +b2)*np.ones(t.shape))
+    curve = C(span_dist)
+    return curve
 def class_shape(w, x, N1, N2, dz):
 # =============================================================================
 # 
@@ -737,46 +750,75 @@ def mesh_files_airfoil_coeffs(params, name_file, save_folder):
     return mesh_res, mesh_res_grid_format, connectivty_matrix
 
 if __name__ == "__main__":
-    weights_camber = np.array([0.1, 0.2, 0.5, 0.2, 0.1])
-    weights_thickness = np.array([0.5, 0.2, 0.1])
-    
-    num_chord = 300
-    
-    camber_line, thickness, chord_dist = cst_thick_camber(weights_thickness,weights_camber, num_chord)
-    
-    theta = np.arctan(np.diff(camber_line)/np.diff(chord_dist))
-    
-    chord_upper = chord_dist[1:] - np.multiply(thickness[1:]/2, np.sin(theta))
-    surf_upper = camber_line[1:] + np.multiply(thickness[1:]/2, np.cos(theta))
-    
-    chord_lower = chord_dist[1:] + np.multiply(thickness[1:]/2, np.sin(theta))
-    surf_lower = camber_line[1:] - np.multiply(thickness[1:]/2, np.cos(theta))
-    
-    chord_lower = np.concatenate(([0], chord_lower))
-    chord_upper = np.concatenate(([0], chord_upper))
-    
-    surf_lower = np.concatenate(([0], surf_lower))
-    surf_upper = np.concatenate(([0], surf_upper))
-    
-    surf_upper_mod = camber_line + thickness/2
-    surf_lower_mod = camber_line - thickness/2
-    
-    radius = weights_thickness[0]**2/8
-    x_radius = radius*np.cos(theta[0])-radius*np.cos(np.linspace(0,2*np.pi, 300))
-    y_radius = radius*np.sin(np.linspace(0,2*np.pi, 300))+radius*np.sin(theta[0])
-    plt.figure(1)
-#    ax = plt.Axes(1)
-    plt.plot(chord_upper, surf_upper)
-    plt.plot(chord_lower, surf_lower)
-    
-    plt.plot(chord_dist, surf_lower_mod)
-    plt.plot(chord_dist, surf_upper_mod)
-    plt.plot(chord_dist, camber_line)
-    plt.axis('equal')
+#    weights_camber = np.array([0.1, 0.2, 0.5, 0.2, 0.1])
+#    weights_thickness = np.array([0.5, 0.2, 0.1])
+#    
+#    num_chord = 300
+#    
+#    camber_line, thickness, chord_dist = cst_thick_camber(weights_thickness,weights_camber, num_chord)
+#    
+#    theta = np.arctan(np.diff(camber_line)/np.diff(chord_dist))
+#    
+#    chord_upper = chord_dist[1:] - np.multiply(thickness[1:]/2, np.sin(theta))
+#    surf_upper = camber_line[1:] + np.multiply(thickness[1:]/2, np.cos(theta))
+#    
+#    chord_lower = chord_dist[1:] + np.multiply(thickness[1:]/2, np.sin(theta))
+#    surf_lower = camber_line[1:] - np.multiply(thickness[1:]/2, np.cos(theta))
+#    
+#    chord_lower = np.concatenate(([0], chord_lower))
+#    chord_upper = np.concatenate(([0], chord_upper))
+#    
+#    surf_lower = np.concatenate(([0], surf_lower))
+#    surf_upper = np.concatenate(([0], surf_upper))
+#    
+#    surf_upper_mod = camber_line + thickness/2
+#    surf_lower_mod = camber_line - thickness/2
+#    
+#    radius = weights_thickness[0]**2/8
+#    x_radius = radius*np.cos(theta[0])-radius*np.cos(np.linspace(0,2*np.pi, 300))
+#    y_radius = radius*np.sin(np.linspace(0,2*np.pi, 300))+radius*np.sin(theta[0])
+#    plt.figure(1)
+##    ax = plt.Axes(1)
+#    plt.plot(chord_upper, surf_upper)
+#    plt.plot(chord_lower, surf_lower)
+#    
+#    plt.plot(chord_dist, surf_lower_mod)
+#    plt.plot(chord_dist, surf_upper_mod)
+#    plt.plot(chord_dist, camber_line)
+#    plt.axis('equal')
 #    for index in range(len(chord_upper)):
 #        plt.plot([chord_lower[index], chord_upper[index]], [surf_lower[index], surf_upper[index]], color='r')
 #    plt.plot(chord_dist, thickness)
-    plt.plot(x_radius, y_radius)
+#    plt.plot(x_radius, y_radius)
+
 #    plt.figure(2)
 #    plt.plot(chord_dist[:-1], theta*180/np.pi)
 #    plt.show()
+#    zeta = np.linspace(0, np.pi/2, 300)
+#    span_dist = np.sin(zeta)
+#    control_points = np.array([0.2, 0.3, 0.2, 0.3   ])
+#    curve = cst_spanwise_dist(control_points, span_dist, 0, 0)
+#    plt.figure(1)
+#    plt.plot(span_dist, curve)
+#    plt.show()
+    # Create a 3-dimensional B-spline Curve
+    # Create a 3-dimensional B-spline Curve
+    curve = BSpline.Curve()
+    
+    # Set degree
+    curve.degree = 3
+    
+    # Set control points
+    curve.ctrlpts = [[10, 5, 10], [0, 20, -30], [40, 10, 25], [-10, 5, 0]]
+    
+    # Set knot vector
+    curve.knotvector = [0, 0, 0, 0, 1, 1, 1, 1]
+    
+    # Set evaluation delta (controls the number of curve points)
+    curve.delta = 0.05
+    
+    # Get curve points (the curve will be automatically evaluated)
+    curve_points = np.array(curve.evalpts)
+    ax = plt.figure().add_subplot(projection='3d')
+    ax.plot(curve_points[:,0], curve_points[:, 1], curve_points[:, 2])
+    

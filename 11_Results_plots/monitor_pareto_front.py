@@ -4,12 +4,18 @@ from math import floor, ceil
 import numpy as np
 import matplotlib.pyplot as plt
 import signal
-# Define the file to monitor
-starting_time = "2025-03-21__17_56_42"
-FILE_PATH = os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3/",
-                         starting_time+"_optimization_results","vibration_index_thrust.dat")
-pop_size = 250
+import argparse
 
+# Define argument parser
+parser = argparse.ArgumentParser(description='Monitor and plot data from a file.')
+parser.add_argument('file_path', type=str, help='Path to the file to monitor')
+args = parser.parse_args()
+FILE_PATH = args.file_path
+#starting_time = "2025-03-21__17_56_42"
+#FILE_PATH = os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3/",
+#                         starting_time+"_optimization_results","vibration_index_thrust.dat")
+pop_size = 250
+run = True
 def tryFloat(text):
     """Returns either the float(text) or text itself."""
     try:
@@ -101,7 +107,7 @@ def main():
             
         else:
             print("\nNo changes detected.")
-            time.sleep(30)
+            time.sleep(5)
 
 if __name__ == "__main__":
     main()

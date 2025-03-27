@@ -17,10 +17,13 @@ from scipy.fft import fft, fftfreq
 from scipy.spatial.transform import Rotation as R
 from math import factorial
 
-from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
+from optimization_propeller_blade import mesh_functions as mf
+from optimization_propeller_blade import interface as interf
+#from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
-from auxiliary_functions import verify_te
-from mesh_main import mesh_files
+#from auxiliary_functions import verify_te
+#from mesh_main import mesh_files
+
 #run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga'
 #current_dir = os.getcwd()
 #if current_dir != run_dir:
@@ -76,11 +79,11 @@ user_defined = {
         "Mutation_Prob" : 0.3, # Probability of mutation happen
         
         # Folders to save simulation files
-        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3",starting_time+"_optimization_results"),
+        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
-        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3",starting_time+"_optimization_results", "Solver"),
-        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_OptimizationTrial_ch3tw2sw2airfoil3",  starting_time+"_optimization_results", "Post"),
-        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch3tw2sw2airfoil3", starting_time+"_optimization_results","Input_files"),
+        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3",starting_time+"_optimization_results", "Solver"),
+        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3",  starting_time+"_optimization_results", "Post"),
+        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3", starting_time+"_optimization_results","Input_files"),
         }
 
 # =============================================================================
@@ -176,7 +179,13 @@ def update_user_defined():
     user_defined["rot_axis"] = rot_axis
     user_defined["particles_box_min"] = "(/"+str(box_min)[1:-1]+"/)"
     user_defined["particles_box_max"] = "(/"+str(box_max)[1:-1]+"/)"
-
+    
+    rho = float(user_defined["rho_inf"])
+    radius = user_defined["total_radius"]+user_defined["offset_radial"]
+    rot_rate = user_defined["rot_rate"]
+    
+    user_defined["power_coeff_denominator"] = (rho*np.pi*radius**5*rot_rate**3)
+    user_defined["thrust_coeff_denominator"] = (rho*np.pi*radius**4*rot_rate**2)
 update_user_defined()
 # =============================================================================
 # Organizational step: create folders, modify the dictionaries according to 
@@ -270,7 +279,9 @@ def sort_file_by_results(filename, save_filename):
     # Write back to file
     with open(save_filename, 'w') as file:
         file.write('\n'.join([f"{dt} {res} {thrust}" for dt, res, thrust in lines]) + '\n') 
-        
+    
+def estimate_skin_friction_drag():
+    pass
 def evaluate_func(individual, ngen):
 # =============================================================================
 #     Evaluate function: reshape the individual attributes to define the mesh 
@@ -344,30 +355,29 @@ def output_func(params, ngen):
 # =============================================================================
 #      Simulation part    
 # =============================================================================
-    x ,mesh_grid, z = mesh_files(mesh_params, dict_geo["Mesh information"]["mesh_file"],
+    x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"],
                                             input_folder)
     
     dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
     dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
     dict_post["Data name information"]["basename"] = post_folder+"/post"
 
-    modify_reference("reference", dict_reference, input_folder)
-    write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
-    write_file_inputs("pre", dict_pre, input_folder)
-    write_file_inputs("solver", dict_solver, input_folder)
-    write_file_inputs("post", dict_post, input_folder)
+    interf.modify_reference("reference", dict_reference, input_folder)
+    interf.write_geom_file(dict_pre["File names definition"]["geo_file"], dict_geo, input_folder)
+    interf.write_file_inputs("pre", dict_pre, input_folder)
+    interf.write_file_inputs("solver", dict_solver, input_folder)
+    interf.write_file_inputs("post", dict_post, input_folder)
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
         print("Writing the log_file with the parameters")
         log_file.write(f"\n Simulation ran in {current_time_fmt} \n")
         log_file.write("The design variables this simulation are: \n ")
+        log_file.write(f"radial pos sections: {params['radial_section_pos']}\n")
         log_file.write(f"chord dist: {params['chords']}\n")
         log_file.write(f"twist dist: {params['twists']}\n")
         log_file.write(f"anhedral dist: {params['anhedral']}\n")
         log_file.write(f"sweeps dist: {params['sweeps']}\n")
-        log_file.write(f"total radius: {params['total_radius']}\n")
         log_file.write(f"camber airfoil: {params['camber']}\n")
         log_file.write(f"thickness airfoil: {params['thickness']}\n")
-        log_file.write(f"radial pos sections: {params['radial_section_pos']}\n")
     cur_dir = os.getcwd()
     if cur_dir != input_folder:
         os.chdir(input_folder)
@@ -412,54 +422,72 @@ def output_func(params, ngen):
 
     start_index = user_defined["remove_data_start_index"]
     end_index = user_defined["remove_data_end_index"]
-
+    
+    rot_rate = user_defined["rot_rate"]
+    
     loads = np.zeros((len(data[start_index:-end_index]), 6))
     thrust = np.zeros((len(data[start_index:-end_index]),1))
+    torque = np.zeros((len(data[start_index:-end_index]),1))
+    inclination_angle = np.pi/180*user_defined["inclination"]
     for index, line in enumerate(data[start_index:-end_index]):
         line_float = list(map(tryFloat, line.strip().split()))
         loads[index, :] = line_float[1:7]
-        thrust = np.sqrt(loads[index, 1]**2+loads[index, 2]**2)
+        thrust[index] = loads[index, 0]*np.sin(inclination_angle) + loads[index, 2]*np.cos(inclination_angle)
+        torque[index] = loads[index, 3]*np.sin(inclination_angle) + loads[index, 5]*np.cos(inclination_angle)
     
     mean_thrust = np.mean(thrust)
-    n_harmonic_amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
-    n_harmonic_amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
-    n_harmonic_amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
-    n_harmonic_amplitude_mx = np.max(loads[:,3])-np.min(loads[:,3])
-    n_harmonic_amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
-    n_harmonic_amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
-    if np.isnan(mean_thrust):
+    
+    power = rot_rate*torque
+    
+    mean_power = np.mean(power)
+    
+    power_coeff = mean_power/user_defined["power_coeff_denominator"]
+    
+    thrust_coeff = mean_thrust/user_defined["thrust_coeff_denominator"]
+    
+    amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
+    amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
+    amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
+    amplitude_mx = np.max(loads[:,3])-np.min(loads[:,3])
+    amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
+    amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
+    
+    mean_fx = np.mean(loads[:,0])
+    mean_fy = np.mean(loads[:,1])
+    mean_fz = np.mean(loads[:,2])
+    mean_mx = np.mean(loads[:,3])
+    mean_my = np.mean(loads[:,4])
+    mean_mz = np.mean(loads[:,5])
+    
+    rms_forces = np.sqrt(mean_fx**2+mean_fy**2+mean_fz**2)
+    rms_moments = np.sqrt(mean_mx**2+mean_my**2+mean_mz**2)
+    if np.isnan(mean_power):
         print("Something is wrong with the simulation")
         
         return None, None
 #    
-    vibration_index = (np.sqrt(n_harmonic_amplitude_fx**2+
-                               n_harmonic_amplitude_fy**2+
-                               n_harmonic_amplitude_fz**2)
-                    + 1/params["total_radius"]*np.sqrt(
-                            n_harmonic_amplitude_mx**2+
-                            n_harmonic_amplitude_my**2+
-                            n_harmonic_amplitude_mz**2))
-    vibration_index_normalized = vibration_index/user_defined["vibration_index_0"]
-    mean_thrust_normalized = mean_thrust/user_defined["mean_thrust_0"]
+    vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
+                               (amplitude_fz)**2)/rms_forces
+                    + 1/params["total_radius"]*np.sqrt((amplitude_mx)**2 +
+                            (amplitude_my)**2 + (amplitude_mz)**2)/rms_moments)
+    
     print(f"Vibration index: {vibration_index}")
-    print(f"Mean thrust: {mean_thrust}")
-    print(f"Mean thrust normalized: {mean_thrust_normalized}")
+    print(f"Thrust coefficient: {thrust_coeff}")
+    print(f"Power coefficient: {power_coeff}")
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
-        log_file.write(f"Thrust : {mean_thrust} \n")
         log_file.write(f"Vibration index : {vibration_index} \n")
+        log_file.write(f"Power coefficient: {power_coeff}")
+        log_file.write(f"Thrust coefficient: {thrust_coeff} \n")
 
-    with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "a") as output_file:
-        output_file.write(f"{current_time} {vibration_index} {mean_thrust} \n")
-        print("Saving the Thrust and Vibration \n")
-    sort_file_by_results(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", 
-                         user_defined["results_dir_optimization"]+"/"+"best_design.dat")
+    with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "a") as output_file:
+        output_file.write(f"{current_time} {vibration_index} {power_coeff} \n")
+        print("Saving the Vibration Index, Power Coeff and Thrust Coeff\n")
             
-        
     np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
-    return vibration_index_normalized, mean_thrust_normalized
+    return vibration_index, power_coeff
 
 def random_uniform_airfoils(min_bounds, max_bounds):
     min_bounds_reshaped = np.reshape(min_bounds, (min_bounds.size,))
@@ -510,7 +538,7 @@ if __name__ == "__main__":
     MUTPB = user_defined["Mutation_Prob"]
     
     ref_points = tools.uniform_reference_points(NOBJ, P)
-    creator.create("FitnessMulti", base.Fitness, weights=(-1.0, 0.2))
+    creator.create("FitnessMulti", base.Fitness, weights=(-1.0, -0.1))
     creator.create("Individual", list, fitness=creator.FitnessMulti)
     
     bounds_min, bounds_max = bounds_tolist(bounds)
@@ -535,8 +563,8 @@ if __name__ == "__main__":
     toolbox.register("mate", tools.cxUniform, indpb = CXPB)
     toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 5.0, indpb = 0.4)
     toolbox.register("select", tools.selNSGA3, ref_points=ref_points)
-    with open(user_defined["results_dir_optimization"]+"/"+"vibration_index_thrust.dat", "w") as output_file:
-        output_file.write(f"Datetime Vibration_index Thrust \n")
+    with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "w") as output_file:
+        output_file.write(f"Datetime Vibration_index Power_coeff Thrust_coeff\n")
         print("Creating the Thrust and Vibration file \n")
     def main(seed=None):
         random.seed(seed)
@@ -600,4 +628,4 @@ if __name__ == "__main__":
             pickle.dump(logbook, logbook_file)
             
             
-    main(seed = 2)
+    main(seed = 3)
