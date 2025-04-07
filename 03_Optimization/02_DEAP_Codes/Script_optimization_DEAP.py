@@ -18,7 +18,7 @@ from scipy.spatial.transform import Rotation as R
 from math import factorial
 
 from optimization_propeller_blade import mesh_functions as mf
-from optimization_propeller_blade import interface as interf
+from optimization_propeller_blade import interface_functions as interf
 #from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
 #from auxiliary_functions import verify_te
@@ -68,12 +68,12 @@ user_defined = {
         "total_radius" : 2.1,
         "offset_radial" : 0.2,
         "number_points_chord" : 20,
-        "number_points_radial" : 10,
+        "number_points_radial" : 13,
         "radial_section_pos" : [0, 0.5, 1],
         "number_optimal_designs" : 10,
         
         # Optimization parameters
-        "Num_Generations" : 50, 
+        "Num_Generations" : 20, 
         "Pop_Size" : 250,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.3, # Probability of mutation happen
@@ -298,9 +298,11 @@ def evaluate_func(individual, ngen):
         length = bounds[name]['max'].size
         mesh_params[name] = np.reshape(individual[old_index:old_index+length], dim)
         old_index += length
-    vibe_index, thrust_index = output_func(mesh_params, ngen)
-    return vibe_index, thrust_index
-    
+    vibe_index, thrust_coeff = output_func(mesh_params, ngen)
+    if thrust_coeff > 0.0015:
+        return vibe_index
+    else:
+        return 100
 def output_func(params, ngen):
 # =============================================================================
 #     Calculate the outputs for the optimization
@@ -452,24 +454,24 @@ def output_func(params, ngen):
     amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
     amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
     
-    mean_fx = np.mean(loads[:,0])
-    mean_fy = np.mean(loads[:,1])
-    mean_fz = np.mean(loads[:,2])
-    mean_mx = np.mean(loads[:,3])
-    mean_my = np.mean(loads[:,4])
-    mean_mz = np.mean(loads[:,5])
-    
-    rms_forces = np.sqrt(mean_fx**2+mean_fy**2+mean_fz**2)
-    rms_moments = np.sqrt(mean_mx**2+mean_my**2+mean_mz**2)
+#    mean_fx = np.mean(loads[:,0])
+#    mean_fy = np.mean(loads[:,1])
+#    mean_fz = np.mean(loads[:,2])
+#    mean_mx = np.mean(loads[:,3])
+#    mean_my = np.mean(loads[:,4])
+#    mean_mz = np.mean(loads[:,5])
+#    
+#    rms_forces = np.sqrt(mean_fx**2+mean_fy**2+mean_fz**2)
+#    rms_moments = np.sqrt(mean_mx**2+mean_my**2+mean_mz**2)
     if np.isnan(mean_power):
         print("Something is wrong with the simulation")
         
         return None, None
 #    
     vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
-                               (amplitude_fz)**2)/rms_forces
+                               (amplitude_fz)**2)/thrust
                     + 1/params["total_radius"]*np.sqrt((amplitude_mx)**2 +
-                            (amplitude_my)**2 + (amplitude_mz)**2)/rms_moments)
+                            (amplitude_my)**2 + (amplitude_mz)**2)/thrust)
     
     print(f"Vibration index: {vibration_index}")
     print(f"Thrust coefficient: {thrust_coeff}")
@@ -480,14 +482,14 @@ def output_func(params, ngen):
         log_file.write(f"Thrust coefficient: {thrust_coeff} \n")
 
     with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "a") as output_file:
-        output_file.write(f"{current_time} {vibration_index} {power_coeff} \n")
+        output_file.write(f"{current_time} {vibration_index} {power_coeff} {thrust_coeff}\n")
         print("Saving the Vibration Index, Power Coeff and Thrust Coeff\n")
             
     np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
-    return vibration_index, power_coeff
+    return vibration_index, thrust_coeff
 
 def random_uniform_airfoils(min_bounds, max_bounds):
     min_bounds_reshaped = np.reshape(min_bounds, (min_bounds.size,))
@@ -538,21 +540,17 @@ if __name__ == "__main__":
     MUTPB = user_defined["Mutation_Prob"]
     
     ref_points = tools.uniform_reference_points(NOBJ, P)
-    creator.create("FitnessMulti", base.Fitness, weights=(-1.0, -0.1))
-    creator.create("Individual", list, fitness=creator.FitnessMulti)
+    
+    creator.create("FitnessSingle", base.Fitness, weights=(-1.0,))
+    creator.create("Individual", list, fitness=creator.FitnessSingle)
     
     bounds_min, bounds_max = bounds_tolist(bounds)
-    print(bounds_min)
-    print(bounds_max)
+#    print(bounds_min)
+#    print(bounds_max)
 # =============================================================================
 #     Create individual with the design variables as attributes
 # =============================================================================
     toolbox = base.Toolbox()
-#    for index, name in enumerate(bounds):
-#        if name == "thickness" or name == "camber":
-#            toolbox.register(f"attr_{name}", random_uniform_airfoils, bounds[name]["min"], bounds[name]["max"])
-#            continue
-#        toolbox.register(f"attr_{name}", random_uniform_radial_dist, bounds[name]["min"], bounds[name]["max"])
 #     
     toolbox.register("attr_design_var", random_uniform_bounded, bounds_min, bounds_max)
     toolbox.register("individual", tools.initIterate, creator.Individual, toolbox.attr_design_var)
@@ -562,7 +560,7 @@ if __name__ == "__main__":
     toolbox.register("evaluate", evaluate_func)
     toolbox.register("mate", tools.cxUniform, indpb = CXPB)
     toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 5.0, indpb = 0.4)
-    toolbox.register("select", tools.selNSGA3, ref_points=ref_points)
+    toolbox.register("select", tools.selBest, k = MU/2)
     with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "w") as output_file:
         output_file.write(f"Datetime Vibration_index Power_coeff Thrust_coeff\n")
         print("Creating the Thrust and Vibration file \n")
@@ -628,4 +626,4 @@ if __name__ == "__main__":
             pickle.dump(logbook, logbook_file)
             
             
-    main(seed = 3)
+    main(seed = 4)

@@ -56,24 +56,21 @@ def main():
         os.makedirs(os.path.dirname(FILE_PATH), exist_ok=True)
         open(FILE_PATH, 'w').close()
 
-    plt.figure(1)  # Turn on interactive mode
     fig, ax = plt.subplots()
     line, = ax.plot([], [], 'b-')
-    ax.set_title('Real-Time Vibration Index Thrust')
+    ax.set_title('Real-Time Vibration Index')
     ax.set_xlabel('Iteration')
     ax.set_ylabel('Vibration Index')
 
-    plt.figure(2)  # Turn on interactive mode
     fig2, ax2 = plt.subplots()
     line2, = ax2.plot([], [], 'b-')
-    ax2.set_title('Real-Time Vibration Index Thrust')
+    ax2.set_title('Real-Time Vibration Index')
     ax2.set_xlabel('Iteration')
     ax2.set_ylabel('Vibration Index')
 
-    plt.figure(3)  # Turn on interactive mode
     fig1, ax1 = plt.subplots()
 #    line1, = ax1.scatter([], [], 'b')
-    ax1.set_title('Generation Mean Vibration Index Thrust')
+    ax1.set_title('Generation Mean Vibration Index')
     ax1.set_xlabel('Generation')
     ax1.set_ylabel('Average Vibration Index')
 
@@ -84,6 +81,7 @@ def main():
     
     iter_num = np.arange((current_length-249), current_length + 1, 1)
     iter_num2 = np.arange(1, current_length + 1, 1)
+    
     line.set_data(iter_num, current_content[(current_length-250):, 0])
     ax.relim()
     ax.autoscale_view()

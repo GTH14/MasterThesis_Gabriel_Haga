@@ -15,7 +15,7 @@ from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_refer
 #from auxiliary_functions import verify_te
 #from mesh_main import mesh_files
 from optimization_propeller_blade import mesh_functions as mf
-from optimization_propeller_blade import interface as interf
+from optimization_propeller_blade import interface_functions as interf
 
 #run_dir = '/home/HT/ge92sos/master_thesis_gabriel_haga'
 #current_dir = os.getcwd()
@@ -41,6 +41,7 @@ user_defined = {
         "a_inf" : "340.0",
         "mu_inf" : "0.000018",
         "rho_inf" : "1.225",
+        "reference_tag" : "proepeller",
         "rot_rate" : 62, # [rad/s]
         "inclination" : 5, # [deg]
         "n_blades" : 2, 
@@ -51,6 +52,7 @@ user_defined = {
         "box_length_y" : 3, # Normalized by the radius
         "box_length_z" : 3, # Normalized by the radius
 #        "n_harmonic" : 2,
+        
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
         "mean_thrust_0" : 3000, # N
@@ -58,9 +60,15 @@ user_defined = {
         "total_radius" : 2.1,
         "offset_radial" : 0.2,
         "number_points_chord" : 20,
-        "number_points_radial" : 10,
+        "number_points_radial" : 13,
         "radial_section_pos" : [0, 0.5, 1],
         "number_optimal_designs" : 10,
+        
+        "Num_Generations" : 20, 
+        "Pop_Size" : 250,
+        "Crossover_Prob" : 0.9, # Probability of crossover happen
+        "F" : 0.8, # Probability of mutation happen
+        
         "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
         "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", "Solver"),
@@ -209,23 +217,6 @@ def set_axes_equal(ax):
     ax.set_xlim3d([x_middle - plot_radius, x_middle + plot_radius])
     ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
     ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
-#    return user_defined
-#def calculate_constraints(params):
-#    weights_upper = params["airfoils_upper"]
-#    weights_lower = params["airfoils_lower"]
-#    
-#    weight_upper_N = weights_upper[:,-1]
-#    weight_lower_N = weights_lower[:,-1]
-##    
-##    print(weight_upper_N)
-##    print(weight_lower_N)
-##    print(np.arctan(weight_upper_N)*180/np.pi)
-##    print(np.arctan(weight_lower_N)*180/np.pi)  
-#    constraint_te = np.cos((np.arctan(weight_upper_N)+np.arctan(weight_lower_N)))
-##    print(constraint_te)
-#    camber = weights_upper - weights_lower
-#    constraint_camber = int((camber<0).any())
-#    return constraint_te, constraint_camber
 
 def sort_file_by_results(filename, save_filename):
     """
@@ -285,7 +276,6 @@ def calculate_outputs(params):
     
     current_time_fmt = dt.datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
     current_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")
-#    solver_folder = os.path.join(user_defined["results_dir_solver"], current_time+"_solver")
     
     solver_folder = user_defined["results_dir_solver"]
     post_folder = user_defined["results_dir_post"]
@@ -376,12 +366,12 @@ def calculate_outputs(params):
     loads = np.zeros((len(data[start_index:-end_index]), 6))
     thrust = np.zeros((len(data[start_index:-end_index]),1))
     torque = np.zeros((len(data[start_index:-end_index]),1))
-    inclination_angle = np.pi/180*user_defined["inclination"]
+
     for index, line in enumerate(data[start_index:-end_index]):
         line_float = list(map(tryFloat, line.strip().split()))
         loads[index, :] = line_float[1:7]
-        thrust[index] = loads[index, 0]*np.sin(inclination_angle) + loads[index, 2]*np.cos(inclination_angle)
-        torque[index] = loads[index, 3]*np.sin(inclination_angle) + loads[index, 5]*np.cos(inclination_angle)
+        thrust[index] = loads[index, 2]
+        torque[index] = loads[index, 5]
     
     mean_thrust = np.mean(thrust)
     
@@ -400,24 +390,15 @@ def calculate_outputs(params):
     amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
     amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
     
-    mean_fx = np.mean(loads[:,0])
-    mean_fy = np.mean(loads[:,1])
-    mean_fz = np.mean(loads[:,2])
-    mean_mx = np.mean(loads[:,3])
-    mean_my = np.mean(loads[:,4])
-    mean_mz = np.mean(loads[:,5])
-    
-    rms_forces = np.sqrt(mean_fx**2+mean_fy**2+mean_fz**2)
-    rms_moments = np.sqrt(mean_mx**2+mean_my**2+mean_mz**2)
     if np.isnan(mean_power):
         print("Something is wrong with the simulation")
         
         return None, None
 #    
     vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
-                               (amplitude_fz)**2)/rms_forces
+                               (amplitude_fz)**2)/mean_thrust
                     + 1/params["total_radius"]*np.sqrt((amplitude_mx)**2 +
-                            (amplitude_my)**2 + (amplitude_mz)**2)/rms_moments)
+                            (amplitude_my)**2 + (amplitude_mz)**2)/mean_thrust)
     
     print(f"Vibration index: {vibration_index}")
     print(f"Thrust coefficient: {thrust_coeff}")
@@ -435,48 +416,33 @@ def calculate_outputs(params):
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
     
-    return vibration_index, power_coeff
+    return vibration_index, power_coeff, thrust_coeff
 
 class Blade(om.ExplicitComponent):
     
     def setup(self):
         for name in baseline_params:
-#            if name == "chords":
-#                self.add_input("root_chord", val = 0.3)
-#                continue
             self.add_input(name, val = np.array(baseline_params[name]))
-#        self.add_input("pos_mid_section", val = 0.5)
  
         self.add_output("Vibration_index", val = 1)
         self.add_output("Power_coeff", val = 1)
+        self.add_output("Thrust_coeff", val = 1)
     def setup_partials(self):
         self.declare_partials(of='*', wrt="*", method='fd', step = 0.0001)
-#        self.declare_partials(of='*', wrt="twists", method='fd', step = 0.0005)
-#        for name, bound in bounds.items():
-#            if name == "camber" or name == "thickness":
-#                param_step = (max(bound["max"][1]) - min(bound["min"][0]))/10
-#                self.declare_partials(of='*', wrt=name, method ='fd', step = param_step)
-#                continue
-#            param_step = (bound[1] - bound[0])/10
-#            self.declare_partials(of='*', wrt=name, method ='fd', step = param_step)
     def compute(self, inputs, outputs):        
         
         params_mesh = dict()
         for name in baseline_params:
             params_mesh[name] = inputs[name]
-#        params_mesh["pos_mid_section"] = inputs["pos_mid_section"]
 
-        outputs["Vibration_index"], outputs["Power_coeff"] = calculate_outputs(params_mesh)
+        outputs["Vibration_index"], outputs["Power_coeff"], outputs["Thrust_coeff"] = calculate_outputs(params_mesh)
         
 
 if __name__ == "__main__":
-#    model.add_objective('blade_opt.Thrust', scaler = -1)
-#    model.add_constraint('blade_opt.Thrust', lower = 1)
 
     prob = om.Problem()
     model = prob.model
     model.add_subsystem('blade_opt', Blade())
-#    bits = dict()
     for index, name in enumerate(baseline_params):
         if name == "camber" or name == "thickness":
             model.add_design_var("blade_opt."+name, lower = bounds[name]["min"], 
@@ -486,26 +452,23 @@ if __name__ == "__main__":
             continue
         model.add_design_var("blade_opt."+name, lower = bounds[name][0], 
                              upper = bounds[name][1])
-#    model.add_design_var("blade_opt.chords", lower = 0.05,
-#                             upper = 1)
-#    model.add_design_var("blade_opt.twists", lower = bounds["twists"][0],
-#                             upper = bounds["twists"][1])
-#    prob.driver = om.ScipyOptimizeDriver()
+
     prob.driver = om.DifferentialEvolutionDriver()
-    prob.driver.options['pop_size'] = 250
-    prob.driver.options['max_gen'] = 50
-    prob.driver.options["Pc"] = 0.9
-    prob.driver.options["F"] = 0.8
+    prob.driver.options['pop_size'] = user_defined["Pop_Size"]
+    prob.driver.options['max_gen'] = user_defined["Num_Generations"]
+    prob.driver.options["Pc"] = user_defined["Crossover_Prob"]
+    prob.driver.options["F"] = user_defined["F"]
     prob.driver.options['penalty_parameter'] = 3.
     prob.driver.options['penalty_exponent'] = 1.
+    
     prob.model.add_objective('blade_opt.Vibration_index', scaler = 1)
-    prob.model.add_constraint('blade_opt.Power_coeff', upper = 0.014)
+    prob.model.add_constraint('blade_opt.Thrust_coeff', lower = 0.0064)
     
     prob.setup()  
-#      
+      
     with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "w") as output_file:
         output_file.write("Datetime Vibration_Index  Power_coeff Thrust_coeff\n")
     for name, initial_value in baseline_params.items():
         if name == "anhedral" or name == "pos_mid_sectuion":
             prob.set_val("blade_opt." + name, initial_value)
-    prob.run_driver()
+    prob.run_driv

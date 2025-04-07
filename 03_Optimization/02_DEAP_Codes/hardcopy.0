@@ -1,52 +1,60 @@
-Assembled linear system in:     0.020 s.
-Solved linear system in:     0.003 s.
-Updated wake in:     0.043 s.
-Updated geometry in:     0.001 s.
+   1) blade
 
---> Step   151 of   289 simulation time:    0.2111
-Elapsed wall time:    14.268
-Assembled linear system in:     0.020 s.
-Solved linear system in:     0.003 s.
-Updated wake in:     0.049 s.
-Updated geometry in:     0.001 s.
+ERROR in "mod_hdf5_io", in module "open_hdf5_file"!
+  Problems opening hdf5 file /scratch/ge92sos/Results/03_Optimization/2025-04-07__21_00_16_optimization_results/Solver/sim_res_geo.h5
 
---> Step   152 of   289 simulation time:    0.2125
-Elapsed wall time:    14.365
-Assembled linear system in:     0.020 s.
-Solved linear system in:     0.003 s.
-Updated wake in:     0.074 s.
-Updated geometry in:     0.001 s.
+Traceback (most recent call last):
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script.py", line 438, in compute
+    outputs["Vibration_index"], outputs["Power_coeff"], outputs["Thrust_coeff"] = calculate_outputs(params_mesh)
+  File "optimization_script.py", line 349, in calculate_outputs
+    os.rmdir(input_folder)
+OSError: [Errno 39] Directory not empty: '/scratch/ge92sos/Results/03_Optimization/2025-04-07__21_00_16_optimization_results/Input_files/2025-04-07__21_00_16_input'
 
---> Step   153 of   289 simulation time:    0.2139
-Elapsed wall time:    14.490
-Assembled linear system in:     0.020 s.
-Solved linear system in:     0.003 s.
-Updated wake in:     0.055 s.
-Updated geometry in:     0.001 s.
+During handling of the above exception, another exception occurred:
 
---> Step   154 of   289 simulation time:    0.2154
-Elapsed wall time:    14.594
-Assembled linear system in:     0.020 s.
-Solved linear system in:     0.003 s.
-Updated wake in:     0.053 s.
-Updated geometry in:     0.001 s.
-
---> Step   155 of   289 simulation time:    0.2168
-Elapsed wall time:    14.696
-Assembled linear system in:     0.020 s.
-Solved linear system in:     0.003 s.
-Updated wake in:     0.078 s.
-Updated geometry in:     0.001 s.
-
---> Step   156 of   289 simulation time:    0.2182
-Elapsed wall time:    14.824
-Assembled linear system in:     0.024 s.
-Solved linear system in:     0.003 s.
-Updated wake in:     0.051 s.
-Updated geometry in:     0.001 s.
-
---> Step   157 of   289 simulation time:    0.2196
-Elapsed wall time:    14.932
-Assembled linear system in:     0.022 s.
-Solved linear system in:     0.003 s.
-
+Traceback (most recent call last):
+  File "optimization_script.py", line 474, in <module>
+    prob.run_driver()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/utils/hooks.py", line 131, in execute_hooks
+    ret = f(*args, **kwargs)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/problem.py", line 740, in run_driver
+    return driver.run()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/differential_evolution_driver.py", line 325, in run
+    self._randomstate, F, Pc)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/differential_evolution_driver.py", line 653, in execute_ga
+    fitness[ii], success, _ = self.objfun(population[ii], 0)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/drivers/differential_evolution_driver.py", line 445, in objective_callback
+    model.run_solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 4558, in run_solve_nonlinear
+    self._solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/group.py", line 3669, in _solve_nonlinear
+    self._nonlinear_solver._solve_with_cache_check()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/nonlinear/nonlinear_runonce.py", line 26, in _solve_with_cache_check
+    self.solve()  # don't use caching
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/nonlinear/nonlinear_runonce.py", line 45, in solve
+    self._gs_iter()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/solvers/solver.py", line 803, in _gs_iter
+    subsys._solve_nonlinear()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 318, in _solve_nonlinear
+    self._compute_wrapper()
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "/HTOpt/anaconda/3.7/lib/python3.7/contextlib.py", line 130, in __exit__
+    self.gen.throw(type, value, traceback)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2681, in _call_user_function
+    f"{self.msginfo}: Error calling {fname}(), {err}").with_traceback(trace)
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/system.py", line 2674, in _call_user_function
+    yield
+  File "/home/HT/ge92sos/master_thesis_gabriel_haga/Optimization_Env/lib/python3.7/site-packages/openmdao/core/explicitcomponent.py", line 292, in _compute_wrapper
+    self.compute(self._inputs, self._outputs)
+  File "optimization_script.py", line 438, in compute
+    outputs["Vibration_index"], outputs["Power_coeff"], outputs["Thrust_coeff"] = calculate_outputs(params_mesh)
+  File "optimization_script.py", line 349, in calculate_outputs
+    os.rmdir(input_folder)
+OSError: 'blade_opt' <class Blade>: Error calling compute(), [Errno 39] Directory not empty: '/scratch/ge92sos/Results/03_Optimization/2025-04-07__21_00_16_optimization_results/Input_files/2025-04-07__21
+_00_16_input'
+(Optimization_Env) ge92sos@TULRHST-HT180:~/master_thesis_gabriel_haga/03_Optimization/00_Codes$

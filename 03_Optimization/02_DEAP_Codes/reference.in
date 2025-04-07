@@ -31,3 +31,10 @@ multiplicity = {
     cycl_phas = 0.0
   }
 }
+! Propeller
+reference_tag = propeller
+parent_tag = inertial
+origin = (/0.0, 0.0, 0.0/)
+orientation = (/0.98480775,0.0,-0.17364818, 0.0,1.0,0.0, 0.17364818,0.0,0.98480775/)
+moving = F
+multiple=F
