@@ -1,0 +1,60 @@
+
+
+Reading input parameters from file "dust_post.in"
+
+
+++++++++++ Analysis: 1 integral loads
+
+  Analysing the following components:
+   1) blade
+
+++++++++++ Integral loads done
+
+
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
+
+Vibration index: 1.7059374979653996
+Thrust coefficient: 0.020339693879701488
+Power coefficient: 0.00037691605625696554
+Saving the Vibration Index, Power Coeff and Thrust Coeff
+
+------------------------------------------------------------
+
+--------------- ITERATION INDIVIDUAL 3 - GEN 0 ---------------------
+
+------------------------------------------------------------
+
+Writing the log_file with the parameters
+
+>>>>>> DUST PREPROCESSOR beginning >>>>>>
+
+Reading input parameters from file "dust_pre.in"
+
+ Trailing edge detection completed, found 12 elements at the trailing edge, with 13 nodes on the trailing edge
+
+<<<<<< DUST PREPROCESSOR end       <<<<<<
+
+
+>>>>>> DUST beginning >>>>>>
+
+
+Reading input parameters from file "dust.in"
+
+
+====== Input parameters: ======
+
+Reading input parameters from file "dust.in"
+
+====== Geometry Creation ======
+
+Reading input parameters from file "reference.in"
+Reading geometry from file "blade_input.h5"
+Created geometry in:     0.021 s.
+
+====== Initializing Octree ======
+Initialized octree in:     0.110 s.
+
+====== Initializing Wake ======
+
+====== Initializing Linear System ======
+

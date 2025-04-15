@@ -41,16 +41,16 @@ user_defined = {
         "a_inf" : "340.0",
         "mu_inf" : "0.000018",
         "rho_inf" : "1.225",
-        "reference_tag" : "proepeller",
+        "reference_tag" : "rotor",
         "rot_rate" : 62, # [rad/s]
-        "inclination" : 5, # [deg]
+        "inclination" : -5, # [deg]
         "n_blades" : 2, 
         "angle_step" : 5, # [deg]
         "n_rotations" : 4, # number of rotations
         "loads_dat_file_name" : "dat_loads",
         "box_length_x" : 3, # Normalized by the radius
         "box_length_y" : 3, # Normalized by the radius
-        "box_length_z" : 3, # Normalized by the radius
+        "box_length_z" : 3, # Normalized by the radius225
 #        "n_harmonic" : 2,
         
         "rotations_remove" : 3,
@@ -63,6 +63,7 @@ user_defined = {
         "number_points_radial" : 13,
         "radial_section_pos" : [0, 0.5, 1],
         "number_optimal_designs" : 10,
+        "root_chord" : 0.4, # [m] 
         
         "Num_Generations" : 20, 
         "Pop_Size" : 250,
@@ -156,8 +157,8 @@ def update_user_defined():
     radius = user_defined["total_radius"]+user_defined["offset_radial"]
     rot_rate = user_defined["rot_rate"]
     
-    user_defined["power_coeff_denominator"] = (rho*np.pi*radius**5*rot_rate**3)
-    user_defined["thrust_coeff_denominator"] = (rho*np.pi*radius**4*rot_rate**2)
+    user_defined["power_coeff_denominator"] = (1/2*rho*np.pi*radius**5*rot_rate**3)
+    user_defined["thrust_coeff_denominator"] = (1/2*rho*np.pi*radius**4*rot_rate**2)
 update_user_defined()
 # =============================================================================
 # Organizational step: create folders, modify the dictionaries according to 
@@ -259,6 +260,7 @@ def calculate_outputs(params):
 # =============================================================================
 #    print("Starting new iteration \n")
     mesh_params = params
+    mesh_params["type_radial_dist"] = "cst"
     mesh_params["number_points_chord"] = user_defined["number_points_chord"]
     mesh_params["number_points_radial"] = user_defined["number_points_radial"]
     mesh_params["total_radius"] = user_defined["total_radius"]
@@ -266,9 +268,10 @@ def calculate_outputs(params):
     mesh_params["radial_section_pos"] = [0, baseline_params["pos_mid_section"], 1]
 #    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
 #    n_blades = user_defined["n_blades"]
-    
+    root_chord = user_defined["root_chord"]
     mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
     mesh_params["anhedral"] = np.concatenate(([0], baseline_params["anhedral"]))
+    mesh_params["chords"] = np.concatenate(([root_chord], mesh_params["chords"]))
 #    mesh_params["twists"] = np.concatenate(([0], baseline_params["anhedral"]))
 #    mesh_params["thickness"] = baseline_params["thickness"]
 #    mesh_params["camber"] = baseline_params["camber"]
@@ -367,15 +370,19 @@ def calculate_outputs(params):
     thrust = np.zeros((len(data[start_index:-end_index]),1))
     torque = np.zeros((len(data[start_index:-end_index]),1))
 
+#    inclination = user_defined["inclination"]*np.pi/180
     for index, line in enumerate(data[start_index:-end_index]):
         line_float = list(map(tryFloat, line.strip().split()))
         loads[index, :] = line_float[1:7]
         thrust[index] = loads[index, 2]
-        torque[index] = loads[index, 5]
+#        thrust_transformed[index] = -loads[index, 0]*np.sin(inclination) + loads[index, 2]*np.cos(inclination)
+        torque[index] = -loads[index, 5] 
     
     mean_thrust = np.mean(thrust)
     
-    power = rot_rate*torque
+#    mean_thrust_transformed = np.mean(thrust_transformed)
+    
+    power = -rot_rate*torque
     
     mean_power = np.mean(power)
     
@@ -390,6 +397,15 @@ def calculate_outputs(params):
     amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
     amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
     
+#    mean_fx = np.mean(loads[:,0])
+#    mean_fy = np.mean(loads[:,1])
+#    mean_fz = np.mean(loads[:,2])
+#    mean_mx = np.mean(loads[:,3])
+#    mean_my = np.mean(loads[:,4])
+#    mean_mz = np.mean(loads[:,5])
+#    
+#    rms_forces = np.sqrt(mean_fx**2+mean_fy**2+mean_fz**2)
+#    rms_moments = np.sqrt(mean_mx**2+mean_my**2+mean_mz**2)
     if np.isnan(mean_power):
         print("Something is wrong with the simulation")
         
@@ -402,7 +418,9 @@ def calculate_outputs(params):
     
     print(f"Vibration index: {vibration_index}")
     print(f"Thrust coefficient: {thrust_coeff}")
+#    print(f"Thrust coefficient_transformed: {mean_thrust_transformed}")
     print(f"Power coefficient: {power_coeff}")
+    
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
         log_file.write(f"Vibration index : {vibration_index} \n")
         log_file.write(f"Thrust coefficient: {thrust_coeff} \n")
@@ -462,7 +480,7 @@ if __name__ == "__main__":
     prob.driver.options['penalty_exponent'] = 1.
     
     prob.model.add_objective('blade_opt.Vibration_index', scaler = 1)
-    prob.model.add_constraint('blade_opt.Thrust_coeff', lower = 0.0064)
+    prob.model.add_constraint('blade_opt.Thrust_coeff', lower = 0.015)
     
     prob.setup()  
       
@@ -471,4 +489,4 @@ if __name__ == "__main__":
     for name, initial_value in baseline_params.items():
         if name == "anhedral" or name == "pos_mid_sectuion":
             prob.set_val("blade_opt." + name, initial_value)
-    prob.run_driv
+    prob.run_driver()

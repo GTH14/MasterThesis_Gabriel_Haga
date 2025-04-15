@@ -6,7 +6,7 @@
 #SBATCH --get-user-env
 #SBATCH --export=NONE
 #SBATCH --ntasks=1
-#SBATCH --cpus-per-task=10
+#SBATCH --cpus-per-task=20
 #SBATCH --partition=HT-GPU
  
 

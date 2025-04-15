@@ -131,7 +131,7 @@ def cst_airfoil(weights_lower, weights_upper, te_thickness, chord_pos):
 #    chord_lower = np.flip(chord_pos)
 #    chord_upper = chord_pos
     # Call ClassShape function to determine surface y-coordinates
-    y_lower = class_shape(weights_lower, chord_lower, N1, N2, -te_thickness)
+    y_lower = class_shape(weights_lower, chord_lower, N1, N2, te_thickness)
     y_upper = class_shape(weights_upper, chord_upper, N1, N2, te_thickness)
 
 #    y = np.concatenate((y_lower, y_upper))  # Combine upper and lower y coordinates
@@ -430,9 +430,14 @@ def mesh_generator_airfoil_coeffs(params):
 # =============================================================================
 #   Calculating the distributions and the airfoil shape
 # =============================================================================
-    chord_dist = cst_spanwise_dist(chord_control_points, radius_normalized_pos, N1, N2)
-    twist_dist = -cst_spanwise_dist(twist_control_points, radius_normalized_pos, N1, N2)
-    quarter_chord_pos = cst_spanwise_dist(quarter_pos_control_points, radius_normalized_pos, N1, N2)
+    if params["type_radial_dist"] == "bspline":
+        chord_dist = create_curve_bspline(chord_control_points, number_radial_generate)
+        twist_dist = -create_curve_bspline(twist_control_points, number_radial_generate)
+        quarter_chord_pos = create_curve_bspline(quarter_pos_control_points, number_radial_generate)
+    elif params["type_radial_dist"] == "cst":
+        chord_dist = cst_spanwise_dist(chord_control_points, radius_normalized_pos, N1, N2)
+        twist_dist = -cst_spanwise_dist(twist_control_points, radius_normalized_pos, N1, N2)
+        quarter_chord_pos = cst_spanwise_dist(quarter_pos_control_points, radius_normalized_pos, N1, N2)
 #    quarter_chord_pos = np.concatenate(([0], quarter_chord_pos[1::]))
     
     anhedral_dist = total_radius*cst_spanwise_dist(anhedral_control_points, radius_normalized_pos, N1, N2)
@@ -613,9 +618,14 @@ def mesh_generator_thick_camber_coeffs(params):
 # =============================================================================
 #   Calculating the distributions and the airfoil shape
 # =============================================================================
-    chord_dist = cst_spanwise_dist(chord_control_points, radius_normalized_pos, N1, N2)
-    twist_dist = -cst_spanwise_dist(twist_control_points, radius_normalized_pos, N1, N2)
-    quarter_chord_pos = cst_spanwise_dist(quarter_pos_control_points, radius_normalized_pos, N1, N2)
+    if params["type_radial_dist"] == "bspline":
+        chord_dist = create_curve_bspline(chord_control_points, number_radial_generate)
+        twist_dist = -create_curve_bspline(twist_control_points, number_radial_generate)
+        quarter_chord_pos = create_curve_bspline(quarter_pos_control_points, number_radial_generate)
+    elif params["type_radial_dist"] == "cst":
+        chord_dist = cst_spanwise_dist(chord_control_points, radius_normalized_pos, N1, N2)
+        twist_dist = -cst_spanwise_dist(twist_control_points, radius_normalized_pos, N1, N2)
+        quarter_chord_pos = cst_spanwise_dist(quarter_pos_control_points, radius_normalized_pos, N1, N2)
 #    quarter_chord_pos = np.concatenate(([0], quarter_chord_pos[1::]))
     
     anhedral_dist = cst_spanwise_dist(anhedral_control_points, radius_normalized_pos, N1, N2)
@@ -796,7 +806,7 @@ def mesh_generator_airfoil_coeffs_mod_prop(params):
 #    anhedral_dist = anhedral_dist*180/(np.pi)
     
     for section in range(len(radial_section_pos)):
-        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.000,  chord_normalized_pos)
+        lower_surf[:,section], upper_surf[:,section]  = cst_airfoil(airfoils_lower[section], airfoils_upper[section], 0.00614/2,  chord_normalized_pos)
 
 # =============================================================================
 #     Plot to see the distributions: uncomment if you want to see them
@@ -973,6 +983,26 @@ def mesh_files_airfoil_coeffs(params, name_file, save_folder):
     np.savetxt(f"{save_folder}/{name_file}ee.dat", connectivty_matrix, fmt=['%d', '%d', '%d', '%d'])
     return mesh_res, mesh_res_grid_format, connectivty_matrix
 
+
+def create_curve_bspline(ctrl_points, num_radial):
+    
+    num_ctrl_points = len(ctrl_points)
+    curve = BSpline.Curve()
+    curve.degree = 3
+    pos_radial = np.linspace(0, 1, num_ctrl_points)
+    
+    curve.ctrlpts = np.column_stack((pos_radial, ctrl_points)).tolist()
+    
+    knots_mid = np.linspace(0, 1, num_ctrl_points+4 - 6)
+    knots = np.concatenate(([0, 0, 0], knots_mid, [1, 1, 1]))
+    print(knots)
+    curve.knotvector = knots
+    
+    curve.delta = 1/(num_radial)
+    
+    curve_points = np.array(curve.evalpts)
+    return curve_points[:, 1]
+
 if __name__ == "__main__":
 #    weights_camber = np.array([0.1, 0.2, 0.5, 0.2, 0.1])
 #    weights_thickness = np.array([0.5, 0.2, 0.1])
@@ -981,11 +1011,11 @@ if __name__ == "__main__":
 #    
 #    camber_line, thickness, chord_dist = cst_thick_camber(weights_thickness,weights_camber, num_chord)
 #    
-#    theta = np.arctan(np.diff(camber_line)/np.diff(chord_dist))
+#    theta = np.arctan(np.diff(camber_line)/np.diff(chord_dist))root_chord
 #    
 #    chord_upper = chord_dist[1:] - np.multiply(thickness[1:]/2, np.sin(theta))
 #    surf_upper = camber_line[1:] + np.multiply(thickness[1:]/2, np.cos(theta))
-#    
+#    chord_control_points
 #    chord_lower = chord_dist[1:] + np.multiply(thickness[1:]/2, np.sin(theta))
 #    surf_lower = camber_line[1:] - np.multiply(thickness[1:]/2, np.cos(theta))
 #    
@@ -1006,7 +1036,7 @@ if __name__ == "__main__":
 #    plt.plot(chord_upper, surf_upper)
 #    plt.plot(chord_lower, surf_lower)
 #    
-#    plt.plot(chord_dist, surf_lower_mod)
+#    plt.plot(chord_dist, surf_lower_mod)chord_control_points
 #    plt.plot(chord_dist, surf_upper_mod)
 #    plt.plot(chord_dist, camber_line)
 #    plt.axis('equal')
@@ -1027,22 +1057,41 @@ if __name__ == "__main__":
 #    plt.show()
     # Create a 3-dimensional B-spline Curve
     # Create a 3-dimensional B-spline Curve
-    curve = BSpline.Curve(dimension = 2)
+    
+# =============================================================================
+#     Varibles control
+# =============================================================================
+    root_chord = 0.5
+    tip_chord = 0.2
+# =============================================================================
+#     
+# =============================================================================
+    curve = BSpline.Curve()
     
     # Set degree
     curve.degree = 3
+    pos_radial = np.linspace(0, 1, 7)
+    weights = [0.6, 0.8, 0.7, 0.3, 0.5, 0.5, 0.5]
+    
+    curve_func = create_curve_bspline(weights, 100)
     
     # Set control points
-    curve.ctrlpts = [[0, 1], [0.25, 1], [0.75, 1], [1,1]]
+    curve.ctrlpts = np.column_stack((pos_radial, weights)).tolist()
     
     # Set knot vector
-    curve.knotvector = [0, 0.25, 0.75, 1]
-    
+    knots_mid = np.linspace(0, 1, 7+4 - 6)
+    knots = np.concatenate(([0, 0, 0], knots_mid, [1, 1, 1]))
+    curve.knotvector = knots
     # Set evaluation delta (controls the number of curve points)
-    curve.delta = 0.05
+    curve.delta = 0.01
     
     # Get curve points (the curve will be automatically evaluated)
     curve_points = np.array(curve.evalpts)
-    ax = plt.figure().add_subplot(projection='3d')
-    ax.plot(curve_points[:,0], curve_points[:, 1], curve_points[:, 2])
+    
+    der = lambda x: curve.derivatives(u = x, order=1)
+    ctrlpts = np.array(curve.ctrlpts)
+#    ax = plt.figure().add_subplot(projection='3d')
+    plt.plot(curve_points[:,0], curve_points[:, 1])
+    plt.plot(curve_points[:,0], curve_func)
+    plt.scatter(ctrlpts[:, 0], ctrlpts[:, 1])
     

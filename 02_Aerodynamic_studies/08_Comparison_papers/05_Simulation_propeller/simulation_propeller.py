@@ -187,7 +187,7 @@ dict_post = {
         "component" : "propeller_yang", #r
         "average" : "",
         "wake" : "",
-        "reference_tag" : "0"
+        "reference_tag" : "rotor"
     }
 }
  
@@ -203,25 +203,30 @@ offset = 0.01
 pos1 = (0.02-offset)/radius
 pos_sweep = (0.938875-0.17)/(1-0.17)
 mesh_params = {
-        "chords" : [ 0.02012726,  0.02411885,  0.05425498, -0.01174869,  0.03738836,
-                    0.01652767,  0.00957422,  0.01878077,  0.01224084],
-#        "twists" : [0, 0.01, 0.03, 0.05],
-        "twists" : [-0.4328111 , -0.28827069, -0.74262224,  0.25796101, -0.69356113,
-                    -0.03607709, -0.26916929, -0.19037589, -0.16346842],
+#        "chords" : [ 0.02012726,  0.02411885,  0.05425498, -0.01174869,  0.03738836,
+#                    0.01652767,  0.00957422,  0.01878077,  0.01224084],
+#        "twists" : [-0.4328111 , -0.28827069, -0.74262224,  0.25796101, -0.69356113,
+#                    -0.03607709, -0.26916929, -0.19037589, -0.16346842],]
+        "chords" : [0.0200658 , 0.03655162, 0.02395302, 0.01437965, 0.01753205,
+                    0.0163425 , 0.01246676],
+#        "twists" : [-0.43330032, -0.38101795, -0.31500218, -0.30741125, -0.2215414 ,
+#                    -0.23208435, -0.18042127],
+        "twists" : [-0.43267733, -0.33750972, -0.57847978,  0.08908208, -0.52884082,
+                    -0.1004348 , -0.22630284, -0.16234838],
         "sweeps" : [0, 0, 0],
         "anhedral" : [0, 0.0, 0.0],
         "airfoils_upper" : [[0.25374665, 0.26294999, 0.24092025, 0.25707778],
-                            [0.12653061, 0.20873626, 0.1129196 , 0.2945723 , 0.10151837,
-                             0.25771754, 0.2244591 ],
-                            [0.12653061, 0.20873626, 0.1129196 , 0.2945723 , 0.10151837,
-                             0.25771754, 0.2244591 ],],
+                            [0.13978718, 0.19305449, 0.15873001, 0.23247171, 0.1915706 ,
+                             0.1848626 , 0.31931703],
+                            [0.13978718, 0.19305449, 0.15873001, 0.23247171, 0.1915706 ,
+                             0.1848626 , 0.31931703]],
         "airfoils_lower" : [[-0.20161191, -0.13982113, -0.13190429, -0.11624879],
-                            [-0.10623434, -0.00613739, -0.01073507,  0.04907101,  0.03577887,
-                             0.08319845,  0.06246967],
-                            [-0.10623434, -0.00613739, -0.01073507,  0.04907101,  0.03577887,
-                             0.08319845,  0.06246967]],
-        "number_points_chord" : 30,
-        "number_points_radial" : 25,
+                            [-0.09674852, -0.01351113, -0.0084045 ,  0.06236073, -0.00848467,
+                             0.13356781, -0.0222754 ],
+                            [-0.09674852, -0.01351113, -0.0084045 ,  0.06236073, -0.00848467,
+                             0.13356781, -0.0222754 ]],
+        "number_points_chord" : 15,
+        "number_points_radial" : 20,
         "total_radius" : radius,
         "radial_section_pos" : [0, pos1, 1],
         "offset_radial" : offset
@@ -238,8 +243,8 @@ num_rotation = 5
 num_step = int(5*360/step_angle+1)
 time_step = step_angle/360*60/rot_rate
 time_end = num_rotation*60/rot_rate
-particle_box_min = -total_radius*np.array([4, 4, 4])
-particle_box_max = total_radius*np.array([4, 4, 4])
+particle_box_min = -total_radius*np.array([3, 3, 3])
+particle_box_max = total_radius*np.array([3, 3, 3])
 
 rot_matrix = R.from_euler("y", -10, degrees = True)
 rot_matrix = rot_matrix.as_matrix()
@@ -250,7 +255,7 @@ rot_axis = "(/" + str(rot_axis.tolist())[1:-2] + "/)"
 # =============================================================================
 results_folder = "/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "propeller_Yang"
+name_std = "propeller_Yang_no_add_twist"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
@@ -260,8 +265,8 @@ if not(os.path.isdir(input_folder)):
 if not(os.path.isdir(solver_folder)):
     os.mkdir(solver_folder)
 if not(os.path.isdir(post_folder)):
-
     os.mkdir(post_folder)
+    
 mesh, mesh_grid = mf.mesh_generator_airfoil_coeffs_mod_prop(mesh_params)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],
                                             mesh_params["number_points_radial"])
@@ -293,10 +298,15 @@ inter_f.write_file_inputs("post", dict_post, input_folder)
 cur_dir = os.getcwd()
 if cur_dir != input_folder:
     os.chdir(input_folder)
-    
+#    
 #dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
 #dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
 #dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
+
+#dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
+#dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
+#dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
+    
 dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
 dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
 dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"

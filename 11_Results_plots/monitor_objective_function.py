@@ -42,6 +42,8 @@ def read_file():
         results = []
         for line in data[1:]:
             results.append(list(map(tryFloat, line.strip().split()))[1:])
+            
+        print(data[5086+1])
         return np.array(results)
 def signal_handler(sig, frame):
     global run
@@ -58,15 +60,15 @@ def main():
 
     fig, ax = plt.subplots()
     line, = ax.plot([], [], 'b-')
-    ax.set_title('Real-Time Vibration Index')
+    ax.set_title('All time Vibration Index')
     ax.set_xlabel('Iteration')
     ax.set_ylabel('Vibration Index')
 
     fig2, ax2 = plt.subplots()
     line2, = ax2.plot([], [], 'b-')
-    ax2.set_title('Real-Time Vibration Index')
+    ax2.set_title('Thrust')
     ax2.set_xlabel('Iteration')
-    ax2.set_ylabel('Vibration Index')
+    ax2.set_ylabel('Thrust Coefficient')
 
     fig1, ax1 = plt.subplots()
 #    line1, = ax1.scatter([], [], 'b')
@@ -79,20 +81,23 @@ def main():
     current_content = read_file()
     current_length = len(current_content)
     
-    iter_num = np.arange((current_length-249), current_length + 1, 1)
-    iter_num2 = np.arange(1, current_length + 1, 1)
+    print(min(abs(current_content[:, 0])))
+    print(np.argwhere(abs(current_content[:, 0]) == min(abs(current_content[:, 0]))))
+#    iter_num = np.arange((current_length-249), current_length + 1, 1)
+    iter_num = np.arange(1, current_length + 1, 1)
     
-    line.set_data(iter_num, current_content[(current_length-250):, 0])
+    line.set_data(iter_num, current_content[:, 0])
     ax.relim()
     ax.autoscale_view()
 
-    line2.set_data(iter_num2, current_content[:, 0]/current_content[:, 1])      
+    line2.set_data(iter_num, current_content[:, 2])      
     ax2.relim()
     ax2.autoscale_view()    
-
+    
     stats = gather_by_generation(current_content, previous_stats = stats)
     gen_num = np.arange(1, floor(len(current_content)/pop_size)+1, 1)
-    ax1.errorbar(gen_num, stats[:,0], yerr= stats[:,1], fmt='o', ecolor='r', capsize=5)
+    if len(gen_num) != 0:
+        ax1.errorbar(gen_num, stats[:,0], yerr= stats[:,1], fmt='o', ecolor='r', capsize=5)
     
     plt.show()
 

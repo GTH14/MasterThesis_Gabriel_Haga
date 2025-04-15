@@ -1,60 +1,60 @@
-Solved linear system in:     0.031 s.
-Updated wake in:     0.003 s.
-Updated geometry in:     0.002 s.
-
---> Step   357 of   361 simulation time:    0.0494
-Elapsed wall time:    62.468
-Assembled linear system in:     0.110 s.
-Solved linear system in:     0.029 s.
-Updated wake in:     0.003 s.
-Updated geometry in:     0.002 s.
-
---> Step   358 of   361 simulation time:    0.0496
-Elapsed wall time:    62.626
-Assembled linear system in:     0.110 s.
-Solved linear system in:     0.032 s.
-Updated wake in:     0.003 s.
-Updated geometry in:     0.002 s.
-
---> Step   359 of   361 simulation time:    0.0497
-Elapsed wall time:    62.786
-Assembled linear system in:     0.112 s.
-Solved linear system in:     0.033 s.
-Updated wake in:     0.003 s.
-Updated geometry in:     0.002 s.
-
---> Step   360 of   361 simulation time:    0.0499
-Elapsed wall time:    62.950
-Assembled linear system in:     0.111 s.
-Solved linear system in:     0.028 s.
-Updated wake in:     0.003 s.
-Updated geometry in:     0.002 s.
-
---> Step   361 of   361 simulation time:    0.0500
-Elapsed wall time:    63.109
-Assembled linear system in:     0.113 s.
-Solved linear system in:     0.030 s.
-Updated wake in:     0.003 s.
-Updated geometry in:     0.000 s.
-
-\\\\\\\\\\  Computations Finished \\\\\\\\\\
-Completed all computations in    63.361 s
-
-<<<<<< DUST end <<<<<<
+ge92sos@TULRHST-HT150:~/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/05_Simulation_propeller$ source ../../../Optimization_Env/bin/activate
+(Optimization_Env) ge92sos@TULRHST-HT150:~/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/05_Simulation_propeller$ python simulation_propeller.py
 
 
->>>>>> DUST POSTPROCESSOR beginning >>>>>>
 
 
-Reading input parameters from file "dust_post.in"
 
 
-++++++++++ Analysis: 1 visualization
 
 
-ERROR in "mod_hdf5_io", in module "open_hdf5_file"!
-  Problems opening hdf5 file /scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation/propeller_Yang_solver/sim_res_res_0074.h5
 
-Note: The following floating-point exceptions are signalling: IEEE_OVERFLOW_FLAG
-(Optimization_Env) ge92sos@TULRHST-HT180:~/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/05_Simulation_propeller$
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 

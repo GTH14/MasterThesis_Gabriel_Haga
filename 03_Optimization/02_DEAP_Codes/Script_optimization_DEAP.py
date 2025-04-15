@@ -51,11 +51,12 @@ user_defined = {
         "mu_inf" : "0.000018",
         "rho_inf" : "1.225",
         "rot_rate" : 62, # [rad/s]
-        "inclination" : 5, # [deg]
+        "inclination" : -5, # [deg]
         "n_blades" : 2, 
         "angle_step" : 5, # [deg]
         "n_rotations" : 4, # number of rotations
         "loads_dat_file_name" : "dat_loads",
+        "reference_tag" : "rotor",
         "box_length_x" : 3, # Normalized by the radius
         "box_length_y" : 3, # Normalized by the radius
         "box_length_z" : 3, # Normalized by the radius
@@ -71,6 +72,7 @@ user_defined = {
         "number_points_radial" : 13,
         "radial_section_pos" : [0, 0.5, 1],
         "number_optimal_designs" : 10,
+        "root_chord" : 0.4, # [m]
         
         # Optimization parameters
         "Num_Generations" : 20, 
@@ -89,21 +91,21 @@ user_defined = {
 # =============================================================================
 # Definition of the bounds
 # =============================================================================
-bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
-                     "max" : np.array([0.7, 0.7, 0.7])
+bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05, 0.05]),
+                     "max" : np.array([0.7, 0.7, 0.7, 0.05])
                          },
 
-          "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180]),
-                      "max" : np.array([20*np.pi/180, 20*np.pi/180])
+          "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180, -5*np.pi/180]),
+                      "max" : np.array([20*np.pi/180, 20*np.pi/180, 20*np.pi/180])
                       },
           
           "sweeps" : {"min" : np.array([-0.1, -0.1]),
                       "max" : np.array([0.4, 0.4])
                       },
           
-#          "anhedral" : {"min" : np.array([-0.1, -0.1]),
-#                        "max" : np.array([0.4, 0.4])
-#                        },
+          "anhedral" : {"min" : np.array([-0.1, -0.1]),
+                        "max" : np.array([0.4, 0.4])
+                        },
           
           "camber" : {"min" : np.array([[0., 0., 0.],
                               [0., 0., 0.],
@@ -125,8 +127,8 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05]),
               
           }   
 baseline_params = {
-        "chords" : np.array([0.2, 0.2, 0.2]), 
-        "twists" : np.array([0*3.14/180, 0*3.14/180]),
+        "chords" : np.array([0.2, 0.2, 0.2, 0.2]), 
+        "twists" : np.array([0*3.14/180, 0*3.14/180, 0*3.14/180]),
         "sweeps" : np.array([0., 0., 0.]),
         "anhedral" : np.array([0., 0., 0.]),
         
@@ -184,8 +186,8 @@ def update_user_defined():
     radius = user_defined["total_radius"]+user_defined["offset_radial"]
     rot_rate = user_defined["rot_rate"]
     
-    user_defined["power_coeff_denominator"] = (rho*np.pi*radius**5*rot_rate**3)
-    user_defined["thrust_coeff_denominator"] = (rho*np.pi*radius**4*rot_rate**2)
+    user_defined["power_coeff_denominator"] = (1/2*rho*np.pi*radius**5*rot_rate**3)
+    user_defined["thrust_coeff_denominator"] = (1/2*rho*np.pi*radius**4*rot_rate**2)
 update_user_defined()
 # =============================================================================
 # Organizational step: create folders, modify the dictionaries according to 
@@ -280,8 +282,6 @@ def sort_file_by_results(filename, save_filename):
     with open(save_filename, 'w') as file:
         file.write('\n'.join([f"{dt} {res} {thrust}" for dt, res, thrust in lines]) + '\n') 
     
-def estimate_skin_friction_drag():
-    pass
 def evaluate_func(individual, ngen):
 # =============================================================================
 #     Evaluate function: reshape the individual attributes to define the mesh 
@@ -292,17 +292,19 @@ def evaluate_func(individual, ngen):
 
     mesh_params = dict()
     old_index = 0
-    
+    mesh_params["type_radial_dist"] = "cst"
     for index, name in enumerate(bounds):
         dim = bounds[name]['max'].shape
         length = bounds[name]['max'].size
         mesh_params[name] = np.reshape(individual[old_index:old_index+length], dim)
         old_index += length
     vibe_index, thrust_coeff = output_func(mesh_params, ngen)
-    if thrust_coeff > 0.0015:
-        return vibe_index
+    if isinstance(thrust_coeff, None):
+        return vibe_index, thrust_coeff
+    elif thrust_coeff > 0.015:
+        return [vibe_index]
     else:
-        return 100
+        return [100]
 def output_func(params, ngen):
 # =============================================================================
 #     Calculate the outputs for the optimization
@@ -317,23 +319,18 @@ def output_func(params, ngen):
 # =============================================================================
 # Setting up some variables for the simulation and analysis    
 # =============================================================================
-#    print("Starting new iteration \n")
+#    print("Starting new iteration \n")1456
     mesh_params = params
     mesh_params["number_points_chord"] = user_defined["number_points_chord"]
     mesh_params["number_points_radial"] = user_defined["number_points_radial"]
     mesh_params["total_radius"] = user_defined["total_radius"]
     mesh_params["offset_radial"] = user_defined["offset_radial"]
     mesh_params["radial_section_pos"] = [0, baseline_params["pos_mid_section"], 1]
-#    mesh_params["airfoils_lower"] = -mesh_params["airfoils_lower"]
-#    n_blades = user_defined["n_blades"]
     
+    root_chord = user_defined["root_chord"]
     mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
     mesh_params["anhedral"] = np.concatenate(([0], baseline_params["anhedral"]))
-#    mesh_params["twists"] = np.concatenate(([0], baseline_params["anhedral"]))
-#    mesh_params["thickness"] = baseline_params["thickness"]
-#    mesh_params["camber"] = baseline_params["camber"]
-#    harmonic_freq = n_blades*float(user_defined["rot_rate"])/(2*np.pi)
-    
+    mesh_params["chords"] = np.concatenate(([root_chord], mesh_params["chords"]))
     current_time_fmt = dt.datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
     current_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")
 #    solver_folder = os.path.join(user_defined["results_dir_solver"], current_time+"_solver")
@@ -429,17 +426,22 @@ def output_func(params, ngen):
     
     loads = np.zeros((len(data[start_index:-end_index]), 6))
     thrust = np.zeros((len(data[start_index:-end_index]),1))
+#    thrust_transformed = np.zeros((len(data[start_index:-end_index]),1))
     torque = np.zeros((len(data[start_index:-end_index]),1))
-    inclination_angle = np.pi/180*user_defined["inclination"]
+    
+#    inclination = user_defined["inclination"]*np.pi/180
     for index, line in enumerate(data[start_index:-end_index]):
         line_float = list(map(tryFloat, line.strip().split()))
         loads[index, :] = line_float[1:7]
-        thrust[index] = loads[index, 0]*np.sin(inclination_angle) + loads[index, 2]*np.cos(inclination_angle)
-        torque[index] = loads[index, 3]*np.sin(inclination_angle) + loads[index, 5]*np.cos(inclination_angle)
+        thrust[index] = loads[index, 2]
+#        thrust_transformed[index] = loads[index, 0]*np.sin(inclination) + loads[index, 2]*np.cos(inclination)
+        torque[index] = loads[index, 5]
     
     mean_thrust = np.mean(thrust)
     
-    power = rot_rate*torque
+#    mean_thrust_transformed = np.mean(thrust_transformed)
+    
+    power = -rot_rate*torque
     
     mean_power = np.mean(power)
     
@@ -463,19 +465,21 @@ def output_func(params, ngen):
 #    
 #    rms_forces = np.sqrt(mean_fx**2+mean_fy**2+mean_fz**2)
 #    rms_moments = np.sqrt(mean_mx**2+mean_my**2+mean_mz**2)
-    if np.isnan(mean_power):
+    if np.isnan(thrust_coeff):
         print("Something is wrong with the simulation")
         
         return None, None
 #    
     vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
-                               (amplitude_fz)**2)/thrust
+                               (amplitude_fz)**2)/mean_thrust
                     + 1/params["total_radius"]*np.sqrt((amplitude_mx)**2 +
-                            (amplitude_my)**2 + (amplitude_mz)**2)/thrust)
+                            (amplitude_my)**2 + (amplitude_mz)**2)/mean_thrust)
     
     print(f"Vibration index: {vibration_index}")
     print(f"Thrust coefficient: {thrust_coeff}")
     print(f"Power coefficient: {power_coeff}")
+    print(f"\nThrust: {mean_thrust}")
+#    print(f"\nThrust transformed: {mean_thrust_transformed}")
     with open(input_folder+"/"+"log_file.txt", "a") as log_file:
         log_file.write(f"Vibration index : {vibration_index} \n")
         log_file.write(f"Power coefficient: {power_coeff}")
@@ -488,7 +492,7 @@ def output_func(params, ngen):
     np.savetxt(f"{input_folder}/mesh_grid_chord.txt", mesh_grid[0])
     np.savetxt(f"{input_folder}/mesh_grid_radial.txt", mesh_grid[1])
     np.savetxt(f"{input_folder}/mesh_grid_height.txt", mesh_grid[2])
-    
+
     return vibration_index, thrust_coeff
 
 def random_uniform_airfoils(min_bounds, max_bounds):
@@ -540,7 +544,7 @@ if __name__ == "__main__":
     MUTPB = user_defined["Mutation_Prob"]
     
     ref_points = tools.uniform_reference_points(NOBJ, P)
-    
+    MU
     creator.create("FitnessSingle", base.Fitness, weights=(-1.0,))
     creator.create("Individual", list, fitness=creator.FitnessSingle)
     
@@ -560,7 +564,7 @@ if __name__ == "__main__":
     toolbox.register("evaluate", evaluate_func)
     toolbox.register("mate", tools.cxUniform, indpb = CXPB)
     toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 5.0, indpb = 0.4)
-    toolbox.register("select", tools.selBest, k = MU/2)
+    toolbox.register("select", tools.selTournament, tournsize = int(np.ceil(MU/4)))
     with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "w") as output_file:
         output_file.write(f"Datetime Vibration_index Power_coeff Thrust_coeff\n")
         print("Creating the Thrust and Vibration file \n")
