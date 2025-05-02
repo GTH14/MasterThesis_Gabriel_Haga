@@ -1,60 +1,52 @@
-ge92sos@TULRHST-HT150:~/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/05_Simulation_propeller$ source ../../../Optimization_Env/bin/activate
-(Optimization_Env) ge92sos@TULRHST-HT150:~/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/05_Simulation_propeller$ python simulation_propeller.py
+Updated geometry in:     0.007 s.
+
+--> Step   360 of   361 simulation time:    0.0499
+Elapsed wall time:  1171.387
+Assembled linear system in:     0.168 s.
+Solved linear system in:     0.064 s.
+Updated wake in:     3.181 s.
+Updated geometry in:     0.012 s.
+
+--> Step   361 of   361 simulation time:    0.0500
+Elapsed wall time:  1175.185
+Assembled linear system in:     0.197 s.
+Solved linear system in:     0.064 s.
+Updated wake in:     3.113 s.
+Updated geometry in:     0.000 s.
+
+\\\\\\\\\\  Computations Finished \\\\\\\\\\
+Completed all computations in  1179.097 s
+
+<<<<<< DUST end <<<<<<
 
 
+>>>>>> DUST POSTPROCESSOR beginning >>>>>>
 
 
+Reading input parameters from file "dust_post.in"
 
 
+++++++++++ Analysis: 1 visualization
 
 
+++++++++++ Visualization done
 
 
+++++++++++ Analysis: 2 visualization
 
 
+++++++++++ Visualization done
 
 
+++++++++++ Analysis: 3 integral loads
+
+  Analysing the following components:
+   1) propeller_yang
+
+++++++++++ Integral loads done
 
 
+<<<<<< DUST POSTPROCESSOR end       <<<<<<
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+(Optimization_Env) ge92sos@TULRHST-HT180:~/master_thesis_gabriel_haga/02_Aerodynamic_studies/08_Comparison_papers/05_Simulation_propeller$ cd
+(Optimization_Env) ge92sos@TULRHST-HT180:~$
