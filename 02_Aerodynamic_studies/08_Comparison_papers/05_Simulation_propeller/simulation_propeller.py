@@ -220,8 +220,8 @@ mesh_params = {
                              0.08319845,  0.06246967],
                             [-0.10623434, -0.00613739, -0.01073507,  0.04907101,  0.03577887,
                              0.08319845,  0.06246967]],
-        "number_points_chord" : 30,
-        "number_points_radial" : 25,
+        "number_points_chord" : 35,
+        "number_points_radial" : 30,
         "total_radius" : radius,
         "radial_section_pos" : [0, pos1, 1],
         "offset_radial" : offset
@@ -233,7 +233,7 @@ mesh_params = {
 n_blades = 2
 rot_rate = 6000
 free_speed = 20
-step_angle = 5
+step_angle = 3
 num_rotation = 5
 num_step = int(5*360/step_angle+1)
 time_step = step_angle/360*60/rot_rate
