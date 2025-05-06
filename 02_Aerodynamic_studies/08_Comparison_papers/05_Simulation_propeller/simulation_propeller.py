@@ -225,8 +225,8 @@ mesh_params = {
                              0.13356781, -0.0222754 ],
                             [-0.09674852, -0.01351113, -0.0084045 ,  0.06236073, -0.00848467,
                              0.13356781, -0.0222754 ]],
-        "number_points_chord" : 30,
-        "number_points_radial" : 30, 
+        "number_points_chord" : 20,
+        "number_points_radial" : 26, 
         "total_radius" : radius,
         "radial_section_pos" : [0, pos1, 1],
         "offset_radial" : offset
@@ -255,7 +255,7 @@ rot_axis = "(/" + str(rot_axis.tolist())[1:-2] + "/)"
 # =============================================================================
 results_folder = "/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "propeller_Yang_no_add_twist_refined"
+name_std = "propeller_Yang_refined"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
@@ -303,13 +303,13 @@ if cur_dir != input_folder:
 #dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
 #dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
 
-#dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
-#dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
-#dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
+dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
+dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
+dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
     
-dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
-dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
-dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+#dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+#dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+#dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
 
 subprocess.run(dust_pre)
 subprocess.run(dust)
