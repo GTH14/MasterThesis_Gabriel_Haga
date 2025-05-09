@@ -41,24 +41,24 @@ for angle in angles:
     
     cp_lower = (pressure_lower-P0)/(1/2*rho*(rot_rate*pos_radial)**2)
     cp_upper = (pressure_upper-P0)/(1/2*rho*(rot_rate*pos_radial)**2)
-#    ax = plt.axes
-#    plt.figure(counter)
-#    plt.title(f"Pressure distribution for {angle} deg)")
-#    plt.plot(chord_upper, cp_upper, label = "upper_surface")
-#    plt.plot(chord_lower, cp_lower, label = "lower_surface")
-#    plt.plot(chord_cfd_upper, cp_cfd_upper, label = "upper_surface CFD")
-#    plt.plot(chord_cfd_lower, cp_cfd_lower, label = "lower_surface CFD")
-#    plt.legend()
-#    plt.ylim([-7,3])
-#    counter+=1
+    ax = plt.axes
+    plt.figure(counter)
+    plt.title(f"Pressure distribution for {angle} deg)")
+    plt.plot(chord_upper, cp_upper, label = "upper_surface")
+    plt.plot(chord_lower, cp_lower, label = "lower_surface")
+    plt.plot(chord_cfd_upper, cp_cfd_upper, label = "upper_surface CFD")
+    plt.plot(chord_cfd_lower, cp_cfd_lower, label = "lower_surface CFD")
+    plt.legend()
+    plt.ylim([-7,3])
+    counter+=1
     
 # =============================================================================
 #     Thrust coefficient comparison
 # =============================================================================
 file_experimental_thrust = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/Yang_Thrust_data/CT_azimuth_experimental.csv"
 file_CFD_thrust = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/Yang_Thrust_data/CT_azimuth_CFD.csv"
-file_thrust = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/Yang_Thrust_data/post_dat_loads_base.dat"
-file_thrust1 = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/post_dat_loads_base.dat"
+file_thrust = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/Yang_Thrust_data/post_dat_loads_base_refined.dat"
+file_thrust1 = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/Yang_Thrust_data/post_dat_loads_base.dat"
 #file_thrust1 = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation/post_dat_loads_base.csv"
 loads, times = load_extract(file_thrust, start_index = 216)
 loads1, times1 = load_extract(file_thrust1, start_index = 216)
@@ -67,13 +67,14 @@ loads_CFD, azimuth_CFD = read_loads_data_csv(file_CFD_thrust)
 
 
 rps = rpm/60
-thrust = loads[:, 2]/(rho*np.pi*0.103**4*rot_rate**2)
+thrust = loads[:, 2]/(rho*np.pi*0.103**4*rps**2)
 thrust1 = loads1[:, 2]/(rho*np.pi*0.103**4*rot_rate**2)
 thrust_new = loads[:, 2]*np.cos(-10*np.pi/180) + loads[:, 0]*np.sin(-10*np.pi/180)
 x_force = loads[:, 0]
 thrust_new /= (rho*np.pi*0.103**4*rot_rate**2)
 plt.figure(100)
 plt.plot(times*360*rps-3*360, thrust)
+plt.plot(times*360*rps-3*360, thrust1)
 plt.plot(azimuth_experimental, loads_experimental)
 plt.plot(azimuth_CFD, loads_CFD)
 #plt.plot(times1*360*rps-3*360, loads[:, 2]*np.cos(-10*np.pi/180) + loads[:, 0]*np.sin(-10*np.pi/180))

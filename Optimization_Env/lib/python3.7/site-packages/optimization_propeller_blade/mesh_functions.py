@@ -619,6 +619,7 @@ def mesh_generator_thick_camber_coeffs(params):
 #   Calculating the distributions and the airfoil shape
 # =============================================================================
     if params["type_radial_dist"] == "bspline":
+#        print(chord_control_points)
         chord_dist = create_curve_bspline(chord_control_points, number_radial_generate)
         twist_dist = -create_curve_bspline(twist_control_points, number_radial_generate)
         quarter_chord_pos = create_curve_bspline(quarter_pos_control_points, number_radial_generate)
@@ -985,7 +986,7 @@ def mesh_files_airfoil_coeffs(params, name_file, save_folder):
 
 
 def create_curve_bspline(ctrl_points, num_radial):
-    
+#    print(ctrl_points)
     num_ctrl_points = len(ctrl_points)
     curve = BSpline.Curve()
     curve.degree = 3
@@ -1070,20 +1071,20 @@ if __name__ == "__main__":
     
     # Set degree
     curve.degree = 3
-    pos_radial = np.linspace(0, 1, 7)
-    weights = [0.6, 0.8, 0.7, 0.3, 0.5, 0.5, 0.5]
+    pos_radial = np.linspace(0, 1, 5)
+    weights = [0.4, 0.20343126, 0.11705792, 0.30743786, 0.05]
     
-    curve_func = create_curve_bspline(weights, 100)
+    curve_func = create_curve_bspline(weights, 300)
     
     # Set control points
     curve.ctrlpts = np.column_stack((pos_radial, weights)).tolist()
     
     # Set knot vector
-    knots_mid = np.linspace(0, 1, 7+4 - 6)
+    knots_mid = np.linspace(0, 1, len(weights)+4 - 6)
     knots = np.concatenate(([0, 0, 0], knots_mid, [1, 1, 1]))
     curve.knotvector = knots
     # Set evaluation delta (controls the number of curve points)
-    curve.delta = 0.01
+    curve.delta = 1/300
     
     # Get curve points (the curve will be automatically evaluated)
     curve_points = np.array(curve.evalpts)

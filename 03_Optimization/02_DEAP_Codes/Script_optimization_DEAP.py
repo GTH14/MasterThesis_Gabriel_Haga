@@ -64,6 +64,7 @@ user_defined = {
         "remove_data_end_index" : 10,
         "mean_thrust_0" : 6000, # N
         "vibration_index_0" : 8000,
+        "curve_fit_method" : "bspline",
         
         # Geometric parameters
         "total_radius" : 2.1,
@@ -76,16 +77,16 @@ user_defined = {
         
         # Optimization parameters
         "Num_Generations" : 20, 
-        "Pop_Size" : 250,
+        "Pop_Size" : 290,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.3, # Probability of mutation happen
         
         # Folders to save simulation files
-        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3",starting_time+"_optimization_results"),
+        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
-        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3",starting_time+"_optimization_results", "Solver"),
-        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3",  starting_time+"_optimization_results", "Post"),
-        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_ch4tw2sw2airfoil3", starting_time+"_optimization_results","Input_files"),
+        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3",starting_time+"_optimization_results", "Solver"),
+        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3",  starting_time+"_optimization_results", "Post"),
+        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3", starting_time+"_optimization_results","Input_files"),
         }
 
 # =============================================================================
@@ -95,16 +96,16 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05, 0.05]),
                      "max" : np.array([0.7, 0.7, 0.7, 0.05])
                          },
 
-          "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180, -5*np.pi/180]),
-                      "max" : np.array([20*np.pi/180, 20*np.pi/180, 20*np.pi/180])
+          "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180, -5*np.pi/180, -5*np.pi/180]),
+                      "max" : np.array([20*np.pi/180, 20*np.pi/180, 20*np.pi/180, 20*np.pi/180])
                       },
           
-          "sweeps" : {"min" : np.array([-0.1, -0.1]),
-                      "max" : np.array([0.4, 0.4])
+          "sweeps" : {"min" : np.array([-0.1, -0.1, -0.1, -0.1]),
+                      "max" : np.array([0.4, 0.4, 0.4, 0.4])
                       },
           
-          "anhedral" : {"min" : np.array([-0.1, -0.1]),
-                        "max" : np.array([0.4, 0.4])
+          "anhedral" : {"min" : np.array([-0.1, -0.1, -0.1, -0.1]),
+                        "max" : np.array([0.4, 0.4, 0.4, 0.4])
                         },
           
           "camber" : {"min" : np.array([[0., 0., 0.],
@@ -128,9 +129,9 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05, 0.05]),
           }   
 baseline_params = {
         "chords" : np.array([0.2, 0.2, 0.2, 0.2]), 
-        "twists" : np.array([0*3.14/180, 0*3.14/180, 0*3.14/180]),
-        "sweeps" : np.array([0., 0., 0.]),
-        "anhedral" : np.array([0., 0., 0.]),
+        "twists" : np.array([0*3.14/180, 0*3.14/180, 0*3.14/180, 0*3.14/180]),
+        "sweeps" : np.array([0., 0., 0., 0]),
+        "anhedral" : np.array([0., 0., 0., 0]),
         
         "thickness" :np.array( [[0.41, 0.173541, 0.165304], 
                        [0.41, 0.173541, 0.165304],
@@ -289,17 +290,18 @@ def evaluate_func(individual, ngen):
 # =============================================================================
     global baseline_params
     global bounds
-
+    global user_defined
+    
     mesh_params = dict()
     old_index = 0
-    mesh_params["type_radial_dist"] = "cst"
+    mesh_params["type_radial_dist"] = user_defined["curve_fit_method"]
     for index, name in enumerate(bounds):
         dim = bounds[name]['max'].shape
         length = bounds[name]['max'].size
         mesh_params[name] = np.reshape(individual[old_index:old_index+length], dim)
         old_index += length
     vibe_index, thrust_coeff = output_func(mesh_params, ngen)
-    if isinstance(thrust_coeff, None):
+    if thrust_coeff is None:
         return vibe_index, thrust_coeff
     elif thrust_coeff > 0.015:
         return [vibe_index]

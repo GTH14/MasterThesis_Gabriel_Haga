@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J OpenMDAO_opt
+#SBATCH -J simulation
 #SBATCH -D ./
 #SBATCH -o ./%x.%j.out
 #SBATCH -e ./%x.%j.err
@@ -11,5 +11,5 @@
  
 
 source ../Optimization_Env/bin/activate
-cd ../03_Optimization/00_Codes
-python optimization_script.py
+cd ../02_Aerodynamic_studies/08_Comparison_papers/05_Simulation_propeller
+python simulation_propeller.py

@@ -8,7 +8,7 @@ import numpy as np
 from paraview.simple import *
 #### disable automatic camera reset on 'Show'
 paraview.simple._DisableFirstRenderCameraReset()
-folder = '/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation/propeller_Yang_no_add_twist_refined_post'
+folder = '/scratch/ge92sos/Results/02_Aerodynamic_studies/03_Validation/propeller_Yang_no_add_twist_post'
 radial_pos = 0.07725
 inclination_angle = -10
 angles = np.array([0, 45, 90, 135, 180, 225, 270, 315])
