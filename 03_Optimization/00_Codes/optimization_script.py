@@ -51,12 +51,12 @@ user_defined = {
         "box_length_x" : 3, # Normalized by the radius
         "box_length_y" : 3, # Normalized by the radius
         "box_length_z" : 3, # Normalized by the radius225
-#        "n_harmonic" : 2,
-        
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
-        "mean_thrust_0" : 3000, # N
-        "vibration_index_0" : 10000,
+        "mean_thrust_0" : 6000, # N
+        "vibration_index_0" : 8000,
+        "curve_fit_method" : "bspline",
+                
         "total_radius" : 2.1,
         "offset_radial" : 0.2,
         "number_points_chord" : 20,
@@ -69,7 +69,7 @@ user_defined = {
         "Pop_Size" : 250,
         "Crossover_Prob" : 0.9, # Probability of crossover happen
         "F" : 0.8, # Probability of mutation happen
-        
+
         "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
         "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", "Solver"),
@@ -98,10 +98,10 @@ bounds = {"chords" : [0.05, 0.7],
           "pos_mid_section" : [0.10, 0.90]
           }   
 baseline_params = {
-        "chords" : [0.2, 0.2, 0.2], 
-        "twists" : [0*3.14/180, 0*3.14/180, 0*3.14/180],
-        "sweeps" : [0., 0., 0.],
-        "anhedral" : [0., 0., 0.],
+        "chords" : [0.2, 0.2, 0.2, 0.2, 0.2], 
+        "twists" : [0, 0, 0, 0],
+        "sweeps" : [0., 0., 0., 0.],
+        "anhedral" : [0., 0., 0., 0.],
         
         "thickness" : [[0.41, 0.173541, 0.165304], 
                        [0.41, 0.173541, 0.165304],
@@ -260,7 +260,7 @@ def calculate_outputs(params):
 # =============================================================================
 #    print("Starting new iteration \n")
     mesh_params = params
-    mesh_params["type_radial_dist"] = "cst"
+    mesh_params["type_radial_dist"] = user_defined["curve_fit_method"]
     mesh_params["number_points_chord"] = user_defined["number_points_chord"]
     mesh_params["number_points_radial"] = user_defined["number_points_radial"]
     mesh_params["total_radius"] = user_defined["total_radius"]
