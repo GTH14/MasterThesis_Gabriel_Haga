@@ -100,11 +100,11 @@ bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05, 0.05]),
                       "max" : np.array([20*np.pi/180, 20*np.pi/180, 20*np.pi/180, 20*np.pi/180])
                       },
           
-          "sweeps" : {"min" : np.array([-0.1, -0.1, -0.1, -0.1]),
+          "sweeps" : {"min" : np.array([-0.4, -0.4, -0.4, -0.4]),
                       "max" : np.array([0.4, 0.4, 0.4, 0.4])
                       },
           
-          "anhedral" : {"min" : np.array([-0.1, -0.1, -0.1, -0.1]),
+          "anhedral" : {"min" : np.array([-0.4, -0.4, -0.4, -0.4]),
                         "max" : np.array([0.4, 0.4, 0.4, 0.4])
                         },
           
@@ -331,7 +331,7 @@ def output_func(params, ngen):
     
     root_chord = user_defined["root_chord"]
     mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
-    mesh_params["anhedral"] = np.concatenate(([0], baseline_params["anhedral"]))
+    mesh_params["anhedral"] = np.concatenate(([0], mesh_params["anhedral"]))
     mesh_params["chords"] = np.concatenate(([root_chord], mesh_params["chords"]))
     current_time_fmt = dt.datetime.now().strftime("%Y-%m-%d_%H:%M:%S")
     current_time = dt.datetime.now().strftime("%Y-%m-%d__%H_%M_%S")

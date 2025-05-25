@@ -80,7 +80,7 @@ user_defined = {
 bounds = {"chords" : [0.05, 0.7],
           "twists" : [-5*np.pi/180, 20*np.pi/180],
           "sweeps" : [-0.1, 0.4],
-          "anhedral" : [0, 0.5],
+          "anhedral" : [-0.1, 0.4],
           "camber" : {"min" : np.array([[0., 0., 0.],
                               [0., 0., 0.],
                               [0., 0., 0.]]),
@@ -270,7 +270,7 @@ def calculate_outputs(params):
 #    n_blades = user_defined["n_blades"]
     root_chord = user_defined["root_chord"]
     mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
-    mesh_params["anhedral"] = np.concatenate(([0], baseline_params["anhedral"]))
+    mesh_params["anhedral"] = np.concatenate(([0], mesh_params["anhedral"]))
     mesh_params["chords"] = np.concatenate(([root_chord], mesh_params["chords"]))
 #    mesh_params["twists"] = np.concatenate(([0], baseline_params["anhedral"]))
 #    mesh_params["thickness"] = baseline_params["thickness"]
@@ -466,7 +466,7 @@ if __name__ == "__main__":
             model.add_design_var("blade_opt."+name, lower = bounds[name]["min"], 
                              upper = bounds[name]["max"])
             continue
-        elif name == "anhedral" or name == "pos_mid_section":
+        elif name == "pos_mid_section":
             continue
         model.add_design_var("blade_opt."+name, lower = bounds[name][0], 
                              upper = bounds[name][1])
