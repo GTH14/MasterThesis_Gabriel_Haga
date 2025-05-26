@@ -43,8 +43,8 @@ def read_file():
         for line in data[1:]:
             results.append(list(map(tryFloat, line.strip().split()))[1:])
             
-        print(data[5086+1])
-        return np.array(results)
+        ## print(data[5086+1])
+        return np.array(results), data
 def signal_handler(sig, frame):
     global run
     print("\nStop signal received. Exiting the program.")
@@ -75,14 +75,23 @@ def main():
     ax1.set_title('Generation Mean Vibration Index')
     ax1.set_xlabel('Generation')
     ax1.set_ylabel('Average Vibration Index')
-
+    
+    
+    fig3, ax3 = plt.subplots()
+#    line1, = ax1.scatter([], [], 'b')
+    ax3.set_title('Pareto front')
+    ax3.set_xlabel('Thrust coefficient [-]')
+    ax3.set_ylabel('Vibration Index [-]')
+    ax3.invert_yaxis()
     stats = []
 
-    current_content = read_file()
+    current_content, raw_data = read_file()
     current_length = len(current_content)
     
-    print(min(abs(current_content[:, 0])))
-    print(np.argwhere(abs(current_content[:, 0]) == min(abs(current_content[:, 0]))))
+    index_min_vibration = np.argwhere(abs(current_content[:, 0]-1.477) == min(abs(current_content[:, 0]-1.477)))[0][0]
+    print(min(abs(current_content[:, 0]-1.477)))
+    print(index_min_vibration)
+    print(raw_data[index_min_vibration+1])
 #    iter_num = np.arange((current_length-249), current_length + 1, 1)
     iter_num = np.arange(1, current_length + 1, 1)
     
@@ -98,6 +107,8 @@ def main():
     gen_num = np.arange(1, floor(len(current_content)/pop_size)+1, 1)
     if len(gen_num) != 0:
         ax1.errorbar(gen_num, stats[:,0], yerr= stats[:,1], fmt='o', ecolor='r', capsize=5)
+    
+    ax3.scatter(current_content[:, 2], current_content[:, 0])
     
     plt.show()
 
