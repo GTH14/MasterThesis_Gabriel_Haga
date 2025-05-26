@@ -2,7 +2,7 @@ from paraview.simple import *
 import numpy as np
 import os
 
-def run_pressure_analysis(folder, initial_step, step_angle, inclination_angle, radial_pos):
+def run_pressure_analysis(folder, initial_step, step_angle, inclination_angle, radial_pos,name_out_file):
     angles = np.array([0, 45, 90, 135, 180, 225, 270, 315])
     steps = list(map(int, angles / step_angle + initial_step))
     angles_list = list(map(int, angles))
@@ -53,7 +53,7 @@ def run_pressure_analysis(folder, initial_step, step_angle, inclination_angle, r
         AssignViewToLayout(view=lineChartView1, layout=layout1, hint=0)
 
         # Export CSV
-        export_path = os.path.join(folder, f'pressure_dist_no_twist_{current_angle:04d}.csv')
+        export_path = os.path.join(folder, name_out_file+f'{current_angle:04d}.csv')
         ExportView(export_path, view=lineChartView1, RealNumberPrecision=12)
 
         print(f"Exported: {export_path}")
