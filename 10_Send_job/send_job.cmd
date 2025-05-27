@@ -1,5 +1,5 @@
 #!/bin/bash
-#SBATCH -J DEAP_bspline_implementation
+#SBATCH -J DEAP_bspline_anhedral
 #SBATCH -D ./
 #SBATCH -o ./%x.%j.out
 #SBATCH -e ./%x.%j.err

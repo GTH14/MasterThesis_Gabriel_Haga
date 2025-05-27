@@ -1,5 +1,6 @@
 import numpy as np
 import matplotlib.pyplot as plt
+from time import sleep
 import csv
 def tryFloat(text):
     """Returns either the float(text) or text itself."""
@@ -53,50 +54,130 @@ def read_loads_data_csv(file_name):
             loads.append(tryFloat(line[1]))
             azimuth.append(tryFloat(line[0]))
     return np.array(loads), azimuth
+
+def calculate_sec_loads(file_name):
+    pressures, chords = read_pressure_dist_csv(file_name)
+    eta_interp = np.linspace(np.pi, 2*np.pi, 20)
+    chord_dist_interp = 1/2*(1+np.cos(eta_interp))
+#    print(chord_dist_interp)1
+    
+    chord = np.array(chords[1:])
+    chord_min = np.min(chord)
+    chord_length = np.max(chord)-chord_min
+    chord -= chord_min
+#    chord /= chord_length
+    chord = chord_length-chord
+#    print(chord)
+    
+    chord = chord.astype(np.float64)
+    pressures = pressures.astype(np.float64)
+    index_upper = np.arange(1, len(chord), 2)
+    index_lower = np.arange(0, len(chord), 2)
+    
+    chord_upper = np.flip(chord[index_upper])
+    chord_lower = np.flip(chord[index_lower])
+    
+    pressures_upper = np.flip(np.array(pressures[index_upper]))
+    pressures_lower = np.flip(np.array(pressures[index_lower]))
+    
+    pressures_upper_interp = np.interp(chord_dist_interp, chord_upper, pressures_upper) 
+    pressures_lower_interp = np.interp(chord_dist_interp, chord_lower, pressures_lower) 
+    
+    diff_pressure = pressures_lower_interp - pressures_upper_interp
+#        print(diff_cp)
+    diff_chord = np.diff(chord_dist_interp)
+#    print(diff_pressure[:-1])
+#    print(diff_pressure[1:])
+    trapezoid_areas = diff_chord*(diff_pressure[:-1] + diff_pressure[1:])/2
+#    print(trapezoid_areas)
+    sec_lift = np.sum(trapezoid_areas)
+#    plt.figure(1)
+#    plt.plot(chord_upper, pressures_upper)
+#    plt.plot(chord_lower, pressures_lower)
+#    plt.show()
+#    sleep(2)
+#    plt.close(1)
+    return sec_lift
+
 if __name__ == "__main__":
-    file1 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base.dat"
-    file2 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base_ref_rotor_01.dat"
-    file3 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base_ref_propeller.dat"
-    file4 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base_ref_rotor.dat"
+    angles = np.array([0, 10, 20 , 30, 40, 50, 60 ,70, 80, 90, 100, 120,
+                       130, 140, 150, 160, 170, 180, 190, 200, 210, 220,
+                       230, 240, 250, 260, 270, 280, 290, 300, 310, 320,
+                       330, 350])
+    radial_positions =np.array([0.2    , 0.31875, 0.4375 , 0.55625, 0.675  , 0.79375, 0.9125 ,
+       1.03125, 1.15   , 1.26875, 1.3875 , 1.50625, 1.625  , 1.74375,
+       1.8625 , 1.98125, 2.1    ])
     
-    loads1, time1 = load_extract(file1, start_index=200)
-    loads2, time2 = load_extract(file2, start_index=200)
-    loads3, time3 = load_extract(file3, start_index=200)
-    loads4, time4 = load_extract(file4, start_index=200)
+    lift_dist = np.zeros((len(angles), len(radial_positions)))
     
-    plt.figure(1)
-    plt.plot(time1, loads1[:, 0], linestyle="--", label = "ref_MovBody00")
-    plt.plot(time2, loads2[:, 0], linestyle=":", label = "ref_rotor_01")
-    plt.plot(time3, loads3[:, 0], linestyle=":", label = "ref_propeller")
-    plt.plot(time4, loads4[:, 0], label = "ref_rotor")
-    plt.legend()
-    plt.figure(2)
-    plt.plot(time1, loads1[:, 1], linestyle="--", label = "ref_MovBody00")
-    plt.plot(time2, loads2[:, 1], linestyle=":", label = "ref_rotor_01")
-    plt.plot(time3, loads3[:, 1], linestyle=":", label = "ref_propeller")
-    plt.plot(time4, loads4[:, 1], label = "ref_rotor")
-    plt.legend()
-    plt.figure(3)
-    plt.plot(time1, loads1[:, 2], linestyle="--", label = "ref_MovBody00")
-    plt.plot(time2, loads2[:, 2], linestyle=":", label = "ref_rotor_01")
-    plt.plot(time3, loads3[:, 2], linestyle=":", label = "ref_propeller")
-    plt.plot(time4, loads4[:, 2], label = "ref_rotor")
-    plt.legend()
-    plt.figure(4)
-    plt.plot(time1, loads1[:, 3], linestyle="--", label = "ref_MovBody00")
-    plt.plot(time2, loads2[:, 3], linestyle=":", label = "ref_rotor_01")
-    plt.plot(time3, loads3[:, 3], linestyle=":", label = "ref_propeller")
-    plt.plot(time4, loads4[:, 3], label = "ref_rotor")
-    plt.legend()
-    plt.figure(5)
-    plt.plot(time1, loads1[:, 4], linestyle="--", label = "ref_MovBody00")
-    plt.plot(time2, loads2[:, 4], linestyle=":", label = "ref_rotor_01")
-    plt.plot(time3, loads3[:, 4], linestyle=":", label = "ref_propeller")
-    plt.plot(time4, loads4[:, 4], label = "ref_rotor")
-    plt.legend()
-    plt.figure(6)
-    plt.plot(time1, loads1[:, 5], linestyle="--", label = "ref_MovBody00")
-    plt.plot(time2, loads2[:, 5], linestyle=":", label = "ref_rotor_01")
-    plt.plot(time3, loads3[:, 5], linestyle=":", label = "ref_propeller")
-    plt.plot(time4, loads4[:, 5], label = "ref_rotor")
-    plt.legend()
+    base_file_name = "/home/HT/ge92sos/Results/03_Optimization/2025-05-09__14_44_49_analysis_results/pressure_dists/pressure_dist_"
+    
+    
+    for index_rad, radial_pos in enumerate(radial_positions):
+        for index_angle, angle in enumerate(angles):
+            file_name = base_file_name + f"{radial_pos:0.3f}m_{angle:04d}deg.csv"
+            
+            lift_dist[index_angle, index_rad] = calculate_sec_loads(file_name)
+            if lift_dist[index_angle, index_rad] > 100000:
+                lift_dist[index_angle, index_rad] = 0
+            
+    radial_pos_mesh, angles_mesh = np.meshgrid(radial_positions, angles)
+    
+    #    fig = plt.figure(figsize = (12,4))
+    #    
+#    ax = fig.add_subplot(121, projection='polar')
+#    
+    fig, ax = plt.subplots(subplot_kw=dict(projection='polar'))
+#    ax.scatter(radial_pos_mesh, angles_mesh, lift_dist)
+    
+
+    x = radial_pos_mesh*np.cos(np.radians(angles_mesh))
+    y = radial_pos_mesh*np.sin(np.radians(angles_mesh))
+    ax.contourf(np.radians(angles_mesh), radial_pos_mesh, lift_dist, cmap = 'hsv')
+    cbar = fig.colorbar()
+#    file1 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base.dat"
+#    file2 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base_ref_rotor_01.dat"
+#    file3 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base_ref_propeller.dat"
+#    file4 = "/scratch/ge92sos/Results/03_Optimization/2025-04-09__14_11_29_optimization_results/Post/post_dat_loads_base_ref_rotor.dat"
+#    
+#    loads1, time1 = load_extract(file1, start_index=200)
+#    loads2, time2 = load_extract(file2, start_index=200)
+#    loads3, time3 = load_extract(file3, start_index=200)
+#    loads4, time4 = load_extract(file4, start_index=200)
+#    
+#    plt.figure(1)
+#    plt.plot(time1, loads1[:, 0], linestyle="--", label = "ref_MovBody00")
+#    plt.plot(time2, loads2[:, 0], linestyle=":", label = "ref_rotor_01")
+#    plt.plot(time3, loads3[:, 0], linestyle=":", label = "ref_propeller")
+#    plt.plot(time4, loads4[:, 0], label = "ref_rotor")
+#    plt.legend()
+#    plt.figure(2)
+#    plt.plot(time1, loads1[:, 1], linestyle="--", label = "ref_MovBody00")
+#    plt.plot(time2, loads2[:, 1], linestyle=":", label = "ref_rotor_01")
+#    plt.plot(time3, loads3[:, 1], linestyle=":", label = "ref_propeller")
+#    plt.plot(time4, loads4[:, 1], label = "ref_rotor")
+#    plt.legend()
+#    plt.figure(3)
+#    plt.plot(time1, loads1[:, 2], linestyle="--", label = "ref_MovBody00")
+#    plt.plot(time2, loads2[:, 2], linestyle=":", label = "ref_rotor_01")
+#    plt.plot(time3, loads3[:, 2], linestyle=":", label = "ref_propeller")
+#    plt.plot(time4, loads4[:, 2], label = "ref_rotor")
+#    plt.legend()
+#    plt.figure(4)
+#    plt.plot(time1, loads1[:, 3], linestyle="--", label = "ref_MovBody00")
+#    plt.plot(time2, loads2[:, 3], linestyle=":", label = "ref_rotor_01")
+#    plt.plot(time3, loads3[:, 3], linestyle=":", label = "ref_propeller")
+#    plt.plot(time4, loads4[:, 3], label = "ref_rotor")
+#    plt.legend()
+#    plt.figure(5)
+#    plt.plot(time1, loads1[:, 4], linestyle="--", label = "ref_MovBody00")
+#    plt.plot(time2, loads2[:, 4], linestyle=":", label = "ref_rotor_01")
+#    plt.plot(time3, loads3[:, 4], linestyle=":", label = "ref_propeller")
+#    plt.plot(time4, loads4[:, 4], label = "ref_rotor")
+#    plt.legend()
+#    plt.figure(6)
+#    plt.plot(time1, loads1[:, 5], linestyle="--", label = "ref_MovBody00")
+#    plt.plot(time2, loads2[:, 5], linestyle=":", label = "ref_rotor_01")
+#    plt.plot(time3, loads3[:, 5], linestyle=":", label = "ref_propeller")
+#    plt.plot(time4, loads4[:, 5], label = "ref_rotor")
+#    plt.legend()

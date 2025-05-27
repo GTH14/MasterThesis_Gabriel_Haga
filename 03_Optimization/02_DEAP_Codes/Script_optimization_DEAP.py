@@ -77,16 +77,16 @@ user_defined = {
         
         # Optimization parameters
         "Num_Generations" : 20, 
-        "Pop_Size" : 290,
+        "Pop_Size" : 330,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.3, # Probability of mutation happen
         
         # Folders to save simulation files
-        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3",starting_time+"_optimization_results"),
+        "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4anh4airfoil3",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
-        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3",starting_time+"_optimization_results", "Solver"),
-        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3",  starting_time+"_optimization_results", "Post"),
-        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4airfoil3", starting_time+"_optimization_results","Input_files"),
+        "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4anh4airfoil3",starting_time+"_optimization_results", "Solver"),
+        "results_dir_post" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4anh4airfoil3",  starting_time+"_optimization_results", "Post"),
+        "results_dir_inputs" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_ch5tw4sw4anh4airfoil3", starting_time+"_optimization_results","Input_files"),
         }
 
 # =============================================================================
