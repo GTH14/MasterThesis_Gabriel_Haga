@@ -80,7 +80,7 @@ user_defined = {
 bounds = {"chords" : [0.05, 0.7],
           "twists" : [-5*np.pi/180, 20*np.pi/180],
           "sweeps" : [-0.1, 0.4],
-          "anhedral" : [-0.1, 0.4],
+          "anhedral" : [ -20*np.pi/180, 20*np.pi/180,],
           "camber" : {"min" : np.array([[0., 0., 0.],
                               [0., 0., 0.],
                               [0., 0., 0.]]),

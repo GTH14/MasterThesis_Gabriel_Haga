@@ -88,8 +88,8 @@ def main():
     current_content, raw_data = read_file()
     current_length = len(current_content)
     
-    index_min_vibration = np.argwhere(abs(current_content[:, 0]-1.477) == min(abs(current_content[:, 0]-1.477)))[0][0]
-    print(min(abs(current_content[:, 0]-1.477)))
+    index_min_vibration = np.argwhere(abs(current_content[:, 0]) == min(abs(current_content[:, 0])))[0][0]
+    print(min(abs(current_content[:, 0])))
     print(index_min_vibration)
     print(raw_data[index_min_vibration+1])
 #    iter_num = np.arange((current_length-249), current_length + 1, 1)
