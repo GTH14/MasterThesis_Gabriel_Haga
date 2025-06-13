@@ -726,7 +726,7 @@ def mesh_generator_thick_camber_coeffs(params):
 
     mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
                                                       2*number_points_chord+1, number_points_radial,
-                                                      quarter_chord_pos_interp)
+                                                      quarter_chord_pos_interp, root_angle=-1)
     
     mesh_with_anhedral = anhedral_function(mesh_final_corrected_pitch, 2*number_points_chord+1, 
                                            anhedral_dist_interp)
