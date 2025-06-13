@@ -996,7 +996,7 @@ def create_curve_bspline(ctrl_points, num_radial):
     
     knots_mid = np.linspace(0, 1, num_ctrl_points+4 - 6)
     knots = np.concatenate(([0, 0, 0], knots_mid, [1, 1, 1]))
-    print(knots)
+
     curve.knotvector = knots
     
     curve.delta = 1/(num_radial)

@@ -92,6 +92,12 @@ def main():
     print(min(abs(current_content[:, 0])))
     print(index_min_vibration)
     print(raw_data[index_min_vibration+1])
+    
+    thrust_coeff = 0.0397 # Put the desire thrust coeff
+    index_chosen_thrust = np.argwhere(abs(current_content[:, 2]-thrust_coeff) == min(abs(current_content[:, 2]-thrust_coeff)))[0][0]
+    print(min(abs(current_content[:, 2]-thrust_coeff)))
+    print(index_chosen_thrust)
+    print(raw_data[index_chosen_thrust+1])
 #    iter_num = np.arange((current_length-249), current_length + 1, 1)
     iter_num = np.arange(1, current_length + 1, 1)
     

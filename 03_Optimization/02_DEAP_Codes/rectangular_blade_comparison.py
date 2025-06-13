@@ -104,7 +104,7 @@ for dict_type in dict_types:
 mesh_params = {
         "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
 #        "twists" : [0, 0.01, 0.03, 0.05],
-        "twists" : [0.21453735, 0.11353276, 0.26343332, 0.08492114],
+        "twists" : [0.21453735-0.017453292519943295, 0.11353276-0.017453292519943295, 0.26343332-0.017453292519943295, 0.08492114-0.017453292519943295],
         "sweeps" : [0, 0, 0, 0],
         "anhedral" : [0, 0.0, 0.0],
         "camber" : [[0.06616337, 0.00984301, 0.10060965],
@@ -125,7 +125,7 @@ mesh_params = {
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/01_Comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Optimal_solution_no_swept"
+name_std = "Optimal_solution_no_swept_thrust"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
