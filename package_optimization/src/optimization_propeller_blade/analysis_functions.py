@@ -118,7 +118,7 @@ if __name__ == "__main__":
     rot_rate = 62
     numerator_thrust = (1/2*rho*np.pi*radius**4*rot_rate**2)
     
-    loads,times = load_extract("z:\TUM-PC\MasterThesis\Optimal_solution_no_swept_post\post_dat_loads_base.dat")
+    loads,times = load_extract("Z:/TUM-PC/MasterThesis/03_Optimization_results/Optimal_solution_no_swept_thrust_post/post_dat_loads_base.dat")
     mean_thrust = np.mean(loads[:, 2])
     coeff_thrust = mean_thrust/numerator_thrust
     
