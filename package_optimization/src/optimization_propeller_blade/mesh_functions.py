@@ -377,7 +377,7 @@ def set_axes_equal(ax):
     ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
     ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
 
-def mesh_generator_airfoil_coeffs(params):
+def mesh_generator_airfoil_coeffs(params, pitch_angle=1):
 # =============================================================================
 #     Function mesh generator using upper and lower surface coeffs:
 #     Using parameters within a dictionary
@@ -549,7 +549,7 @@ def mesh_generator_airfoil_coeffs(params):
     
     mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
                                                       2*number_points_chord+1, number_points_radial,
-                                                      quarter_chord_pos_interp, root_angle=-1)
+                                                      quarter_chord_pos_interp, root_angle=pitch_angle)
     mesh_with_anhedral = anhedral_function(mesh_final_corrected_pitch, 2*number_points_chord+1, 
                                            anhedral_dist_interp)
     mesh_final = mesh_with_anhedral
@@ -563,7 +563,7 @@ def mesh_generator_airfoil_coeffs(params):
     mesh_final = np.transpose(mesh_final)
     return mesh_final, mesh_final_grid_format
 
-def mesh_generator_thick_camber_coeffs(params):
+def mesh_generator_thick_camber_coeffs(params,pitch_angle=1):
 # =============================================================================
 #     Function mesh generator using thick and camber to generate aifoils:
 #     Using parameters within a dictionary
@@ -726,7 +726,7 @@ def mesh_generator_thick_camber_coeffs(params):
 
     mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
                                                       2*number_points_chord+1, number_points_radial,
-                                                      quarter_chord_pos_interp, root_angle=-1)
+                                                      quarter_chord_pos_interp, root_angle=pitch_angle)
     
     mesh_with_anhedral = anhedral_function(mesh_final_corrected_pitch, 2*number_points_chord+1, 
                                            anhedral_dist_interp)
@@ -924,7 +924,7 @@ def mesh_generator_airfoil_coeffs_mod_prop(params):
     mesh_final = np.transpose(mesh_final)
     return mesh_final, mesh_final_grid_format
 
-def mesh_files_thick_camber_coeffs(params, name_file, save_folder):
+def mesh_files_thick_camber_coeffs(params, name_file, save_folder, pitch_angle=0):
 # =============================================================================
 #     Runs all the necessary function to define the mesh (rr and ee matrices)
 #    and save them in dat files
@@ -941,7 +941,7 @@ def mesh_files_thick_camber_coeffs(params, name_file, save_folder):
 #    -connectivity_matrix: list or array numpy
 #       List of the indices that define a element on the mesh
 # =============================================================================
-    mesh_res, mesh_res_grid_format = mesh_generator_thick_camber_coeffs(params)
+    mesh_res, mesh_res_grid_format = mesh_generator_thick_camber_coeffs(params, pitch_angle=pitch_angle)
     connectivty_matrix = create_connectivity_matrix(params["number_points_chord"],
                                                 params["number_points_radial"])
 #    ax = plt.figure().add_subplot(projection='3d')
@@ -954,7 +954,7 @@ def mesh_files_thick_camber_coeffs(params, name_file, save_folder):
     np.savetxt(f"{save_folder}/{name_file}ee.dat", connectivty_matrix, fmt=['%d', '%d', '%d', '%d'])
     return mesh_res, mesh_res_grid_format, connectivty_matrix
 
-def mesh_files_airfoil_coeffs(params, name_file, save_folder):
+def mesh_files_airfoil_coeffs(params, name_file, save_folder, pitch_angle=0):
 # =============================================================================
 #     Runs all the necessary function to define the mesh (rr and ee matrices)
 #    and save them in dat files
@@ -971,7 +971,7 @@ def mesh_files_airfoil_coeffs(params, name_file, save_folder):
 #    -connectivity_matrix: list or array numpy
 #       List of the indices that define a element on the mesh
 # =============================================================================
-    mesh_res, mesh_res_grid_format = mesh_generator_airfoil_coeffs(params)
+    mesh_res, mesh_res_grid_format = mesh_generator_airfoil_coeffs(params,pitch_angle=pitch_angle)
     connectivty_matrix = create_connectivity_matrix(params["number_points_chord"],
                                                 params["number_points_radial"])
 #    ax = plt.figure().add_subplot(projection='3d')
