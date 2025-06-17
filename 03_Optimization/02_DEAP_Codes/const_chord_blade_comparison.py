@@ -127,7 +127,7 @@ mesh_params = {
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/01_Comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Optimal_solution_no_swept_thrust"
+name_std = "Optimal_solution_no_swept_no_chord_thrust"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
