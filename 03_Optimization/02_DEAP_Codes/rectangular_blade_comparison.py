@@ -6,6 +6,7 @@ import subprocess
 
 from optimization_propeller_blade import mesh_functions as mf
 from optimization_propeller_blade import interface_functions as interf
+from optimization_propeller_blade import analysis_functions as afun
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
 
 user_defined = {
@@ -171,3 +172,13 @@ dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
 subprocess.run(dust_pre)
 subprocess.run(dust)
 subprocess.run(dust_post)
+
+file_name = dict_post["Data name information"]["basename"]+"_"+dict_post["analysis_loads"]["name"]+".dat"
+radius = 2.1
+offset_radius = 0.2
+rho = 1.225
+rot_rate = 62
+
+numerator_thrust = (1/2*rho*np.pi*(radius+offset_radius)**4*rot_rate**2)
+loads,times = afun.load_extract(file_name, start_index=216, end_index=10)
+coeff_thrust = np.mean(loads[:, 2])/numerator_thrust
