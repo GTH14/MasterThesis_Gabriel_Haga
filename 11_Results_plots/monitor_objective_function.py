@@ -96,9 +96,9 @@ def main():
     print("Maximum vibration index info: "+raw_data[index_max_vibration+1])
     
     # Used if you want use a other optimal solution
-    thrust_coeff = 0.03883 # Put the desire thrust coeff
-    index_chosen_thrust = np.argwhere(abs(current_content[:, 2]-thrust_coeff) == min(abs(current_content[:, 2]-thrust_coeff)))[0][0]
-    print("Chosen point info: " + raw_data[index_chosen_thrust+1])
+    index_vibration_chosen = 1.477 # Put the desire thrust coeff
+    index_chosen = np.argwhere(abs(current_content[:, 0]-index_vibration_chosen) == min(abs(current_content[:, 0]-index_vibration_chosen)))[0][0]
+    print("Chosen point info: " + raw_data[index_chosen+1])
     
 #    iter_num = np.arange((current_length-249), current_length + 1, 1)
     iter_num = np.arange(1, current_length + 1, 1)

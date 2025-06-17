@@ -76,7 +76,7 @@ user_defined = {
         "root_chord" : 0.4, # [m]
         
         # Optimization parameters
-        "Num_Generations" : 20, 
+        "Num_Generations" : 40, 
         "Pop_Size" : 330,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.3, # Probability of mutation happen
