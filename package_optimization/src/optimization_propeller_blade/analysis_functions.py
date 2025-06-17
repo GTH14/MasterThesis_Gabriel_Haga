@@ -117,11 +117,13 @@ if __name__ == "__main__":
     rho = 1.225
     rot_rate = 62
     numerator_thrust = (1/2*rho*np.pi*radius**4*rot_rate**2)
-    
+    numerator_power = (1/2*rho*np.pi*radius**5*rot_rate**3)
     loads,times = load_extract("Z:/TUM-PC/MasterThesis/03_Optimization_results/Optimal_solution_no_swept_thrust_post/post_dat_loads_base.dat")
-    mean_thrust = np.mean(loads[:, 2])
-    coeff_thrust = mean_thrust/numerator_thrust
     
+    mean_thrust = np.mean(loads[:, 2])
+    power = np.mean(loads[:, 5])*rot_rate
+    coeff_thrust = mean_thrust/numerator_thrust
+    coeff_power = power/(1/2*rho*np.pi*radius**5*rot_rate**3)
     amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
     amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
     amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
@@ -135,6 +137,7 @@ if __name__ == "__main__":
                         (amplitude_my)**2 + (amplitude_mz)**2)/mean_thrust)
     
     print(coeff_thrust)
+    print(coeff_power)
     print(vibration_index)
     numerator_thrust = 206990.6311579562
     

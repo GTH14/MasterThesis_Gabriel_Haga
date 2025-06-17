@@ -187,8 +187,8 @@ def update_user_defined():
     radius = user_defined["total_radius"]+user_defined["offset_radial"]
     rot_rate = user_defined["rot_rate"]
     
-    user_defined["power_coeff_denominator"] = (1/2*rho*np.pi*radius**5*rot_rate**3)
     user_defined["thrust_coeff_denominator"] = (1/2*rho*np.pi*radius**4*rot_rate**2)
+    user_defined["power_coeff_denominator"] = (1/2*rho*np.pi*radius**5*rot_rate**3)
     print(user_defined["thrust_coeff_denominator"])
 update_user_defined()
 # =============================================================================

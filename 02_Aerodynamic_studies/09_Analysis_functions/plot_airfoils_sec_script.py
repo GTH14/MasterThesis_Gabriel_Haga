@@ -9,7 +9,7 @@ camber_weights =  [[0.06616337, 0.00984301, 0.10060965], [0.00614184, 0.59237399
 
 number_chords_generate = 100
 
-chord_normalized_pos = np.linspace(0, 1, number_chords_generate+1)
+# chord_normalized_pos = np.linspace(0, 1, number_chords_generate+1)
 
 lower_surf = np.ones((number_chords_generate, len(radial_section_pos)))
 upper_surf = np.ones((number_chords_generate +1,len(radial_section_pos)))
@@ -20,8 +20,8 @@ for section in range(len(radial_section_pos)):
     upper_surf[:,section] = camber_line + thickness/2
 
     plt.figure(section)
-    plt.plot(chord_normalized_pos[1:], lower_surf[:,section], "b")
-    plt.plot(chord_normalized_pos, upper_surf[:,section], "b")
+    plt.plot(chord_pos_normalized[1:], lower_surf[:,section], "b")
+    plt.plot(chord_pos_normalized, upper_surf[:,section], "b")
     plt.axis("equal")
 plt.show()
     
