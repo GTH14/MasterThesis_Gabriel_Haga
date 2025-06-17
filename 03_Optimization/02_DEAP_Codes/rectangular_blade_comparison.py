@@ -103,9 +103,10 @@ for dict_type in dict_types:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
 mesh_params = {
-        "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
+        # "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
+        "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
 #        "twists" : [0, 0.01, 0.03, 0.05],
-        "twists" : [0.21453735, 0.11353276, 0.26343332, 0.08492114],
+        "twists" : [0, 0, 0, 0],
         "sweeps" : [0, 0, 0, 0],
         "anhedral" : [0, 0.0, 0.0],
         "camber" : [[0.06616337, 0.00984301, 0.10060965],
@@ -137,7 +138,9 @@ if not(os.path.isdir(solver_folder)):
     os.mkdir(solver_folder)
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
-pitch_angle = 0.7
+    
+pitch_angle = -2
+
 x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],
                                             mesh_params["number_points_radial"])
@@ -182,3 +185,4 @@ rot_rate = 62
 numerator_thrust = (1/2*rho*np.pi*(radius+offset_radius)**4*rot_rate**2)
 loads,times = afun.load_extract(file_name, start_index=216, end_index=10)
 coeff_thrust = np.mean(loads[:, 2])/numerator_thrust
+print(coeff_thrust)
