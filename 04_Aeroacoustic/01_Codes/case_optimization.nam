@@ -1,0 +1,110 @@
+ &EnvironmentIn
+
+   nbContainer=1
+   ASCIIOutputFlag=.true.
+
+   OASPLdBFlag = .true.
+   OASPLdBAFlag = .true.
+   spectrumFlag = .true.
+   SPLdBFlag = .true.
+   SPLdBAFlag = .true.
+   acousticPressureFlag=.true.
+   pressureGradient1AFlag = .true.                    
+
+   debugLevel = 1
+
+   thicknessNoiseFlag=.true.
+   loadingNoiseFlag=.true.
+   totalNoiseFlag=.true.
+
+ /
+ &EnvironmentConstants
+   rho = 1.14    
+   c = 340.0
+ /
+ &ObserverIn
+   nt   = 4192
+   xLoc = 60.72803    
+   yLoc = 0.0
+   zLoc = 5.313015    
+   tMin = 0.0
+   tMax = 0.4182105    
+ /
+ &ContainerIn
+   dTau        = 2.7880699E-03
+   nbBase      = 1
+   nbContainer = 3
+ /
+ &CB
+   Title="Rotation"
+   rotation=.true.
+   AngleType="KnownFunction"
+   Omega=   30.04796    
+   AxisValue=0.0,0.0,1.0
+ /
+ &ContainerIn
+   patchGeometryFile="gyrodyne.dat"
+   patchLoadingFile="gyrodyneLoading.dat"
+   nbBase=3
+ /
+ &CB
+   Title="Constant Rotation"
+   AngleType="TimeIndependent"
+   angleValue=  0.0000000E+00
+   axisValue=0.0,0.0,1.0
+ /
+ &CB
+   Title="Constant translation"
+   translationType="TimeIndependent"
+   translationValue= -0.3741254     ,0.0,0.0
+ /
+ &CB
+   Title="Pitch"
+   AngleType="TimeIndependent"
+   AngleValue=  0.2212401    
+   AxisValue=0.0,1.0,0.0
+ /
+ &ContainerIn
+   patchGeometryFile="gyrodyne.dat"
+   patchLoadingFile="gyrodyneLoading.dat"
+   nbBase=3
+ /
+ &CB
+   Title="Constant Rotation"
+   AngleType="TimeIndependent"
+   angleValue=   2.094395    
+   axisValue=0.0,0.0,1.0
+ /
+ &CB
+   Title="Constant translation"
+   translationType="TimeIndependent"
+   translationValue= -0.3741254     ,0.0,0.0
+ /
+ &CB
+   Title="Pitch"
+   AngleType="TimeIndependent"
+   AngleValue=  0.2212401    
+   AxisValue=0.0,1.0,0.0
+ /
+ &ContainerIn
+   patchGeometryFile="gyrodyne.dat"
+   patchLoadingFile="gyrodyneLoading.dat"
+   nbBase=3
+ /
+ &CB
+   Title="Constant Rotation"
+   AngleType="TimeIndependent"
+   angleValue=   4.188790    
+   axisValue=0.0,0.0,1.0
+ /
+ &CB
+   Title="Constant translation"
+   translationType="TimeIndependent"
+   translationValue= -0.3741254     ,0.0,0.0
+ /
+ &CB
+   Title="Pitch"
+   AngleType="TimeIndependent"
+   AngleValue=  0.2212401    
+   AxisValue=0.0,1.0,0.0
+ /

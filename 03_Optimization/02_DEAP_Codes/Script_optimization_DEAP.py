@@ -17,7 +17,7 @@ from scipy.fft import fft, fftfreq
 from scipy.spatial.transform import Rotation as R
 from math import factorial
 
-from optimization_propeller_blade import mesh_functions as mf
+from optimization_propeller_blade import mesh_functions as mfun
 from optimization_propeller_blade import interface_functions as interf
 #from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
@@ -303,7 +303,7 @@ def evaluate_func(individual, ngen):
         old_index += length
     vibe_index, thrust_coeff = output_func(mesh_params, ngen)
     if thrust_coeff is None:
-        return vibe_index, thrust_coeff
+        return vibe_index
     elif thrust_coeff > 0.015:
         return [vibe_index]
     else:
@@ -357,7 +357,7 @@ def output_func(params, ngen):
 # =============================================================================
 #      Simulation part    
 # =============================================================================
-    x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"],
+    x ,mesh_grid, z = mfun.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"],
                                             input_folder)
     
     dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
