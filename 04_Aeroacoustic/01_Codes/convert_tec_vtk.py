@@ -1,5 +1,6 @@
 import numpy as np
 import pyvista as pv
+import matplotlib.pyplot as plt
 
 def read_tecplot_ascii(filename):
     with open(filename, 'r') as f:
@@ -38,5 +39,7 @@ if __name__ == "__main__":
     output_file = "./04_Aeroacoustic/case1pressure.vtk"
 
     data = read_tecplot_ascii(input_file)
-    print(data)
-    convert_to_vtk(data, output_file)
+    plt.figure(1)
+    # plt.plot(data[:,0], data[:, 3])
+    plt.show()
+    # convert_to_vtk(data, output_file)

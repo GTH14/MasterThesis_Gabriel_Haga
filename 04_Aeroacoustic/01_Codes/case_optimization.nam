@@ -11,7 +11,7 @@
    acousticPressureFlag=.true.
    pressureGradient1AFlag = .true.                    
 
-   debugLevel = 1
+   debugLevel = 0
 
    thicknessNoiseFlag=.true.
    loadingNoiseFlag=.true.
@@ -23,7 +23,7 @@
    c = 340.0
  /
  &ObserverIn
-   nt   = 4192
+   nt   = 289
    xLoc = 60.72803    
    yLoc = 0.0
    zLoc = 5.313015    
@@ -43,7 +43,7 @@
    AxisValue=0.0,0.0,1.0
  /
  &ContainerIn
-   patchGeometryFile="gyrodyne.dat"
+   patchGeometryFile="rotorGeometry.dat"
    patchLoadingFile="gyrodyneLoading.dat"
    nbBase=3
  /
@@ -52,59 +52,4 @@
    AngleType="TimeIndependent"
    angleValue=  0.0000000E+00
    axisValue=0.0,0.0,1.0
- /
- &CB
-   Title="Constant translation"
-   translationType="TimeIndependent"
-   translationValue= -0.3741254     ,0.0,0.0
- /
- &CB
-   Title="Pitch"
-   AngleType="TimeIndependent"
-   AngleValue=  0.2212401    
-   AxisValue=0.0,1.0,0.0
- /
- &ContainerIn
-   patchGeometryFile="gyrodyne.dat"
-   patchLoadingFile="gyrodyneLoading.dat"
-   nbBase=3
- /
- &CB
-   Title="Constant Rotation"
-   AngleType="TimeIndependent"
-   angleValue=   2.094395    
-   axisValue=0.0,0.0,1.0
- /
- &CB
-   Title="Constant translation"
-   translationType="TimeIndependent"
-   translationValue= -0.3741254     ,0.0,0.0
- /
- &CB
-   Title="Pitch"
-   AngleType="TimeIndependent"
-   AngleValue=  0.2212401    
-   AxisValue=0.0,1.0,0.0
- /
- &ContainerIn
-   patchGeometryFile="gyrodyne.dat"
-   patchLoadingFile="gyrodyneLoading.dat"
-   nbBase=3
- /
- &CB
-   Title="Constant Rotation"
-   AngleType="TimeIndependent"
-   angleValue=   4.188790    
-   axisValue=0.0,0.0,1.0
- /
- &CB
-   Title="Constant translation"
-   translationType="TimeIndependent"
-   translationValue= -0.3741254     ,0.0,0.0
- /
- &CB
-   Title="Pitch"
-   AngleType="TimeIndependent"
-   AngleValue=  0.2212401    
-   AxisValue=0.0,1.0,0.0
  /
