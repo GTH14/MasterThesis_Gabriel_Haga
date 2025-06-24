@@ -22,9 +22,10 @@ def find_application_folder(start_directory, app_name):
 
 
 def modify_casesnam_file(cases_config):
-    dir = "/HTOpt"
-    app_name = "wopwop3_serial"
-    cases_folder =find_application_folder(dir, app_name)
+    # dir = "/HTOpt"
+    # app_name = "wopwop3_serial"
+    # cases_folder =find_application_folder(dir, app_name)
+    cases_folder = "/HTOpt/psu_wopwop/wopwop_v3.4.3"
     os.remove(os.path.join(cases_folder, "cases.nam"))
     with open(os.path.join(cases_folder, "cases.nam"), "w") as modify_casenam:
         modify_casenam.write("&casename")
