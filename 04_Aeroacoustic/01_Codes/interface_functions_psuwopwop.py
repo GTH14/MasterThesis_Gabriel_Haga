@@ -1,6 +1,7 @@
 #import binascii
 import os
 import numpy as np
+import subprocess
 
 def find_application_folder(start_directory, app_name):
     """
@@ -26,7 +27,7 @@ def modify_casesnam_file(cases_config):
     # app_name = "wopwop3_serial"
     # cases_folder =find_application_folder(dir, app_name)
     cases_folder = "/HTOpt/psu_wopwop/wopwop_v3.4.3"
-    os.remove(os.path.join(cases_folder, "cases.nam"))
+    # os.remove(os.path.join(cases_folder, "cases.nam"))
     with open(os.path.join(cases_folder, "cases.nam"), "w") as modify_casenam:
         modify_casenam.write("&casename")
         for key in cases_config:
@@ -141,6 +142,11 @@ if __name__ == '__main__':
         "globalFolderName" : "/home/HT/ge92sos/master_thesis_gabriel_haga/04_Aeroacoustic/case1",
         "caseNameFile" : "case1.nam"
     }
+    
+    wopwop3 = "wopwop3_parallel cases.nam"
+    
+    subprocess.run(wopwop3)
+    
     write_patch_file(header, zones, geom_filepath)
     
     modify_casesnam_file(casesname_config)
