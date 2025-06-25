@@ -3,39 +3,10 @@ import os
 import numpy as np
 import subprocess
 
-def find_application_folder(start_directory, app_name):
-    """
-    Searches for a folder with a specific name within a given start directory
-    and its subdirectories.
-
-    Args:
-        start_directory (str): The path to the directory where the search begins.
-        folder_name (str): The name of the application folder to search for.
-
-    Returns:
-        str or None: The full path to the found folder, or None if not found.
-    """
-    for root, dirs, files in os.walk(start_directory):
-        if app_name in files:
-            return os.path.join(root, dirs)
-    return None
-
-
-
-def modify_casesnam_file(cases_config):
-    # dir = "/HTOpt"
-    # app_name = "wopwop3_serial"
-    # cases_folder =find_application_folder(dir, app_name)
-    cases_folder = "/HTOpt/psu_wopwop/wopwop_v3.4.3"
-    # os.remove(os.path.join(cases_folder, "cases.nam"))
-    with open(os.path.join(cases_folder, "cases.nam"), "w") as modify_casenam:
-        modify_casenam.write("&casename")
-        for key in cases_config:
-            modify_casenam.write(f"{key} = {cases_config[key]}")
-        modify_casenam.write("/")
-
 def utf8len(s):
     return len(s.encode('utf-8'))
+
+
 def write_patch_file(header, zones, filepath):
 # Create the geometry file and write its header
 # Inputs :
@@ -68,12 +39,23 @@ def write_patch_file(header, zones, filepath):
         
     # pass
 
+def create_main_casesnam_file(cases_config):
+    cases_folder = os.os.getcwd()
+    
+    with open(os.path.join(cases_folder, "cases.nam"), "w") as modify_casenam:
+        modify_casenam.write("&casename")
+        for key in cases_config:
+            modify_casenam.write(f"{key} = {cases_config[key]}")
+        modify_casenam.write("/")
+
 def create_newcasenam_file(config, save_folder):
     filepath = os.path.join(save_folder, "case_opt.nam")
     with open(filepath, "w") as casenam:
         for namelist in config:
             if "ContainerIn" in namelist:
-                casenam.write("ContainerIn\n")
+                casenam.write("&ContainerIn\n")
+            elif "CB" in namelist:
+                casenam.write("&CB\n")
             else:
                 casenam.write(f"&{namelist}\n")
             for field in config[namelist]:
@@ -82,14 +64,6 @@ def create_newcasenam_file(config, save_folder):
             
         casenam.close()
     pass
-
-def config_Observer():
-    
-    pass
-
-def config_CB():
-    pass
-
 
 if __name__ == '__main__':
     header = {"version_first_bytes" : 1,
@@ -100,40 +74,77 @@ if __name__ == '__main__':
     loading_filepath = "./loading.dat"
     zones = {}
     
+    # saveFolder = "./"
+    
+    enviromentIn = {
+        "SPLdBFlag" : ".true.",
+        "acousticPressureFlag" : ".true",
+        "totalNoiseFlag" : ".true."  
+    }
+    
+    enviromentConstants = {
+        "rho" : "1.225",
+        "c" : "340.0"
+    }
+    
+    # observerIn = {
+    #     "nt" : "289",
+    #     "tmin" : "0.0",
+    #     "tmax" : "1.0",
+    #     "nbx" : "40",
+    #     "nby" : "30",
+    #     "nbz" : "10",
+    #     "xMin" : "-2.5",
+    #     "xMax" : "8.5",
+        
+    #     "fileName" : "path/" , 
+    # }
+    
+    # Spherical distribution observer
+    observerIn = {
+        "nt" : "289",
+        "tmin" : "0.0",
+        "tmax" : "1.0",
+        "radius" : "2.5", 
+        "nbTheta" : "72",
+        "nbPsi" : "36",
+        "thetaMin" : "0",
+        "thetaMax" : "360",
+        "psiMin" : "-90",
+        "psiMax" : "90",
+        
+        # "fileName" : saveFolder , 
+    }
+    # containerIn1 = {
+    #     "dTau" : "2.7880699E-03",
+    #     "nbBase" : "1",
+    #     "nbContainer" : "1"
+    # }
+    
+    containerIn2 = {
+        "patchGeometryFile" : geom_filepath,
+        "patchLoadingFile" : loading_filepath,
+        "nbBase" : "1",
+    }
+    
+    CB1 = {
+        "Title" : "Rotor",
+        "Rotation" : ".true.",
+        "AxisType" : "TimeIndependent",
+        "AngleType" : "KnownFunction",
+        "Omega" : "62",
+        "AxisValue" : "-0.28366218546322625, 0.0, 0.9589242746631385",
+    }
+    
     casenam_config = {
-        "EnvironmentIn" : {
-            "SPLdBFlag" : ".true.",
-            "acousticPressureFlag" : ".true",
-            "totalNoiseFlag" : ".true."  
-        },
-        "EnvironmentConstants" : {
-            "rho" : "1.225",
-            "c" : "340.0"
-        },
+        "EnvironmentIn" : enviromentIn,
+        "EnvironmentConstants" : enviromentConstants,
+        "ObserverIn" : observerIn,    
+        # "ContainerIn1" : containerIn1,
         
-        "ObserverIn" : {
-            "nt" : "289",
-            "tmin" : "0.0",
-            "tmax" : "1.0",
-            "fileName" : "path/" , 
-            
-        },
+        "ContainerIn2" : containerIn2,
         
-        "ContainerIn1" : {
-            "dTau" : "2.7880699E-03",
-            "nbBase" : "1",
-            "nbContainer" : "1"
-        },
-        
-        "ContainerIn2" : {
-            "patchGeometryFile" : geom_filepath,
-            "patchLoadingFile" : loading_filepath
-        },
-        
-        "CB" : {
-            "Title" : "Rotor",
-            "rotation" : ".true."
-        },
+        "CB1" : CB1,
         
         
     }
@@ -143,10 +154,11 @@ if __name__ == '__main__':
         "caseNameFile" : "case1.nam"
     }
     
-    wopwop3 = "wopwop3_serial"
-    
-    subprocess.run(wopwop3)
     
     write_patch_file(header, zones, geom_filepath)
     
-    modify_casesnam_file(casesname_config)
+    create_main_casesnam_file(casesname_config)
+    
+    wopwop3 = "wopwop3_serial"
+    
+    subprocess.run(wopwop3)
