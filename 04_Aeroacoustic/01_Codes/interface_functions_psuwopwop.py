@@ -143,7 +143,7 @@ if __name__ == '__main__':
         "caseNameFile" : "case1.nam"
     }
     
-    wopwop3 = "wopwop3_parallel cases.nam"
+    wopwop3 = "wopwop3_serial"
     
     subprocess.run(wopwop3)
     
