@@ -1,6 +1,7 @@
 from optimization_propeller_blade import mesh_functions as mf
 from optimization_propeller_blade import interface as interf
-from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
+import numpy as np
+# from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
 
 class Propeller_Optimzer():
     

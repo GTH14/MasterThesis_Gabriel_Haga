@@ -105,17 +105,18 @@ for dict_type in dict_types:
 mesh_params = {
         "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
         # "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
-       "twists" : [0, 0.0, 0.0, 0.0],
+        "twists" :  [0.21453735, 0.11353276, 0.26343332, 0.03326],
         # "twists" : [0.21453735, 0.11353276, 0.26343332, 0.08492114],
-        "sweeps" : [ 0.,  0.07298361,  0.26715559,  0.39674654, -0.09954739],
-        "anhedral" : [0, 0.0, 0.0, 0.0, 0.0],
-        "camber" : [[0.06616337, 0.00984301, 0.10060965],
-                    [0.00614184, 0.59237399, 0.42226893],
-                    [0.39632797, 0.31016978, 0.49270947]],
+        "sweeps" : [0., 0., 0., 0., 0.],
+        # "sweeps" : [ 0.,  0.07298361,  0.26715559,  0.39674654, -0.09954739],
+        "anhedral" : [ 0., -0.06014311, -0.00896921, -0.19176416, -0.10669109],
+        "camber" :[[0.06616337, 0.01137942, 0.16060023],
+                    [0.04187802, 0.58732703, 0.39288279],
+                    [0.39632797, 0.39959028, 0.49270947]],
                     
-        "thickness" :[[0.52800148, 0.53254502, 0.09105901],
-                      [0.51649643, 0.77523316, 0.05343015],
-                      [0.85244754, 0.84668791, 0.18442874]],
+        "thickness" :[[0.52800148, 0.48438062, 0.09105901],
+                    [0.51649643, 0.73150217, 0.13975435],
+                    [0.90253315, 0.49553675, 0.19893664]],
                       
         "number_points_chord" : user_defined["number_points_chord"],
         "number_points_radial" : user_defined["number_points_radial"],
@@ -127,7 +128,7 @@ mesh_params = {
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/01_Comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Optimal_solution_zero_twist_same_param_thrust_"
+name_std = "Optimal_solution_anhedral_no_swept_param_thrust_"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
