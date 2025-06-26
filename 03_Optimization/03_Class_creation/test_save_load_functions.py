@@ -22,5 +22,5 @@ if __name__ == "__main__":
     filename = "test"
     # save_vars(filename, 'x')
     load_vars(filename)
-    print(x)
+    # print(x)
     
