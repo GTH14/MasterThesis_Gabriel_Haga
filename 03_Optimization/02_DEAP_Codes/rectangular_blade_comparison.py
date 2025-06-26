@@ -171,7 +171,7 @@ dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
 #dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
 #dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
 #dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
-
+print(f"Saving in folder: {solver_folder}")
 subprocess.run(dust_pre)
 subprocess.run(dust)
 subprocess.run(dust_post)
