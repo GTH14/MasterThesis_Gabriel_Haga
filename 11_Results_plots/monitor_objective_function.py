@@ -16,7 +16,7 @@ FILE_PATH = args.file_path
 #starting_time = "2025-03-21__17_29_38"
 #FILE_PATH = os.path.join("/scratch/ge92sos/Results/03_Optimization",
 #                         starting_time+"_optimization_results","vibration_index_thrust.dat")
-pop_size = 250
+pop_size = 330
 
 run = True
 def tryFloat(text):
@@ -96,10 +96,13 @@ def main():
     print("Maximum vibration index info: "+raw_data[index_max_vibration+1])
     
     # Used if you want use a other optimal solution
-    index_vibration_chosen = 1.477 # Put the desire thrust coeff
+    index_vibration_chosen = 1.47 # Put the desire index vibration
     index_chosen = np.argwhere(abs(current_content[:, 0]-index_vibration_chosen) == min(abs(current_content[:, 0]-index_vibration_chosen)))[0][0]
     print("Chosen point info: " + raw_data[index_chosen+1])
     
+    index_thrust_chosen = 0.04085 # Put the desire index vibration
+    index_chosen_thrust = np.argwhere(abs(current_content[:, 2]-index_thrust_chosen) == min(abs(current_content[:, 2]-index_thrust_chosen)))[0][0]
+    print("Chosen point by thrust info: " + raw_data[index_chosen_thrust+1])
 #    iter_num = np.arange((current_length-249), current_length + 1, 1)
     iter_num = np.arange(1, current_length + 1, 1)
     
