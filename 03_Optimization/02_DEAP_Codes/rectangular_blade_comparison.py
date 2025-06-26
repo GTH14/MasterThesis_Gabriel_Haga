@@ -103,10 +103,10 @@ for dict_type in dict_types:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
 mesh_params = {
-        # "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
-        "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
-        "twists" :  [0.21453735, 0.11353276, 0.26343332, 0.03326],
-        # "twists" : [0., 0., 0., 0.],
+        "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
+        # "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
+        # "twists" :  [0.21453735, 0.11353276, 0.26343332, 0.03326],
+        "twists" : [0., 0., 0., 0.],
         # "sweeps" : [0., 0., 0., 0., 0.],
         "sweeps" : [ 0., -0.12322622, 0.23714242,  0.33420321, -0.36863272],
         "anhedral" : [ 0., -0.06014311, -0.00896921, -0.19176416, -0.10669109],
@@ -128,7 +128,7 @@ mesh_params = {
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/01_Comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Optimal_solution_anhedral_const_chord_param_thrust_"
+name_std = "Optimal_solution_anhedral_zero_twist_param_thrust_"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
@@ -140,7 +140,7 @@ if not(os.path.isdir(solver_folder)):
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
     
-pitch_angle = -1.55
+pitch_angle = 0
 
 x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],
