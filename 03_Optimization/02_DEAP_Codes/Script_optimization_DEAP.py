@@ -151,6 +151,8 @@ all_dict = {"pre": dict_pre,
             }
 dict_types = ["pre", "solver", "post", "geom", "ref"]
 
+
+
 def update_user_defined():
 # =============================================================================
 #     Calculates parameters dependents from other user defined parametes and
@@ -547,9 +549,10 @@ if __name__ == "__main__":
     MUTPB = user_defined["Mutation_Prob"]
     
     ref_points = tools.uniform_reference_points(NOBJ, P)
-    MU
-    creator.create("FitnessSingle", base.Fitness, weights=(-1.0,))
-    creator.create("Individual", list, fitness=creator.FitnessSingle)
+
+    # creator.create("FitnessSingle", base.Fitness, weights=(-1.0,))
+    creator.create("FitnessMulti", base.Fitness, weights=(-1.0, 0.5))
+    creator.create("Individual", list, fitness=creator.FitnessMulti)
     
     bounds_min, bounds_max = bounds_tolist(bounds)
 #    print(bounds_min)
