@@ -118,7 +118,7 @@ if __name__ == "__main__":
     rot_rate = 62
     numerator_thrust = (1/2*rho*np.pi*radius**4*rot_rate**2)
     numerator_power = (1/2*rho*np.pi*radius**5*rot_rate**3)
-    loads,times = load_extract("C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/02_Optimal_anhedral_lim/01_Max_thrust_Min_vibe/Optimal_solution_anhedral_zero_anhedral_param_thrust__post/post_dat_loads_base.dat")
+    loads,times = load_extract("Z:/TUM-PC/MasterThesis/03_Optimization_results/02_Optimal_anhedral_lim/01_Max_thrust_Min_vibe/Optimal_solution_anhedral_zero_twist_param_thrust__post/post_dat_loads_base.dat")
     
     mean_thrust = np.mean(loads[:, 2])
     power = -np.mean(loads[:, 5])*rot_rate

@@ -62,7 +62,7 @@ user_defined = {
         "box_length_z" : 3, # Normalized by the radius
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
-        "vibration_index_0" : 125000,
+        "vibration_index_0" : 11000,
         "curve_fit_method" : "bspline",
         
         # Geometric parameters
@@ -302,11 +302,11 @@ def evaluate_func(individual, ngen):
         old_index += length
     vibe_index, thrust_coeff = output_func(mesh_params, ngen)
     if thrust_coeff is None:
-        return vibe_index
+        return [vibe_index, thrust_coeff]
     elif thrust_coeff > 0.015:
-        return [vibe_index]
+        return [vibe_index, thrust_coeff]
     else:
-        return [100]
+        return [100, 0]
 def output_func(params, ngen):
 # =============================================================================
 #     Calculate the outputs for the optimization
