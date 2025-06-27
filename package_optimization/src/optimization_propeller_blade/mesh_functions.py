@@ -323,7 +323,7 @@ def connecting_te(mesh_final, number_per_section, number_section):
 
 
 def correct_pitch_angle(mesh, twist_dist, radial_dist, number_points_per_section,
-                        num_sections, quarter_pos, args*):
+                        num_sections, quarter_pos, *args):
 # =============================================================================
 #     Discover how many degrees of twist the 75% of the blade has and rotates
 #    all the mesh to make it 0
