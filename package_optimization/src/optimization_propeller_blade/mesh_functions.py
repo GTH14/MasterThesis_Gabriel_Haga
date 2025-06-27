@@ -323,13 +323,17 @@ def connecting_te(mesh_final, number_per_section, number_section):
 
 
 def correct_pitch_angle(mesh, twist_dist, radial_dist, number_points_per_section,
-                        num_sections, quarter_pos, root_angle=0):
+                        num_sections, quarter_pos, args*):
 # =============================================================================
 #     Discover how many degrees of twist the 75% of the blade has and rotates
 #    all the mesh to make it 0
 # =============================================================================
+    if len(args) == 0:
+        root_angle = 0
+    else:
+        root_angle = args[0]
     index_75 = np.where(np.abs(radial_dist-0.75 ) == np.min(np.abs(radial_dist-0.75)))[0][0]
-    twist_angle = twist_dist[index_75]+root_angle
+    twist_angle = twist_dist[index_75]
     rotation_object = R.from_euler('y' , -twist_angle, degrees = True)
     rotation_matrix = rotation_object.as_matrix()
     mesh_final = mesh
@@ -547,9 +551,14 @@ def mesh_generator_airfoil_coeffs(params, pitch_angle=1):
 #    mesh_with_anhedral = rotate_function(mesh_with_twist, anhedral_dist_interp, 'anhedral',
 #                                2*number_points_chord+1)
     
-    mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
-                                                      2*number_points_chord+1, number_points_radial,
-                                                      quarter_chord_pos_interp, root_angle=pitch_angle)
+    if pitch_angle == 0:
+        mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
+                                                        2*number_points_chord+1, number_points_radial,
+                                                        quarter_chord_pos_interp)
+    else:
+        mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
+                                                        2*number_points_chord+1, number_points_radial,
+                                                        quarter_chord_pos_interp, pitch_angle)
     mesh_with_anhedral = anhedral_function(mesh_final_corrected_pitch, 2*number_points_chord+1, 
                                            anhedral_dist_interp)
     mesh_final = mesh_with_anhedral
@@ -724,9 +733,14 @@ def mesh_generator_thick_camber_coeffs(params,pitch_angle=1):
     mesh_with_twist = rotate_function(mesh_unrotated, twist_dist_interp, 'twist', 
                                       2*number_points_chord+1, quarter_chord_pos_interp)
 
-    mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
-                                                      2*number_points_chord+1, number_points_radial,
-                                                      quarter_chord_pos_interp, root_angle=pitch_angle)
+    if pitch_angle == 0:
+        mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
+                                                        2*number_points_chord+1, number_points_radial,
+                                                        quarter_chord_pos_interp)
+    else:
+        mesh_final_corrected_pitch = correct_pitch_angle(mesh_with_twist, twist_dist, radius_normalized_pos,
+                                                        2*number_points_chord+1, number_points_radial,
+                                                        quarter_chord_pos_interp, pitch_angle)
     
     mesh_with_anhedral = anhedral_function(mesh_final_corrected_pitch, 2*number_points_chord+1, 
                                            anhedral_dist_interp)
