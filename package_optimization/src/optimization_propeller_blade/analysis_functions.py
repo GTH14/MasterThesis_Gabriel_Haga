@@ -118,10 +118,10 @@ if __name__ == "__main__":
     rot_rate = 62
     numerator_thrust = (1/2*rho*np.pi*radius**4*rot_rate**2)
     numerator_power = (1/2*rho*np.pi*radius**5*rot_rate**3)
-    loads,times = load_extract("Z:/TUM-PC/MasterThesis/03_Optimization_results/Optimal_solution_no_swept_thrust_post/post_dat_loads_base.dat")
+    loads,times = load_extract("C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/02_Optimal_anhedral_lim/01_Max_thrust_Min_vibe/Optimal_solution_anhedral_zero_anhedral_param_thrust__post/post_dat_loads_base.dat")
     
     mean_thrust = np.mean(loads[:, 2])
-    power = np.mean(loads[:, 5])*rot_rate
+    power = -np.mean(loads[:, 5])*rot_rate
     coeff_thrust = mean_thrust/numerator_thrust
     coeff_power = power/(1/2*rho*np.pi*radius**5*rot_rate**3)
     amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
@@ -139,7 +139,6 @@ if __name__ == "__main__":
     print(coeff_thrust)
     print(coeff_power)
     print(vibration_index)
-    numerator_thrust = 206990.6311579562
     
     
 #     for index_rad, radial_pos in enumerate(radial_positions):

@@ -62,8 +62,7 @@ user_defined = {
         "box_length_z" : 3, # Normalized by the radius
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
-        "mean_thrust_0" : 6000, # N
-        "vibration_index_0" : 8000,
+        "vibration_index_0" : 125000,
         "curve_fit_method" : "bspline",
         
         # Geometric parameters
@@ -474,9 +473,9 @@ def output_func(params, ngen):
         return None, None
 #    
     vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
-                               (amplitude_fz)**2)/mean_thrust
+                               (amplitude_fz)**2)
                     + 1/params["total_radius"]*np.sqrt((amplitude_mx)**2 +
-                            (amplitude_my)**2 + (amplitude_mz)**2)/mean_thrust)
+                            (amplitude_my)**2 + (amplitude_mz)**2))/user_defined["vibration_index_0"]
     
     print(f"Vibration index: {vibration_index}")
     print(f"Thrust coefficient: {thrust_coeff}")
