@@ -138,7 +138,7 @@ if not(os.path.isdir(solver_folder)):
     os.mkdir(solver_folder)
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
-pitch_angle = -2.5
+pitch_angle = -3.5
 x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],
                                             mesh_params["number_points_radial"])
@@ -185,7 +185,7 @@ numerator_power =  (1/2*rho*np.pi*(radius+offset_radius)**5*rot_rate**3)
 
 loads,times = afun.load_extract(file_name, start_index=216, end_index=10)
 coeff_thrust = np.mean(loads[:, 2])/numerator_thrust
-coeff_power = np.mean(loads[:, 5]*(radius+offset_radius))/numerator_thrust
+coeff_power = np.mean(-loads[:, 5]*(radius+offset_radius))/numerator_thrust
 
 amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
 amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
