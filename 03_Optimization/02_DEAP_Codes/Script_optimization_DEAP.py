@@ -63,7 +63,7 @@ user_defined = {
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
         "mean_thrust_0" : 6000, # N
-        "vibration_index_0" : 8000,
+        "vibration_index_0" : 8000, # N
         "curve_fit_method" : "bspline",
         
         # Geometric parameters
