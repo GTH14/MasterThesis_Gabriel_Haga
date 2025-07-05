@@ -104,18 +104,18 @@ for dict_type in dict_types:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
 mesh_params = {
-        "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
+        "chords" : [0.4, 0.59318449, 0.5803616, 0.69555815, 0.05],
 #        "twists" : [0, 0.01, 0.03, 0.05],
-        "twists" : [0.21453735, 0.11353276, 0.26343332, 0.08492114],
-        "sweeps" : [0, 0, 0, 0],
+        "twists" :[ 0.28108054, 0.33184064,  0.23958303, -0.04725995],
+        "sweeps" :[ 0., 0.18709655, 0.22491611, 0.3703765, -0.02316545],
         "anhedral" : [0, 0.0, 0.0],
-        "camber" : [[0.06616337, 0.00984301, 0.10060965],
-                            [0.00614184, 0.59237399, 0.42226893],
-                            [0.39632797, 0.31016978, 0.49270947]],
+        "camber" : [[0.14036107, 0.1085954, 0.40359582],
+                    [0.02758921, 0.30795039, 0.4176893],
+                    [0.04431619, 0.32750986, 0.29956711]],
                     
-        "thickness" :[[0.52800148, 0.53254502, 0.09105901],
-                      [0.51649643, 0.77523316, 0.05343015],
-                      [0.85244754, 0.84668791, 0.18442874]],
+        "thickness" : [[0.73629385, 0.42755205, 0.31616506],
+                        [0.67940052, 0.79502162, 0.13286292],
+                        [0.60989234, 0.78300304, 0.44449394]],
                       
         "number_points_chord" : user_defined["number_points_chord"],
         "number_points_radial" : user_defined["number_points_radial"],
@@ -127,7 +127,7 @@ mesh_params = {
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/01_Comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Optimal_solution_no_swept_no_chord_thrust"
+name_std = "Worst_result_250_thrust"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
@@ -162,13 +162,13 @@ if cur_dir != input_folder:
 #dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
 #dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
     
-dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
-dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
-dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
+# dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
+# dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
+# dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
     
-#dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
-#dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
-#dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
 
 subprocess.run(dust_pre)
 subprocess.run(dust)
@@ -181,6 +181,25 @@ rho = 1.225
 rot_rate = 62
 
 numerator_thrust = (1/2*rho*np.pi*(radius+offset_radius)**4*rot_rate**2)
+numerator_power =  (1/2*rho*np.pi*(radius+offset_radius)**5*rot_rate**3)
+
 loads,times = afun.load_extract(file_name, start_index=216, end_index=10)
 coeff_thrust = np.mean(loads[:, 2])/numerator_thrust
-print(coeff_thrust)
+coeff_power = np.mean(loads[:, 5]*(radius+offset_radius))/numerator_thrust
+
+amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
+amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
+amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
+amplitude_mx = np.max(loads[:,3])-np.min(loads[:,3])
+amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
+amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
+    
+vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
+                               (amplitude_fz)**2)/np.mean(loads[:, 2])
+                    + 1/radius*np.sqrt((amplitude_mx)**2 +
+                            (amplitude_my)**2 + (amplitude_mz)**2)/np.mean(loads[:, 2]))
+
+
+print(f"Thrust coeff: {coeff_thrust}")
+print(f"Power coeff: {coeff_power}")
+print(f"Vibration index: {vibration_index}")

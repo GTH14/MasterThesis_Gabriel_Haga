@@ -40,7 +40,7 @@ def write_patch_file(header, zones, filepath):
     # pass
 
 def create_main_casesnam_file(cases_config):
-    cases_folder = os.os.getcwd()
+    cases_folder = os.  getcwd()
     
     with open(os.path.join(cases_folder, "cases.nam"), "w") as modify_casenam:
         modify_casenam.write("&casename")
@@ -65,6 +65,40 @@ def create_newcasenam_file(config, save_folder):
         casenam.close()
     pass
 
+import numpy as np
+import struct
+
+def write_structured_patch(filename, x, y, z, nx, ny, nz, iblank, patch_name="MyPatch", units="m, m/s, kg/m^3"):
+    imax, jmax = x.shape
+    with open(filename, 'wb') as f:
+        # HEADER
+        f.write(struct.pack("i", 42))           # Magic number
+        f.write(struct.pack("2i", 1, 0))        # Version 1.0
+        f.write(units.encode("ascii").ljust(32, b'\x00'))
+        f.write(b"Structured patch generated in Python".ljust(1024, b'\x00'))
+
+        # Format string
+        format_fields = [
+            1,  # Geometry file
+            1,  # 1 zone
+            1,  # Structured
+            1,  # Constant
+            1,  # Node-centered normals
+            1,  # Single precision
+            1,  # IBLANK included
+            0   # Reserved
+        ]
+        f.write(struct.pack("8i", *format_fields))
+
+        # ZONE HEADER
+        f.write(patch_name.encode("ascii").ljust(32, b'\x00'))
+        f.write(struct.pack("2i", imax, jmax))
+
+        # Write each array in Fortran order
+        for arr in [x, y, z, nx, ny, nz, iblank]:
+            f.write(struct.pack(f"{imax * jmax}f", *np.ravel(arr, order='F')))
+
+    print(f"Structured patch written to: {filename}")
 if __name__ == '__main__':
     header = {"version_first_bytes" : 1,
               "version_second_bytes" : 0,
@@ -153,7 +187,20 @@ if __name__ == '__main__':
         "globalFolderName" : "/home/HT/ge92sos/master_thesis_gabriel_haga/04_Aeroacoustic/case1",
         "caseNameFile" : "case1.nam"
     }
-    
+    imax, jmax = 3, 3  # 3x3 nodes => 2x2 quads
+
+    x = np.tile(np.linspace(0, 1, imax), (jmax, 1)).T
+    y = np.tile(np.linspace(0, 1, jmax), (imax, 1))
+    z = np.zeros((imax, jmax))
+
+    # Normals (all pointing up for flat plate)
+    nx = np.zeros_like(x)
+    ny = np.zeros_like(y)
+    nz = np.ones_like(z)
+
+    iblank = np.ones_like(x)
+
+    write_structured_patch("./structured_patch.in", x, y, z, nx, ny, nz, iblank)
     
     write_patch_file(header, zones, geom_filepath)
     
@@ -161,4 +208,4 @@ if __name__ == '__main__':
     
     wopwop3 = "wopwop3_serial"
     
-    subprocess.run(wopwop3)
+    # subprocess.run(wopwop3)

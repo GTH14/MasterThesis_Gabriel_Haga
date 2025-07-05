@@ -84,20 +84,25 @@ def run_pressure_analysis(folder, std_namefile, initial_step, step_angle, angles
         print(f"Exported: {export_path}")
 
 if __name__ == "__main__":
-    folder = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/04_Worst_results/00_BSpline_no_anhedral/Post"
-    std_namefile = "post_pressure_viz_no_wake"
+    folder = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/04_Point_post"
+    std_namefile = "post_results_viz_no_wake"
     initial_step = 216
     angle_step = 5
-    angles = np.array([110, 340])
-    # angles = np.array([0, 10, 20 , 30, 40, 50, 60 ,70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180])
+    # angles = np.array([110, 340])
+    angles = np.array([0, 10, 20 , 30, 40, 50, 60 ,70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180])
     # angles = np.array([190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350])
     inclination_angle = -5
-    name_out = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/04_Worst_results/00_BSpline_no_anhedral/Pressure_dist/pressure_dist_no_swept"
-    radial_pos1 = np.array([1.3875 , 1.50625, 1.625  , 1.74375,
-       1.8625 , 1.98125, 2.1])
-    for radial_pos in radial_pos1:
+    folder_out = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/04_Point_post/pressure_dists" 
+    name_out = "pressure_dist"
     
+    if not(os.path.isdir(folder_out)):
+        os.mkdir(folder_out)
+    
+    name_out = os.path.join(folder_out, name_out)
+    radial_pos1 = np.array([0.2])
+    for radial_pos in radial_pos1:
         run_pressure_analysis(folder, std_namefile, initial_step, angle_step, angles, inclination_angle, radial_pos, name_out)
-    # [0.2    , 0.31875, 0.4375 , 0.55625, 0.675  , 0.79375, 0.9125 ,
+        
+    # [0.2    , 0.31875, 0.4375 , 0.55625, 0.675  , 0.79375, 0.9125,
     #    1.03125, 1.15   , 1.26875, 1.3875 , 1.50625, 1.625  , 1.74375,
     #    1.8625 , 1.98125, 2.1    ]
