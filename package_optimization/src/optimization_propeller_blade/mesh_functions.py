@@ -1018,6 +1018,7 @@ def create_curve_bspline(ctrl_points, num_radial):
     curve_points = np.array(curve.evalpts)
     return curve_points[:, 1]
 
+    
 if __name__ == "__main__":
 #    weights_camber = np.array([0.1, 0.2, 0.5, 0.2, 0.1])
 #    weights_thickness = np.array([0.5, 0.2, 0.1])
