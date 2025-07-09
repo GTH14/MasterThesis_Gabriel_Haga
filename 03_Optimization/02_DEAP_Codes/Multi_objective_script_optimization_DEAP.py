@@ -381,7 +381,6 @@ def output_func(params, ngen):
         log_file.write(f"sweeps dist: {params['sweeps']}\n")
         log_file.write(f"camber airfoil: {params['camber']}\n")
         log_file.write(f"thickness airfoil: {params['thickness']}\n")
-    print(mesh_params)
     afun.save_vars(input_folder+"/"+"geom_variables", 'mesh_params')
     
     cur_dir = os.getcwd()
