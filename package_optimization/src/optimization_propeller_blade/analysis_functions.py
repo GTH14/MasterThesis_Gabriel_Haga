@@ -106,9 +106,13 @@ def save_vars(fname, *args):
     caller_vars = inspect.stack()[1].frame.f_locals
     for arg in args:
         if arg in caller_vars:
-            d[arg] = caller_vars[arg]
+            val = caller_vars[arg]
+            # Convert NumPy arrays to lists
+            if isinstance(val, np.ndarray):
+                val = val.tolist()
+            d[arg] = val
     with open(fname, 'w') as f:
-        f.write(json.dumps(d))
+        json.dump(d, f, indent=2)
 
 def load_vars(fname):
     caller_vars = inspect.stack()[1].frame.f_locals

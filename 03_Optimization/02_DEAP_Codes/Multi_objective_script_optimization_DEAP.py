@@ -329,7 +329,7 @@ def output_func(params, ngen):
     mesh_params["number_points_radial"] = user_defined["number_points_radial"]
     mesh_params["total_radius"] = user_defined["total_radius"]
     mesh_params["offset_radial"] = user_defined["offset_radial"]
-    mesh_params["radial_section_pos"] = [0, baseline_params["pos_mid_section"], 1]
+    mesh_params["radial_section_pos"] = np.concatenate(([0], baseline_params["pos_mid_section"], [1]))
     
     root_chord = user_defined["root_chord"]
     mesh_params["sweeps"] = np.concatenate(([0], mesh_params["sweeps"]))
