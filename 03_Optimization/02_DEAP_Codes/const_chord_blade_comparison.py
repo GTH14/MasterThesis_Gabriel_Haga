@@ -79,7 +79,7 @@ def update_user_defined():
     rho = float(user_defined["rho_inf"])
     radius = user_defined["total_radius"]+user_defined["offset_radial"]
     rot_rate = user_defined["rot_rate"]
-    
+
 #    user_defined["power_coeff_denominator"] = (1/2*rho*np.pi*radius**5*rot_rate**3)
     user_defined["thrust_coeff_denominator"] = (1/2*rho*np.pi*radius**4*rot_rate**2)
 update_user_defined()
@@ -103,31 +103,13 @@ for dict_type in dict_types:
             if opt in modified_dict[header]:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
-mesh_params = {
-        "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
-#        "twists" : [0, 0.01, 0.03, 0.05],
-        "twists" :[0.21453735, 0.11353276, 0.26343332, 0.08492114],
-        "sweeps" :[ 0., -0.18709655, -0.22491611, -0.3703765, 0.02316545],
-        "anhedral" : [0, 0.0, 0.0],
-        "camber" : [[0.06616337, 0.00984301, 0.10060965],
-                    [0.00614184, 0.59237399, 0.42226893],
-                    [0.39632797, 0.31016978, 0.49270947]],
-                
-        "thickness" : [[0.52800148, 0.53254502, 0.09105901],
-                        [0.51649643, 0.77523316, 0.05343015],
-                        [0.85244754, 0.84668791, 0.18442874]],
-                      
-        "number_points_chord" : user_defined["number_points_chord"],
-        "number_points_radial" : user_defined["number_points_radial"],
-        "total_radius" : user_defined["total_radius"],
-        "radial_section_pos" : user_defined["radial_section_pos"],
-        "offset_radial" : user_defined["offset_radial"],
-        "type_radial_dist": user_defined["curve_fit_method"]
-        }
+    
+afun.load_vars("./worst_res_var")
+mesh_params["chords"] = [0.4, 0.4, 0.4, 0.4, 0.4] 
 
-results_folder = "/scratch/ge92sos/Results/03_Optimization/01_Comparison"
+results_folder = "/scratch/ge92sos/Results/03_Optimization/02_Worst_result_comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Inverted_sweep_thrust_higher_pitch"
+name_std = "Worst_results_const_chord"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
@@ -138,7 +120,9 @@ if not(os.path.isdir(solver_folder)):
     os.mkdir(solver_folder)
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
-pitch_angle = -5
+
+pitch_angle = 0
+
 x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],  
                                             mesh_params["number_points_radial"])
