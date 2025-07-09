@@ -127,7 +127,7 @@ mesh_params = {
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/01_Comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Inverted_sweep_thrust"
+name_std = "Inverted_sweep_thrust_higher_pitch"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
@@ -138,7 +138,7 @@ if not(os.path.isdir(solver_folder)):
     os.mkdir(solver_folder)
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
-pitch_angle = 0.3
+pitch_angle = -5
 x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],  
                                             mesh_params["number_points_radial"])
