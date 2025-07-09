@@ -141,7 +141,7 @@ baseline_params = {
         "camber" : np.array([[0.1, 0.1, 0.1], 
                    [0.1, 0.1, 0.1],
                    [0.1, 0.1, 0.1]]),
-        "pos_mid_section" : np.array(0.5)
+        "pos_mid_section" : np.array([0.5])
        }
 
 all_dict = {"pre": dict_pre, 
