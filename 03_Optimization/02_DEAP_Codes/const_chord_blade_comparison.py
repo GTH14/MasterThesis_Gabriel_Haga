@@ -105,10 +105,10 @@ for dict_type in dict_types:
     all_dict[dict_type] = modified_dict
     
 mesh_params = {
-        # "chords" : [0.4, 0.59318449, 0.5803616, 0.69555815, 0.05],
-        "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
-        # "twists" : [0, 0.0, 0.0, 0.0],
-        "twists" :[ 0.28108054, 0.33184064, 0.23958303, -0.04725995],
+        "chords" : [0.4, 0.59318449, 0.5803616, 0.69555815, 0.05],
+        # "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
+        "twists" : [0, 0.0, 0.0, 0.0],
+        # "twists" :[ 0.28108054, 0.33184064, 0.23958303, -0.04725995],
         "sweeps" :[ 0., 0.18709655,  0.22491611, 0.3703765, -0.02316545],
         "anhedral" : [0, 0.0, 0.0],
         "camber" :[[0.14036107, 0.1085954, 0.40359582],
@@ -129,7 +129,7 @@ mesh_params = {
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/02_Worst_result_comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Worst_results_const_chord"
+name_std = "Worst_results_zero_twist"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
