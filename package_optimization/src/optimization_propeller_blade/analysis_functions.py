@@ -2,6 +2,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from time import sleep
 import csv
+import json
+import inspect
+
 def tryFloat(text):
     """Returns either the float(text) or text itself."""
     try:
@@ -98,6 +101,21 @@ def calculate_sec_loads(file_name):
 #    sleep(2)
 #    plt.close(1)
     return sec_lift
+def save_vars(fname, *args):
+    d = {}
+    caller_vars = inspect.stack()[1].frame.f_locals
+    for arg in args:
+        if arg in caller_vars:
+            d[arg] = caller_vars[arg]
+    with open(fname, 'w') as f:
+        f.write(json.dumps(d))
+
+def load_vars(fname):
+    caller_vars = inspect.stack()[1].frame.f_locals
+    with open(fname, 'r') as f:
+        d = json.loads(f.read())
+    for k,v in d.items():
+        caller_vars[k] = v
 
 if __name__ == "__main__":
     angles = np.array([0, 10, 20 , 30, 40, 50, 60 ,70, 80, 90, 100, 110, 120,

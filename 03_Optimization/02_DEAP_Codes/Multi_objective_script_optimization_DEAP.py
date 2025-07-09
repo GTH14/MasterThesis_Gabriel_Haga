@@ -19,6 +19,8 @@ from math import factorial
 
 from optimization_propeller_blade import mesh_functions as mfun
 from optimization_propeller_blade import interface_functions as interf
+from optimization_propeller_blade import analysis_functions as afun
+
 #from write_file_inputs import write_file_inputs, modify_reference,interface, write_geom_file
 from dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
 #from auxiliary_functions import verify_te
@@ -379,6 +381,8 @@ def output_func(params, ngen):
         log_file.write(f"sweeps dist: {params['sweeps']}\n")
         log_file.write(f"camber airfoil: {params['camber']}\n")
         log_file.write(f"thickness airfoil: {params['thickness']}\n")
+    afun.save_vars(os.path.join(input_folder,"geom_variables"), 'mesh_params')
+    
     cur_dir = os.getcwd()
     if cur_dir != input_folder:
         os.chdir(input_folder)

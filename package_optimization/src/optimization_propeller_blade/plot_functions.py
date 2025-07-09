@@ -75,7 +75,7 @@ def plot_radial_distributions(params, save_file_name, width = 12, height=16):
     rad_points = np.linspace(0, 1, num_rad_points)
 
     chord_dist = mfun.create_curve_bspline(weights_chord, num_rad_points)
-    twist_dist = mfun.create_curve_bspline(weights_twist, num_rad_points)
+    twist_dist = 180/np.pi*mfun.create_curve_bspline(weights_twist, num_rad_points)
     anhedral_dist = mfun.create_curve_bspline(weights_anhedral, num_rad_points)
     sweep_dist = mfun.create_curve_bspline(weights_sweep, num_rad_points)
 
