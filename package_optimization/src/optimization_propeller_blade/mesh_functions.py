@@ -333,7 +333,7 @@ def correct_pitch_angle(mesh, twist_dist, radial_dist, number_points_per_section
     else:
         root_angle = args[0]
     index_75 = np.where(np.abs(radial_dist-0.75 ) == np.min(np.abs(radial_dist-0.75)))[0][0]
-    twist_angle = twist_dist[index_75]
+    twist_angle = twist_dist[index_75]+root_angle
     rotation_object = R.from_euler('y' , -twist_angle, degrees = True)
     rotation_matrix = rotation_object.as_matrix()
     mesh_final = mesh
