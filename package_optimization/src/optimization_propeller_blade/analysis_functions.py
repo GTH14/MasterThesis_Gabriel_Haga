@@ -101,16 +101,24 @@ def calculate_sec_loads(file_name):
 #    sleep(2)
 #    plt.close(1)
     return sec_lift
+def make_json_serializable(obj):
+    """Recursively convert objects to JSON-serializable formats."""
+    if isinstance(obj, np.ndarray):
+        return obj.tolist()
+    elif isinstance(obj, dict):
+        return {k: make_json_serializable(v) for k, v in obj.items()}
+    elif isinstance(obj, (list, tuple)):
+        return [make_json_serializable(v) for v in obj]
+    else:
+        return obj
+
 def save_vars(fname, *args):
     d = {}
     caller_vars = inspect.stack()[1].frame.f_locals
     for arg in args:
         if arg in caller_vars:
             val = caller_vars[arg]
-            # Convert NumPy arrays to lists
-            if isinstance(val, np.ndarray):
-                val = val.tolist()
-            d[arg] = val
+            d[arg] = make_json_serializable(val)
     with open(fname, 'w') as f:
         json.dump(d, f, indent=2)
 
