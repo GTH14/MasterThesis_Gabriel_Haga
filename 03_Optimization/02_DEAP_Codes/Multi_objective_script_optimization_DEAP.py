@@ -77,8 +77,8 @@ user_defined = {
         "root_chord" : 0.4, # [m]
         
         # Optimization parameters
-        "Num_Generations" : 40, 
-        "Pop_Size" : 330,
+        "Num_Generations" : 20, 
+        "Pop_Size" : 250,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.3, # Probability of mutation happen
         
@@ -381,7 +381,7 @@ def output_func(params, ngen):
         log_file.write(f"sweeps dist: {params['sweeps']}\n")
         log_file.write(f"camber airfoil: {params['camber']}\n")
         log_file.write(f"thickness airfoil: {params['thickness']}\n")
-    afun.save_vars(os.path.join(input_folder,"geom_variables"), 'mesh_params')
+    afun.save_vars(input_folder+"/"+"geom_variables", 'mesh_params')
     
     cur_dir = os.getcwd()
     if cur_dir != input_folder:
