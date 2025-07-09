@@ -104,8 +104,28 @@ for dict_type in dict_types:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
     
-afun.load_vars("./worst_res_var")
-mesh_params["chords"] = [0.4, 0.4, 0.4, 0.4, 0.4] 
+mesh_params = {
+        # "chords" : [0.4, 0.21142603, 0.69409892, 0.68200418, 0.05],
+        "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
+#        "twists" : [0, 0.01, 0.03, 0.05],
+        "twists" :[ 0.28108054, 0.33184064, 0.23958303, -0.04725995],
+        "sweeps" :[ 0., 0.18709655,  0.22491611, 0.3703765, -0.02316545],
+        "anhedral" : [0, 0.0, 0.0],
+        "camber" :[[0.14036107, 0.1085954, 0.40359582],
+                   [0.02758921, 0.30795039, 0.4176893],
+                   [0.04431619, 0.32750986, 0.29956711]],
+                
+        "thickness" : [[0.73629385, 0.42755205, 0.31616506],
+                       [0.67940052, 0.79502162, 0.13286292],
+                       [0.60989234, 0.78300304, 0.44449394]],
+                      
+        "number_points_chord" : user_defined["number_points_chord"],
+        "number_points_radial" : user_defined["number_points_radial"],
+        "total_radius" : user_defined["total_radius"],
+        "radial_section_pos" : user_defined["radial_section_pos"],
+        "offset_radial" : user_defined["offset_radial"],
+        "type_radial_dist": user_defined["curve_fit_method"]
+        }
 
 results_folder = "/scratch/ge92sos/Results/03_Optimization/02_Worst_result_comparison"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
@@ -121,7 +141,7 @@ if not(os.path.isdir(solver_folder)):
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
 
-pitch_angle = -10
+pitch_angle = -5
 
 x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],  
