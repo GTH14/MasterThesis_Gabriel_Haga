@@ -141,7 +141,6 @@ for num_chord in [10,12,15,17,20,25]:
     if not(os.path.isdir(post_folder)):
         os.mkdir(post_folder)
     
-    os.mkdir(input_folder)
     mesh_name = f"mesh_n_chord_{num_chord}"
     
     dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
