@@ -179,5 +179,5 @@ for num_chord in [10,12,15,17,20,25]:
     
     times.append(t1-t0)
 
-with open(os.path.join(save_folder,"runtime.txt", "a")) as write_runtime:
+with open(os.path.join(save_folder,"runtime.txt"), "a") as write_runtime:
     write_runtime.write(f"runtimes: {times}")
