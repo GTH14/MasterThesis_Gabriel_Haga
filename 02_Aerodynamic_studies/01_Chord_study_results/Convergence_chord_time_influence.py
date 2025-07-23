@@ -103,7 +103,8 @@ for dict_type in dict_types:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
 
-save_folder = "/scratch/ge92sos/Results/02_Convergence"
+
+save_folder = "/scratch/ge92sos/Results/02_Aerodynamic_studies/02_Convergence"
 for num_chord in [10,12,15,17,20,25]:
     mesh_params = {
             "chords" : [0.4, 0.4, 0.4, 0.4, 0.4],
