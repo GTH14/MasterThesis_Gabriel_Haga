@@ -165,13 +165,13 @@ for num_chord in [10,12,15,17,20,25]:
     #dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
     #dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
     t0 = time.time()
-    dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
-    dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
-    dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
+    # dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
+    # dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
+    # dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
     
-    #dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
-    #dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
-    #dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
+    dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
+    dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
+    dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
     subprocess.run(dust_pre)
     subprocess.run(dust)
     subprocess.run(dust_post)
