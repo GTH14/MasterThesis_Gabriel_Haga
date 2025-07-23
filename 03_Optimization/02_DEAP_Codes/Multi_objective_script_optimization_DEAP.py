@@ -65,7 +65,6 @@ user_defined = {
         "rotations_remove" : 3,
         "remove_data_end_index" : 10,
         "vibration_index_0" : 11000,
-        "curve_fit_method" : "bspline",
         
         # Geometric parameters
         "total_radius" : 2.1,
@@ -75,14 +74,15 @@ user_defined = {
         "radial_section_pos" : [0, 0.5, 1],
         "number_optimal_designs" : 10,
         "root_chord" : 0.4, # [m]
+        "curve_fit_method" : "bspline",
         
         # Optimization parameters
-        "Num_Generations" : 20, 
-        "Pop_Size" : 250,
+        "Num_Generations" : 10, 
+        "Pop_Size" : 120,
         "Crossover_Prob" : 1, # Probability of crossover happen
         "Mutation_Prob" : 0.3, # Probability of mutation happen
         
-        # Folders to save simulation files
+        # File parameters (folders where the results are saved)
         "results_dir_optimization" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_multi_ch5tw4sw4anh4lim_airfoil3",starting_time+"_optimization_results"),
 #        "results_dir_log" : os.path.join("/home/HT/ge92sos/Results/03_Optimization",starting_time+"_optimization_results", _log"),
         "results_dir_solver" : os.path.join("/scratch/ge92sos/Results/03_Optimization/Trial_bspline_multi_ch5tw4sw4anh4lim_airfoil3",starting_time+"_optimization_results", "Solver"),
@@ -94,20 +94,20 @@ user_defined = {
 # Definition of the bounds
 # =============================================================================
 bounds = {"chords" : {"min" : np.array([0.05, 0.05, 0.05, 0.05]),
-                     "max" : np.array([0.7, 0.7, 0.7, 0.05])
+                     "max" : np.array([0.7, 0.7, 0.7, 0.7])
                          },
 
           "twists" : {"min" : np.array([-5*np.pi/180, -5*np.pi/180, -5*np.pi/180, -5*np.pi/180]),
-                      "max" : np.array([20*np.pi/180, 20*np.pi/180, 20*np.pi/180, 20*np.pi/180])
+                      "max" : np.array([40*np.pi/180, 40*np.pi/180, 40*np.pi/180, 40*np.pi/180])
                       },
           
-          "sweeps" : {"min" : np.array([-0.4, -0.4, -0.4, -0.4]),
-                      "max" : np.array([0.4, 0.4, 0.4, 0.4])
+          "sweeps" : {"min" : np.array([-0.8, -0.8, -0.8, -0.8]),
+                      "max" : np.array([0.8, 0.8, 0.8, 0.8])
                       },
           
-        #   "anhedral" : {"min" : np.array([-5*np.pi/180, -10*np.pi/180, -20*np.pi/180, -20*np.pi/180]),
-        #                 "max" : np.array([5*np.pi/180, 10*np.pi/180, 20*np.pi/180, 20*np.pi/180])
-        #                 },
+          "anhedral" : {"min" : np.array([-5*np.pi/180, -10*np.pi/180, -20*np.pi/180, -20*np.pi/180]),
+                        "max" : np.array([5*np.pi/180, 10*np.pi/180, 20*np.pi/180, 20*np.pi/180])
+                        },
           
           "camber" : {"min" : np.array([[0., 0., 0.],
                               [0., 0., 0.],
@@ -540,18 +540,18 @@ def random_uniform_bounded(bounds_min, bounds_max):
 
 if __name__ == "__main__":
     
-    NOBJ = 2
-    P = 33
-    H = factorial(NOBJ + P - 1) / (factorial(P) * factorial(NOBJ - 1))
+    # NOBJ = 2
+    # P = 33
+    # H = factorial(NOBJ + P - 1) / (factorial(P) * factorial(NOBJ - 1))
     MU = user_defined["Pop_Size"]
     NGEN = user_defined["Num_Generations"]
     CXPB = user_defined["Crossover_Prob"]
     MUTPB = user_defined["Mutation_Prob"]
     
-    ref_points = tools.uniform_reference_points(NOBJ, P)
-    MU
-    creator.create("FitnessSingle", base.Fitness, weights=(-1.0, 0.5))
-    creator.create("Individual", list, fitness=creator.FitnessSingle)
+    # ref_points = tools.uniform_reference_points(NOBJ, P)
+    # MU
+    creator.create("FitnessMulti", base.Fitness, weights=(-1.0, 0.5))
+    creator.create("Individual", list, fitness=creator.FitnessMulti)
     
     bounds_min, bounds_max = bounds_tolist(bounds)
 #    print(bounds_min)
@@ -570,7 +570,7 @@ if __name__ == "__main__":
     toolbox.register("mate", tools.cxUniform, indpb = CXPB)
     toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 5.0, indpb = 0.4)
     # toolbox.register("select", tools.selTournament, tournsize = int(np.ceil(MU/4)))
-    toolbox.register("select", tools.selNSGA3, ref_points=ref_points)
+    toolbox.register("select", tools.selNSGA2, k=110)
     
     with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "w") as output_file:
         output_file.write(f"Datetime Vibration_index Power_coeff Thrust_coeff\n")

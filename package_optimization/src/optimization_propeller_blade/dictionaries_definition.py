@@ -76,7 +76,7 @@ dict_solver =  {
 # a default file was written previously based on the most cases
         "geometry_file" : "blade_input.h5"
     },
-    "stream_parameters": {
+    "Stream parameters": {
         "u_inf" : "(/1.0, 0.0, 0.0/)",
         "u_ref" : "1.0  ",
         "P_inf" : "",
@@ -84,7 +84,7 @@ dict_solver =  {
         "a_inf" : "",
         "mu_inf" : ""
     },
-    "wake_parameters": {
+    "Wake parameters": {
         "n_wake_panels" : "1",
         "n_wake_particles" : "1000000",
         "ndt_update_wake" : "",

@@ -1,4 +1,5 @@
 import optimization_propeller_blade.mesh_functions as mfun
+import optimization_propeller_blade.analysis_functions as afun
 import numpy as np
 import matplotlib.pyplot as plt
 
@@ -30,7 +31,7 @@ def set_axes_equal(ax):
     ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
     ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
     
-def plot_mesh_thick_camber_coeffs(params, width, height, save_file_name, pitch_angle=0):
+def plot_mesh_thick_camber_coeffs(params, width, height, save_path, pitch_angle=0):
     plt.rcParams.update({
         "text.usetex": True,
         "font.family": "serif",
@@ -51,14 +52,14 @@ def plot_mesh_thick_camber_coeffs(params, width, height, save_file_name, pitch_a
 
     # Show grid
     ax.grid(True)
-    plt.savefig(save_file_name, backend = 'pgf')
+    plt.savefig(save_path, backend = 'pgf')
     ax.view_init(elev=5, azim=90)
-    plt.savefig(f"{save_file_name[:-4]}_xy.pdf", backend = 'pgf')
+    plt.savefig(f"{save_path[:-4]}_xy.pdf", backend = 'pgf')
     ax.view_init(elev=0, azim=0)
-    plt.savefig(f"{save_file_name[:-4]}_yz.pdf", backend = 'pgf')
+    plt.savefig(f"{save_path[:-4]}_yz.pdf", backend = 'pgf')
     plt.show()
     
-def plot_radial_distributions(params, save_file_name, width = 12, height=16):
+def plot_radial_distributions(params, save_path, width = 12, height=16):
     plt.rcParams.update({
         "text.usetex": True,
         "font.family": "serif",
@@ -103,15 +104,15 @@ def plot_radial_distributions(params, save_file_name, width = 12, height=16):
     ax[1, 1].plot(rad_points, anhedral_dist, color="r", linewidth = 2)
     ax[1, 1].set_title(r"Anhedral distribution")
     ax[1, 1].set_xlabel(r"$y/R [-]$")
-    ax[1, 1].set_ylabel(r"\textbf{anhedral} $[^{\circ}]$")
+    ax[1, 1].set_ylabel(r"\textbf{anhedral} $[m]$")
     ax[1, 1].grid(True)
     # ax.set_title(r"Radial distributions")
 
     
-    fig.savefig(save_file_name, backend = 'pgf')
+    fig.savefig(save_path, backend = 'pgf')
     plt.show()
     
-def plot_airfoils_sec(params, save_file_name, width=12, height=7):
+def plot_airfoils_sec(params, save_path, width=12, height=7):
     
     plt.rcParams.update({
         "text.usetex": True,
@@ -145,5 +146,43 @@ def plot_airfoils_sec(params, save_file_name, width=12, height=7):
         ax.grid(True)
         ax.axis("equal")
         ax.set_ylim([-0.2, 0.3])
-        fig.savefig(f"{save_file_name[:-4]}_{section}.pdf", backend = 'pgf')
+        fig.savefig(f"{save_path[:-4]}_{section}.pdf", backend = 'pgf')
     plt.show()
+    
+def plot_loads_time(file_path, save_path, *args, angle_step_opt = False, width=18, height=12):
+    plt.rcParams.update({
+        "text.usetex": True,
+        "font.family": "serif",
+        "font.size": 12
+    })
+    
+    loads, times = afun.load_extract(file_path)
+    if angle_step_opt:
+        rps = args[0]/60
+        angles = 360*times*rps
+    dict_fig = {}
+    fig, ax = plt.subplots(2, 3, figsize=(width, height))
+    ax = ax.flatten()
+    loads_name = ['Force in X', 'Force in Y', 'Force in Z', 'Moment in X', 'Moment in Y', 'Moment in Z']
+    loads_units = ["N", "N.m"]
+    for iter in range(len(loads[0])):
+        if not(angle_step_opt):
+            ax[iter].plot(times, loads[:, iter])
+            ax[iter].set_xlabel(r"\textbf{time} $[s]$")
+        else:
+            ax[iter].plot(angles, loads[:, iter])
+            ax[iter].set_xlabel(r"\textbf{angle} $[^\circ]$")
+        if iter < 3:
+            loads_unit = loads_units[0]
+        else:
+            loads_unit = loads_units[1]
+        ax[iter].set_ylabel(fr"{loads_name[iter]} $[{loads_unit}]$")
+        ax[iter].grid(True)
+    
+    fig.suptitle(r"\textbf{Loads time history}", fontsize=24)
+    dict_fig["figs"] = fig
+    dict_fig["axis"] = ax 
+    fig.savefig(save_path, backend = 'pgf')
+    fig.show()
+    return dict_fig
+    

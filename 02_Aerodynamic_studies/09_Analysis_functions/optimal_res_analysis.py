@@ -3,61 +3,61 @@ import matplotlib.pyplot as plt
 from scipy.signal import *
 from optimization_propeller_blade import analysis_functions as af
 
-# plt.rcParams.update(plt.rcParamsDefault)
-# plt.rcParams.update({
-#     "text.usetex": True,
-#     "font.family": "serif",
-#     "font.size": 14
-# })
+plt.rcParams.update(plt.rcParamsDefault)
+plt.rcParams.update({
+    "text.usetex": True,
+    "font.family": "serif",
+    "font.size": 14
+})
 
-# width = 10
-# height = 9 
-# angles = np.array([0, 10, 20 , 30, 40, 50, 60 ,70, 80, 90, 100, 110, 120,
-#                     130, 140, 150, 160, 170, 180, 190, 200, 210, 220,
-#                     230, 240, 250, 260, 270, 280, 290, 300, 310, 320,
-#                     330, 340, 350, 360])
-# radial_positions =np.array([0.2    , 0.31875, 0.4375 , 0.55625, 0.675  , 0.79375, 0.9125 ,
-#     1.03125, 1.15   , 1.26875, 1.3875 , 1.50625, 1.625  , 1.74375,
-#     1.8625 , 1.98125, 2.1])
+width = 10
+height = 9 
+angles = np.array([0, 10, 20 , 30, 40, 50, 60 ,70, 80, 90, 100, 110, 120,
+                    130, 140, 150, 160, 170, 180, 190, 200, 210, 220,
+                    230, 240, 250, 260, 270, 280, 290, 300, 310, 320,
+                    330, 340, 350, 360])
+radial_positions =np.array([0.2    , 0.31875, 0.4375 , 0.55625, 0.675  , 0.79375, 0.9125 ,
+    1.03125, 1.15   , 1.26875, 1.3875 , 1.50625, 1.625  , 1.74375,
+    1.8625 , 1.98125, 2.1])
 
-# lift_dist = np.zeros((len(angles), len(radial_positions)))
+lift_dist = np.zeros((len(angles), len(radial_positions)))
 
-# # base_file_name = "/home/HT/ge92sos/Results/03_Optimization/2025-05-09__14_44_49_analysis_results/pressure_dists/pressure_dist_"
-# base_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/00_Optimal_no_anhedral/Inverted_sweep_thrust_post/pressure_dists/pressure_dist_"
-# save_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/00_Optimal_no_anhedral/Images/Inverted_opt_results_sec_lift.pdf"
+# base_file_name = "/home/HT/ge92sos/Results/03_Optimization/2025-05-09__14_44_49_analysis_results/pressure_dists/pressure_dist_"
+base_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/08_Optimal_multi_vibe_mod\Opt_point1\Post/pressure_dists/pressure_dist_"
+save_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/08_Optimal_multi_vibe_mod/Images/Point1.pdf"
 
 
-# for index_rad, radial_pos in enumerate(radial_positions):
-#     for index_angle, angle in enumerate(angles):
-#         file_name = base_file_name + f"{radial_pos:0.3f}m_{angle:04d}deg.csv"
+for index_rad, radial_pos in enumerate(radial_positions):
+    for index_angle, angle in enumerate(angles):
+        file_name = base_file_name + f"{radial_pos:0.3f}m_{angle:04d}deg.csv"
         
-#         lift_dist[index_angle, index_rad] = af.calculate_sec_loads(file_name)
-#         if abs(lift_dist[index_angle, index_rad]) > 100000:
-#             lift_dist[index_angle, index_rad] = 0
+        lift_dist[index_angle, index_rad] = af.calculate_sec_loads(file_name)
+        if abs(lift_dist[index_angle, index_rad]) > 100000:
+            lift_dist[index_angle, index_rad] = 0
         
-# radial_pos_mesh, angles_mesh = np.meshgrid(radial_positions, angles)
+radial_pos_mesh, angles_mesh = np.meshgrid(radial_positions, angles)
 
-# #    fig = plt.figure(figsize = (12,4))
-# #    
-# #    ax = fig.add_subplot(121, projection='polar')
-# #    
-# fig, ax = plt.subplots(subplot_kw=dict(projection='polar'), figsize=(width, height))
-# # ax.scatter(radial_pos_mesh, angles_mesh, lift_dist)
+#    fig = plt.figure(figsize = (12,4))
+#    
+#    ax = fig.add_subplot(121, projection='polar')
+#    
+fig, ax = plt.subplots(subplot_kw=dict(projection='polar'), figsize=(width, height))
+# ax.scatter(radial_pos_mesh, angles_mesh, lift_dist)
 
-# # tick_list = [-2500, 0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000]
-# tick_list = np.arange(-2500, 21000, 1250)
-# x = radial_pos_mesh*np.cos(np.radians(angles_mesh))
-# y = radial_pos_mesh*np.sin(np.radians(angles_mesh))
-# cax = ax.contourf(np.radians(angles_mesh), radial_pos_mesh, lift_dist, cmap = 'jet', levels = tick_list)
-# cbar = fig.colorbar(cax, ax=ax)
-# cbar.set_label(r"\textbf{Lift} $\mathbf{[N/m]}$")
+# tick_list = [-2500, 0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000]
+# tick_list = np.arange(-5000, 21000, 1250)
+x = radial_pos_mesh*np.cos(np.radians(angles_mesh))
+y = radial_pos_mesh*np.sin(np.radians(angles_mesh))
+cax = ax.contourf(np.radians(angles_mesh), radial_pos_mesh, lift_dist, cmap = 'jet')
+cbar = fig.colorbar(cax, ax=ax)
+cbar.set_label(r"\textbf{Lift} $\mathbf{[N/m]}$")
 
-# ax.set_title(r"\textbf{Lift distribution for the optimal solution}")
+ax.set_title(r"\textbf{Lift distribution for the optimal solution}")
 
 # fig.show()
 
-# fig.savefig(save_file_name, backend = 'pgf')
-
+fig.savefig(save_file_name, backend = 'pgf')
+plt.show()
 # radius = 2.3
 # rho = 1.225
 # rot_rate = 62
@@ -290,7 +290,7 @@ rot_rate = 62
 numerator_thrust = (1/2*rho*np.pi*radius**4*rot_rate**2)
 numerator_power = (1/2*rho*np.pi*radius**5*rot_rate**3)
 
-loads,times = af.load_extract("C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/00_Optimal_no_anhedral/Inverted_sweep_thrust_post/post_dat_loads_base.dat")
+loads,times = af.load_extract("C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/04_Worst_results/Worst_results_zero_twist_post/post_dat_loads_base.dat")
 
 # freq_opt = 1/(times[1]-times[0])
 # freqs_opt, fft_loads_opt = periodogram(np.transpose(loads), freq_opt)

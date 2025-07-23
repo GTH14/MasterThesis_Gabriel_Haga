@@ -999,18 +999,18 @@ def mesh_files_airfoil_coeffs(params, name_file, save_folder, pitch_angle=0):
     return mesh_res, mesh_res_grid_format, connectivty_matrix
 
 
-def create_curve_bspline(ctrl_points, num_radial):
+def create_curve_bspline(ctrl_points, num_radial, p=3):
 #    print(ctrl_points)
     num_ctrl_points = len(ctrl_points)
     curve = BSpline.Curve()
-    curve.degree = 3
+    curve.degree = p
     pos_radial = np.linspace(0, 1, num_ctrl_points)
-    
+    m = num_ctrl_points + p 
     curve.ctrlpts = np.column_stack((pos_radial, ctrl_points)).tolist()
     
-    knots_mid = np.linspace(0, 1, num_ctrl_points+4 - 6)
-    knots = np.concatenate(([0, 0, 0], knots_mid, [1, 1, 1]))
-
+    knots_mid = np.linspace(0, 1, m - 2 * p + 1)
+    print(knots_mid)
+    knots = np.concatenate((np.zeros(p), knots_mid, np.ones(p)))
     curve.knotvector = knots
     
     curve.delta = 1/(num_radial)
@@ -1103,7 +1103,7 @@ if __name__ == "__main__":
     
     # Get curve points (the curve will be automatically evaluated)
     curve_points = np.array(curve.evalpts)
-    
+    print(curve_func)
     der = lambda x: curve.derivatives(u = x, order=1)
     ctrlpts = np.array(curve.ctrlpts)
 #    ax = plt.figure().add_subplot(projection='3d')
@@ -1111,3 +1111,4 @@ if __name__ == "__main__":
     plt.plot(curve_points[:,0], curve_func)
     plt.scatter(ctrlpts[:, 0], ctrlpts[:, 1])
     
+    plt.show()
