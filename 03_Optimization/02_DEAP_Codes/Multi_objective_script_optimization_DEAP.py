@@ -476,9 +476,9 @@ def output_func(params, ngen):
         
         return None, None
 #    
-    vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2)
+    vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2+(amplitude_fz)**2)
                     + 1/params["total_radius"]*np.sqrt((amplitude_mx)**2 +
-                            (amplitude_my)**2 ))/user_defined["vibration_index_0"]
+                            (amplitude_my)**2 +(amplitude_mz)**2))/user_defined["vibration_index_0"]
     
     print(f"Vibration index: {vibration_index}")
     print(f"Thrust coefficient: {thrust_coeff}")
@@ -570,7 +570,7 @@ if __name__ == "__main__":
     toolbox.register("mate", tools.cxUniform, indpb = CXPB)
     toolbox.register("mutate", tools.mutPolynomialBounded, low = bounds_min, up = bounds_max, eta = 5.0, indpb = 0.4)
     # toolbox.register("select", tools.selTournament, tournsize = int(np.ceil(MU/4)))
-    toolbox.register("select", tools.selNSGA2, k=110)
+    toolbox.register("select", tools.selNSGA2)
     
     with open(user_defined["results_dir_optimization"]+"/"+"results.dat", "w") as output_file:
         output_file.write(f"Datetime Vibration_index Power_coeff Thrust_coeff\n")
