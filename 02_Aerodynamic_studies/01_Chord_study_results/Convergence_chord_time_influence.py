@@ -3,6 +3,7 @@ import optimization_propeller_blade.interface_functions as interf
 import optimization_propeller_blade.mesh_functions as mfun
 from optimization_propeller_blade.dictionaries_definition import dict_pre, dict_solver, dict_post, dict_reference, dict_geo
 
+import time
 from scipy.spatial.transform import Rotation as R
 import matplotlib.pyplot as plt
 import os
@@ -103,7 +104,7 @@ for dict_type in dict_types:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
 
-
+times = []
 save_folder = "/scratch/ge92sos/Results/02_Aerodynamic_studies/02_Convergence"
 for num_chord in [10,12,15,17,20,25]:
     mesh_params = {
@@ -155,7 +156,6 @@ for num_chord in [10,12,15,17,20,25]:
     interf.write_file_inputs("solver", dict_solver, input_folder)
     interf.write_file_inputs("post", dict_post, input_folder)
     
-       
 
     cur_dir = os.getcwd()
     if cur_dir != input_folder:
@@ -164,14 +164,20 @@ for num_chord in [10,12,15,17,20,25]:
     #dust_pre="/scratch/ge92sos/Softwares/DUST505/bin/dust_pre"
     #dust="/scratch/ge92sos/Softwares/DUST505/bin/dust"
     #dust_post="/scratch/ge92sos/Softwares/DUST505/bin/dust_post"
-        
+    t0 = time.time()
     dust_pre="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_pre"
     dust="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust"
     dust_post="/scratch/ge92sos/Softwares/DUST150/dust/build/bin/dust_post"
-        
+    
     #dust_pre="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_pre"
     #dust="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust"
     #dust_post="/scratch/ge92sos/Softwares/DUST180/dust/build/bin/dust_post"
     subprocess.run(dust_pre)
     subprocess.run(dust)
     subprocess.run(dust_post)
+    t1 = time.time()
+    
+    times.append(t1-t0)
+
+with open(os.path.join(save_folder,"runtime.txt", "a")) as write_runtime:
+    write_runtime.write(f"runtimes: {times}")
