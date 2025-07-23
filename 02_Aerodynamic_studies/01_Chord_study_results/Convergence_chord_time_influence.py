@@ -148,7 +148,7 @@ for num_chord in [10,12,15,17,20,25]:
     dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
     dict_post["Data name information"]["basename"] = post_folder+"/post"
     
-    x = mfun.mesh_files_thick_camber_coeffs(mesh_params, dict_pre["File names definition"]["geo_file"], input_folder)
+    x = mfun.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder)
     
     interf.modify_reference("reference", dict_reference, input_folder)
     interf.write_geom_file(dict_pre["File names definition"]["geo_file"],dict_geo, input_folder)
