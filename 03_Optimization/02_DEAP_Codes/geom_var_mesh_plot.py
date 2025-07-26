@@ -52,15 +52,16 @@ afun.load_vars(save_var_folder)
 save_folder = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/00_Optimal_no_anhedral/Images/geom_plots"
 if not(os.path.isdir(save_folder)):
     os.mkdir(save_folder)
-    
-meshfig_name = "Test.pdf"
-meshfig_name = os.path.join(save_folder, meshfig_name)
-pf.plot_mesh_thick_camber_coeffs(mesh_params, 12, 12, meshfig_name)
 
-rad_dist_name = "Test.pdf"
+want_show = False
+# meshfig_name = "Test.pdf"
+# meshfig_name = os.path.join(save_folder, meshfig_name)
+# pf.plot_mesh_thick_camber_coeffs(mesh_params, 12, 12, meshfig_name)
+
+rad_dist_name = "distribution_"
 rad_dist_name = os.path.join(save_folder, rad_dist_name)
-pf.plot_radial_distributions(mesh_params, rad_dist_name, width=15, height=15)
+pf.plot_radial_distributions(mesh_params, rad_dist_name, width=8, height=6)
 
-airfoil_name = "Test.pdf"
-airfoil_name = os.path.join(save_folder, airfoil_name)
-pf.plot_airfoils_sec(mesh_params, airfoil_name)
+# airfoil_name = "Test.pdf"
+# airfoil_name = os.path.join(save_folder, airfoil_name)
+# pf.plot_airfoils_sec(mesh_params, airfoil_name, width=8, height=6, show = want_show)

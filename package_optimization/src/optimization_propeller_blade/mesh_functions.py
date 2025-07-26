@@ -1009,7 +1009,7 @@ def create_curve_bspline(ctrl_points, num_radial, p=3):
     curve.ctrlpts = np.column_stack((pos_radial, ctrl_points)).tolist()
     
     knots_mid = np.linspace(0, 1, m - 2 * p + 1)
-    print(knots_mid)
+    # print(knots_mid)
     knots = np.concatenate((np.zeros(p), knots_mid, np.ones(p)))
     curve.knotvector = knots
     

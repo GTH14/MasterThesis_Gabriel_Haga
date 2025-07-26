@@ -5,7 +5,11 @@ import numpy as np
 import matplotlib.pyplot as plt
 import signal
 import argparse
-
+plt.rcParams.update({
+    "text.usetex": True,
+    "font.family": "serif",
+    "font.size": 12
+})
 # Define argument parser
 parser = argparse.ArgumentParser(description='Monitor and plot data from a file.')
 parser.add_argument('file_path', type=str, help='Path to the file to monitor')
@@ -79,10 +83,11 @@ def main():
     
     fig3, ax3 = plt.subplots()
 #    line1, = ax1.scatter([], [], 'b')
-    ax3.set_title('Pareto front')
-    ax3.set_xlabel('Thrust coefficient [-]')
-    ax3.set_ylabel('Vibration Index [-]')
+    ax3.set_title(r'Vibration index vs thrust coefficients plot for analysis')
+    ax3.set_xlabel(r'Thrust coefficient [-]')
+    ax3.set_ylabel(r'Vibration Index [-]')
     ax3.invert_yaxis()
+    ax3.grid(True)
     stats = []
 
     current_content, raw_data = read_file()

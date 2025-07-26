@@ -31,7 +31,7 @@ def set_axes_equal(ax):
     ax.set_ylim3d([y_middle - plot_radius, y_middle + plot_radius])
     ax.set_zlim3d([z_middle - plot_radius, z_middle + plot_radius])
     
-def plot_mesh_thick_camber_coeffs(params, width, height, save_path, pitch_angle=0):
+def plot_mesh_thick_camber_coeffs(params, width, height, save_path, pitch_angle=0, show=True):
     plt.rcParams.update({
         "text.usetex": True,
         "font.family": "serif",
@@ -44,7 +44,7 @@ def plot_mesh_thick_camber_coeffs(params, width, height, save_path, pitch_angle=
     ax.plot_wireframe(mesh_res_grid_format[0], mesh_res_grid_format[1], mesh_res_grid_format[2])
     ax.set_title(r"\textbf{Optimal blade geometry}")
     ax.set_xlabel(r"$x \ [m]$")
-    ax.set_ylabel(r"$y \ [m]$")
+    ax.set_ylabel(r"$r \ [m]$")
     ax.set_zlabel(r"$z \ [m]$")
     set_axes_equal(ax)
     # Add a legend
@@ -57,9 +57,10 @@ def plot_mesh_thick_camber_coeffs(params, width, height, save_path, pitch_angle=
     plt.savefig(f"{save_path[:-4]}_xy.pdf", backend = 'pgf')
     ax.view_init(elev=0, azim=0)
     plt.savefig(f"{save_path[:-4]}_yz.pdf", backend = 'pgf')
-    plt.show()
+    if show:
+        plt.show()
     
-def plot_radial_distributions(params, save_path, width = 12, height=16):
+def plot_radial_distributions(params, save_path, width = 9, height=6, show=True):
     plt.rcParams.update({
         "text.usetex": True,
         "font.family": "serif",
@@ -80,39 +81,74 @@ def plot_radial_distributions(params, save_path, width = 12, height=16):
     anhedral_dist = mfun.create_curve_bspline(weights_anhedral, num_rad_points)
     sweep_dist = mfun.create_curve_bspline(weights_sweep, num_rad_points)
 
-    fig, ax = plt.subplots(2, 2, figsize=(width, height))
+    fig_chord, ax_chord = plt.subplots(figsize=(width, height))
+    ax_chord.plot(rad_points, chord_dist, linewidth = 2)
+    ax_chord.set_title(r"Chord distribution")
+    ax_chord.set_xlabel(r"$r/R [-]$")
+    ax_chord.set_ylabel(r"\textbf{chord} $[m]$")
+    ax_chord.grid(True)
     
-    ax[0, 0].plot(rad_points, chord_dist, color="r", linewidth = 2)
-    ax[0, 0].set_title(r"Chord distribution")
-    ax[0, 0].set_xlabel(r"$y/R [-]$")
-    ax[0, 0].set_ylabel(r"\textbf{chord} $[m]$")
-    ax[0, 0].grid(True)
+    fig_sweep, ax_sweep = plt.subplots(figsize=(width, height))
+    ax_sweep.plot(rad_points, sweep_dist, linewidth = 2)
+    ax_sweep.set_title(r"Sweep distribution")
+    ax_sweep.set_xlabel(r"$r/R [-]$")
+    ax_sweep.set_ylabel(r"\textbf{quarter chord position} $[m]$")
+    ax_sweep.invert_yaxis()
+    ax_sweep.grid(True)
     
-    ax[0, 1].plot(rad_points, sweep_dist, color="r", linewidth = 2)
-    ax[0, 1].set_title(r"Quarter chord position distribution")
-    ax[0, 1].set_xlabel(r"$y/R [-]$")
-    ax[0, 1].set_ylabel(r"\textbf{quarter chord position} $[m]$")
-    ax[0, 1].grid(True)
+    fig_twist, ax_twist = plt.subplots(figsize=(width, height))
+    ax_twist.plot(rad_points, twist_dist, linewidth = 2)
+    ax_twist.set_title(r"Twist distribution")
+    ax_twist.set_xlabel(r"$r/R [-]$")
+    ax_twist.set_ylabel(r"\textbf{twist} $[m]$")
+    ax_twist.grid(True)
     
-    ax[1, 0].plot(rad_points, twist_dist,color="r", linewidth = 2)
-    ax[1, 0].set_title(r"Twist distribution")
-    ax[1, 0].set_xlabel(r"$y/R [-]$")
-    ax[1, 0].set_ylabel(r"\textbf{twist} $[^{\circ}]$")
-    ax[1, 0].grid(True)
+    fig_anhedral, ax_anhedral = plt.subplots(figsize=(width, height))
+    ax_anhedral.plot(rad_points, anhedral_dist, linewidth = 2)
+    ax_anhedral.set_title(r"Anhedral distribution")
+    ax_anhedral.set_xlabel(r"$r/R [-]$")
+    ax_anhedral.set_ylabel(r"\textbf{vertical positions} $[m]$")
+    ax_anhedral.grid(True)
+    # ax_anhedral.set_title(r"Radial distributions")
+    
+    # fig, ax = plt.subplots(2, 2, figsize=(width, height))
+    
+    # ax[0, 0].plot(rad_points, chord_dist, color="r", linewidth = 2)
+    # ax[0, 0].set_title(r"Chord distribution")
+    # ax[0, 0].set_xlabel(r"$r/R [-]$")
+    # ax[0, 0].set_ylabel(r"\textbf{chord} $[m]$")
+    # ax[0, 0].grid(True)
+    
+    # ax[0, 1].plot(rad_points, sweep_dist, color="r", linewidth = 2)
+    # ax[0, 1].set_title(r"Sweep distribution")
+    # ax[0, 1].set_xlabel(r"$r/R [-]$")
+    # ax[0, 1].set_ylabel(r"\textbf{quarter chord position} $[m]$")
+    # ax[0, 1].invert_yaxis()
+    # ax[0, 1].grid(True)
+    
+    # ax[1, 0].plot(rad_points, twist_dist,color="r", linewidth = 2)
+    # ax[1, 0].set_title(r"Twist distribution")
+    # ax[1, 0].set_xlabel(r"$r/R [-]$")
+    # ax[1, 0].set_ylabel(r"\textbf{twist} $[^{\circ}]$")
+    # ax[1, 0].grid(True)
     
     
-    ax[1, 1].plot(rad_points, anhedral_dist, color="r", linewidth = 2)
-    ax[1, 1].set_title(r"Anhedral distribution")
-    ax[1, 1].set_xlabel(r"$y/R [-]$")
-    ax[1, 1].set_ylabel(r"\textbf{anhedral} $[m]$")
-    ax[1, 1].grid(True)
+    # ax[1, 1].plot(rad_points, anhedral_dist, color="r", linewidth = 2)
+    # ax[1, 1].set_title(r"Anhedral distribution")
+    # ax[1, 1].set_xlabel(r"$r/R [-]$")
+    # ax[1, 1].set_ylabel(r"\textbf{vertical positions} $[m]$")
+    # ax[1, 1].grid(True)
     # ax.set_title(r"Radial distributions")
 
     
-    fig.savefig(save_path, backend = 'pgf')
-    plt.show()
+    fig_chord.savefig(save_path+"chord.pdf", backend = 'pgf')
+    fig_sweep.savefig(save_path+"sweep.pdf", backend = 'pgf')
+    fig_twist.savefig(save_path+"twist.pdf", backend = 'pgf')
+    fig_anhedral.savefig(save_path+"anhedral.pdf", backend = 'pgf')
+    if show:
+        plt.show()
     
-def plot_airfoils_sec(params, save_path, width=12, height=7):
+def plot_airfoils_sec(params, save_path, width=8, height=6, show=True):
     
     plt.rcParams.update({
         "text.usetex": True,
@@ -141,15 +177,16 @@ def plot_airfoils_sec(params, save_path, width=12, height=7):
         ax.plot(chord_pos_normalized[1:], lower_surf[:,section], "b")
         ax.plot(chord_pos_normalized, upper_surf[:,section], "b")
         ax.set_xlabel(r"$x/c [-]$")
-        ax.set_ylabel(r"$y/c [-]$")
-        ax.set_title(r"\textbf{Airfoil section at }"+rf"$ \mathbf{ {radial_section_pos[section]}}$"+r" $\mathbf{y/R}$" )
+        ax.set_ylabel(r"$z/c [-]$")
+        ax.set_title(r"\textbf{Airfoil section at }"+r"$\mathbf{r/R}=$ "+rf"$ \mathbf{ {radial_section_pos[section]}}$" )
         ax.grid(True)
         ax.axis("equal")
         ax.set_ylim([-0.2, 0.3])
         fig.savefig(f"{save_path[:-4]}_{section}.pdf", backend = 'pgf')
-    plt.show()
+    if show:
+        plt.show()
     
-def plot_loads_time(file_path, save_path, *args, angle_step_opt = False, width=18, height=12):
+def plot_loads_time(file_path, save_path, *args, angle_step_opt = False, width=18, height=12, show=True):
     plt.rcParams.update({
         "text.usetex": True,
         "font.family": "serif",
@@ -183,6 +220,8 @@ def plot_loads_time(file_path, save_path, *args, angle_step_opt = False, width=1
     dict_fig["figs"] = fig
     dict_fig["axis"] = ax 
     fig.savefig(save_path, backend = 'pgf')
-    fig.show()
+    if show:
+        plt.show()
+    
     return dict_fig
     
