@@ -164,6 +164,25 @@ rho = 1.225
 rot_rate = 62
 
 numerator_thrust = (1/2*rho*np.pi*(radius+offset_radius)**4*rot_rate**2)
+numerator_power =  (1/2*rho*np.pi*(radius+offset_radius)**5*rot_rate**3)
+
 loads,times = afun.load_extract(file_name, start_index=216, end_index=10)
 coeff_thrust = np.mean(loads[:, 2])/numerator_thrust
-print(coeff_thrust)
+coeff_power = np.mean(-loads[:, 5]*(radius+offset_radius))/numerator_thrust
+
+amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
+amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
+amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
+amplitude_mx = np.max(loads[:,3])-np.min(loads[:,3])
+amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
+amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
+    
+vibration_index = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
+                               (amplitude_fz)**2)/np.mean(loads[:, 2])
+                    + 1/radius*np.sqrt((amplitude_mx)**2 +
+                            (amplitude_my)**2 + (amplitude_mz)**2)/np.mean(loads[:, 2]))
+
+
+print(f"Thrust coeff: {coeff_thrust}")
+print(f"Power coeff: {coeff_power}")
+print(f"Vibration index: {vibration_index}")
