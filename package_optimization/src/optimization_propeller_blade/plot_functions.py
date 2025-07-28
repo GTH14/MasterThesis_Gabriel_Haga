@@ -147,7 +147,75 @@ def plot_radial_distributions(params, save_path, width = 9, height=6, show=True)
     fig_anhedral.savefig(save_path+"anhedral.pdf", backend = 'pgf')
     if show:
         plt.show()
+def plot_radial_distributions_multi(params_list, save_path, labels=None, width=9, height=6, show=True):
+    import matplotlib.pyplot as plt
+    import numpy as np
     
+    plt.rcParams.update({
+        "text.usetex": True,
+        "font.family": "serif",
+        "font.size": 16
+    })
+    
+    num_rad_points = 100
+    rad_points = np.linspace(0, 1, num_rad_points)
+    if labels is None:
+        labels = [f"params {i+1}" for i in range(len(params_list))]
+        
+    fig_chord, ax_chord = plt.subplots(figsize=(width, height))
+    fig_sweep, ax_sweep = plt.subplots(figsize=(width, height))
+    fig_twist, ax_twist = plt.subplots(figsize=(width, height))
+    fig_anhedral, ax_anhedral = plt.subplots(figsize=(width, height))
+
+    for i, params in enumerate(params_list):
+        weights_chord = params["chords"]
+        weights_twist = params["twists"]
+        weights_anhedral = params["anhedral"]
+        weights_sweep = params["sweeps"]
+
+        chord_dist = mfun.create_curve_bspline(weights_chord, num_rad_points)
+        twist_dist = 180/np.pi*mfun.create_curve_bspline(weights_twist, num_rad_points)
+        anhedral_dist = mfun.create_curve_bspline(weights_anhedral, num_rad_points)
+        sweep_dist = mfun.create_curve_bspline(weights_sweep, num_rad_points)
+
+        ax_chord.plot(rad_points, chord_dist, linewidth=2, label=labels[i])
+        ax_sweep.plot(rad_points, sweep_dist, linewidth=2, label=labels[i])
+        ax_twist.plot(rad_points, twist_dist, linewidth=2, label=labels[i])
+        ax_anhedral.plot(rad_points, anhedral_dist, linewidth=2, label=labels[i])
+
+    ax_chord.set_title(r"Chord distribution")
+    ax_chord.set_xlabel(r"$r/R [-]$")
+    ax_chord.set_ylabel(r"\textbf{chord} $[m]$")
+    ax_chord.grid(True)
+    ax_chord.legend(fontsize=12)
+
+    ax_sweep.set_title(r"Sweep distribution")
+    ax_sweep.set_xlabel(r"$r/R [-]$")
+    ax_sweep.set_ylabel(r"\textbf{quarter chord position} $[m]$")
+    ax_sweep.invert_yaxis()
+    ax_sweep.grid(True)
+    ax_sweep.legend(fontsize=12)
+
+    ax_twist.set_title(r"Twist distribution")
+    ax_twist.set_xlabel(r"$r/R [-]$")
+    ax_twist.set_ylabel(r"\textbf{twist} $[^{\circ}]$")
+    ax_twist.grid(True)
+    ax_twist.legend(fontsize=12)
+
+    ax_anhedral.set_title(r"Anhedral distribution")
+    ax_anhedral.set_xlabel(r"$r/R [-]$")
+    ax_anhedral.set_ylabel(r"\textbf{vertical positions} $[m]$")
+    ax_anhedral.grid(True)
+    ax_anhedral.legend(fontsize=12)
+
+    fig_chord.savefig(save_path+"chord.pdf", backend='pgf')
+    fig_sweep.savefig(save_path+"sweep.pdf", backend='pgf')
+    fig_twist.savefig(save_path+"twist.pdf", backend='pgf')
+    fig_anhedral.savefig(save_path+"anhedral.pdf", backend='pgf')
+
+    if show:
+        plt.show()
+
 def plot_airfoils_sec(params, save_path, width=8, height=6, show=True):
     
     plt.rcParams.update({
@@ -185,7 +253,62 @@ def plot_airfoils_sec(params, save_path, width=8, height=6, show=True):
         fig.savefig(f"{save_path[:-4]}_{section}.pdf", backend = 'pgf')
     if show:
         plt.show()
-    
+def plot_airfoils_sec_multi_separate_figs(
+    params_list, save_path, labels=None, width=8, height=6, show=True
+):
+    import matplotlib.pyplot as plt
+    import numpy as np
+
+    plt.rcParams.update({
+        "text.usetex": True,
+        "font.family": "serif",
+        "font.size": 16
+    })
+
+    number_chords_generate = 100
+    n_params = len(params_list)
+    n_sections = len(params_list[0]["radial_section_pos"])
+    if labels is None:
+        labels = [f"params {i+1}" for i in range(n_params)]
+
+    # Use tab10 for up to 10 params, else generate more colors
+    if n_params <= 10:
+        colors = plt.cm.tab10.colors
+    else:
+        colors = plt.cm.rainbow(np.linspace(0, 1, n_params))
+
+    for section in range(n_sections):
+        fig, ax = plt.subplots(figsize=(width, height))
+        for i, params in enumerate(params_list):
+            thick_weights = params["thickness"]
+            camber_weights = params["camber"]
+            radial_section_pos = params["radial_section_pos"]
+
+            camber_line, thickness, chord_pos_normalized = mfun.cst_thick_camber(
+                thick_weights[section], camber_weights[section], number_chords_generate + 1
+            )
+            lower_surf = camber_line[1:] - thickness[1:]/2
+            upper_surf = camber_line + thickness/2
+
+            # Both upper and lower surfaces in same color, label only upper for legend
+            ax.plot(chord_pos_normalized[1:], lower_surf, color=colors[i], alpha=0.9)
+            ax.plot(chord_pos_normalized, upper_surf, color=colors[i], alpha=0.9, label=labels[i])
+
+        ax.set_xlabel(r"$x/c [-]$")
+        ax.set_ylabel(r"$z/c [-]$")
+        ax.set_title(rf"\textbf{{Airfoil section at }} $r/R = {radial_section_pos[section]:.2f}$")
+        ax.grid(True)
+        ax.axis("equal")
+        ax.set_ylim([-0.2, 0.3])
+        ax.legend()
+        fig.tight_layout()
+        # Save each section as its own file
+        fig.savefig(f"{save_path[:-4]}_section{section}.pdf", backend='pgf')
+        if show:
+            plt.show()
+        plt.close(fig)  # Close after each to avoid memory issues
+
+
 def plot_loads_time(file_path, save_path, *args, angle_step_opt = False, width=18, height=12, show=True):
     plt.rcParams.update({
         "text.usetex": True,

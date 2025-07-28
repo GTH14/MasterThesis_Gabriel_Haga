@@ -167,6 +167,11 @@ def main():
     
     ax3.scatter(current_content[:, 2], current_content[:, 0])
     ax3.scatter(pareto_front_line[:,1], pareto_front_line[:,0])
+    # Used if you want use a other optimal solution
+    index_vibration_chosen = 1.046 # Put the desire index vibration
+    index_chosen = np.argwhere(abs(current_content[:, 0]-index_vibration_chosen) == min(abs(current_content[:, 0]-index_vibration_chosen)))[0][0]
+    print("Chosen point info: " + raw_data[index_chosen+1])
+    
     points_spread = np.linspace(np.min(pareto_front_line[:,0]), np.max(pareto_front_line[:,0]), NUM_POINTS)
     print("Selected points: Datetime Vibration_index Power_coeff Thrust_coeff \n")
     for point_selected in points_spread:

@@ -10,30 +10,30 @@ plt.rcParams.update({
     "font.size": 14
 })
 
-width = 10
-height = 9 
+width = 8
+height = 7 
 angles = np.array([0, 10, 20 , 30, 40, 50, 60 ,70, 80, 90, 100, 110, 120,
                     130, 140, 150, 160, 170, 180, 190, 200, 210, 220,
                     230, 240, 250, 260, 270, 280, 290, 300, 310, 320,
                     330, 340, 350, 360])
-radial_positions =np.array([0.2    , 0.31875, 0.4375 , 0.55625, 0.675  , 0.79375, 0.9125 ,
+radial_positions =np.array([0, 0.1, 0.2    , 0.31875, 0.4375 , 0.55625, 0.675  , 0.79375, 0.9125 ,
     1.03125, 1.15   , 1.26875, 1.3875 , 1.50625, 1.625  , 1.74375,
     1.8625 , 1.98125, 2.1])
 
-lift_dist = np.zeros((len(angles), len(radial_positions)))
+lift_dist = np.nan*np.zeros((len(angles), len(radial_positions)))
 
 # base_file_name = "/home/HT/ge92sos/Results/03_Optimization/2025-05-09__14_44_49_analysis_results/pressure_dists/pressure_dist_"
-base_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/08_Optimal_multi_vibe_mod\Opt_point1\Post/pressure_dists/pressure_dist_"
-save_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/08_Optimal_multi_vibe_mod/Images/Point1.pdf"
+base_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/01_Point_post/pressure_dists/pressure_dist_"
+save_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/Images/02_Multi_00_Point_plot_sec_lift.pdf"
 
 
-for index_rad, radial_pos in enumerate(radial_positions):
+for index_rad, radial_pos in enumerate(radial_positions[2:]):
     for index_angle, angle in enumerate(angles):
         file_name = base_file_name + f"{radial_pos:0.3f}m_{angle:04d}deg.csv"
         
-        lift_dist[index_angle, index_rad] = af.calculate_sec_loads(file_name)
-        if abs(lift_dist[index_angle, index_rad]) > 100000:
-            lift_dist[index_angle, index_rad] = 0
+        lift_dist[index_angle, index_rad+2] = af.calculate_sec_loads(file_name)
+        if abs(lift_dist[index_angle, index_rad+2]) > 100000:
+            lift_dist[index_angle, index_rad+2] = 0
         
 radial_pos_mesh, angles_mesh = np.meshgrid(radial_positions, angles)
 
@@ -44,12 +44,19 @@ radial_pos_mesh, angles_mesh = np.meshgrid(radial_positions, angles)
 fig, ax = plt.subplots(subplot_kw=dict(projection='polar'), figsize=(width, height))
 # ax.scatter(radial_pos_mesh, angles_mesh, lift_dist)
 
-# tick_list = [-2500, 0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000]
-# tick_list = np.arange(-5000, 21000, 1250)
+tick_list1 = [-3000, 0, 3000, 6000, 9000, 12000, 15000, 18000, 21000]
+tick_list = np.arange(-3000, 22000, 1500)
 x = radial_pos_mesh*np.cos(np.radians(angles_mesh))
 y = radial_pos_mesh*np.sin(np.radians(angles_mesh))
-cax = ax.contourf(np.radians(angles_mesh), radial_pos_mesh, lift_dist, cmap = 'jet')
-cbar = fig.colorbar(cax, ax=ax)
+cax = ax.contourf(np.radians(angles_mesh), radial_pos_mesh, lift_dist, cmap = 'jet', levels=tick_list)
+# ax.set_ylim([0, 2])
+ax.set_yticks([0, 0.5, 1, 1.5, 2])
+ax.set_xlabel(r"Azimuth $[^{\circ}]$")
+# ax.yaxis.set_label_coords(x=0.9, y=10) 
+plt.text(0.75, 0.54,r"$r \ [m]$", transform=ax.transAxes, rotation=23,)
+# ax.set_ylabel(r"$r \ [m]$")
+# ax.set_ylabel(r"$r \ [m]$", rotation=22)
+cbar = fig.colorbar(cax, ax=ax, ticks=tick_list1)
 cbar.set_label(r"\textbf{Lift} $\mathbf{[N/m]}$")
 
 ax.set_title(r"\textbf{Lift distribution for the optimal solution}")
@@ -57,7 +64,7 @@ ax.set_title(r"\textbf{Lift distribution for the optimal solution}")
 # fig.show()
 
 fig.savefig(save_file_name, backend = 'pgf')
-plt.show()
+# plt.show()
 # radius = 2.3
 # rho = 1.225
 # rot_rate = 62
@@ -284,34 +291,34 @@ plt.show()
 
 # plt.show()
 
-radius = 2.3
-rho = 1.225
-rot_rate = 62
-numerator_thrust = (1/2*rho*np.pi*radius**4*rot_rate**2)
-numerator_power = (1/2*rho*np.pi*radius**5*rot_rate**3)
+# radius = 2.3
+# rho = 1.225
+# rot_rate = 62
+# numerator_thrust = (1/2*rho*np.pi*radius**4*rot_rate**2)
+# numerator_power = (1/2*rho*np.pi*radius**5*rot_rate**3)
 
-loads,times = af.load_extract("C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/04_Worst_results/Worst_results_zero_twist_post/post_dat_loads_base.dat")
+# loads,times = af.load_extract("C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/04_Worst_results/Worst_results_zero_twist_post/post_dat_loads_base.dat")
 
-# freq_opt = 1/(times[1]-times[0])
-# freqs_opt, fft_loads_opt = periodogram(np.transpose(loads), freq_opt)
+# # freq_opt = 1/(times[1]-times[0])
+# # freqs_opt, fft_loads_opt = periodogram(np.transpose(loads), freq_opt)
 
-mean_thrust = np.mean(loads[:, 2])
-power = -np.mean(loads[:, 5])*rot_rate
-coeff_power = power/(1/2*rho*np.pi*radius**5*rot_rate**3)
-coeff_thrust = mean_thrust/numerator_thrust
+# mean_thrust = np.mean(loads[:, 2])
+# power = -np.mean(loads[:, 5])*rot_rate
+# coeff_power = power/(1/2*rho*np.pi*radius**5*rot_rate**3)
+# coeff_thrust = mean_thrust/numerator_thrust
 
-amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
-amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
-amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
-amplitude_mx = np.max(loads[:,3])-np.min(loads[:,3])
-amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
-amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
+# amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
+# amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])
+# amplitude_fz = np.max(loads[:,2])-np.min(loads[:,2])
+# amplitude_mx = np.max(loads[:,3])-np.min(loads[:,3])
+# amplitude_my = np.max(loads[:,4])-np.min(loads[:,4])
+# amplitude_mz = np.max(loads[:,5])-np.min(loads[:,5])
 
-vibration_index_opt = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
-                        (amplitude_fz)**2)/mean_thrust
-            + 1/radius*np.sqrt((amplitude_mx)**2 +
-                    (amplitude_my)**2 + (amplitude_mz)**2)/mean_thrust)
+# vibration_index_opt = (np.sqrt((amplitude_fx)**2 + (amplitude_fy)**2 + 
+#                         (amplitude_fz)**2)/mean_thrust
+#             + 1/radius*np.sqrt((amplitude_mx)**2 +
+#                     (amplitude_my)**2 + (amplitude_mz)**2)/mean_thrust)
 
-print(f"thrust coeff optimal: {coeff_thrust}")
-print(f"power coeff optimal: {coeff_power}")
-print(f"vibration index optimal: {vibration_index_opt}/n")
+# print(f"thrust coeff optimal: {coeff_thrust}")
+# print(f"power coeff optimal: {coeff_power}")
+# print(f"vibration index optimal: {vibration_index_opt}/n")
