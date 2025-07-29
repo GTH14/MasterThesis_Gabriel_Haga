@@ -103,12 +103,12 @@ for dict_type in dict_types:
                 modified_dict[header][opt] = str(user_defined[opt])
     all_dict[dict_type] = modified_dict
 
-var_folder = "./vars_03"
+var_folder = "./vars_01"
 afun.load_vars(var_folder)
-mesh_params_03["twists"] = [0, 0, 0, 0]
+mesh_params_01["twists"] = [0, 0, 0, 0]
 results_folder = "/scratch/ge92sos/Results/03_Optimization/03_Comparison_multi"
 #results_folder = "/home/HT/ge92sos/Results/02_Aerodynamic_studies/03_Validation"
-name_std = "Individual2_untwisted"
+name_std = "Individual001_untwisted"
 solver_folder =  os.path.join(results_folder, name_std+"_solver")
 post_folder = os.path.join(results_folder, name_std+"_post")
 input_folder = os.path.join(results_folder, name_std+"_input")
@@ -122,9 +122,9 @@ if not(os.path.isdir(post_folder)):
     
 pitch_angle = -0.4
 
-x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params_03, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
-connectivty_matrix = mf.create_connectivity_matrix(mesh_params_03["number_points_chord"],
-                                            mesh_params_03["number_points_radial"])
+x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params_01, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
+connectivty_matrix = mf.create_connectivity_matrix(mesh_params_01["number_points_chord"],
+                                            mesh_params_01["number_points_radial"])
 
 dict_solver["Data name information"]["basename"] = solver_folder+"/sim_res"
 dict_post["Data name information"]["data_basename"] = solver_folder+"/sim_res"
