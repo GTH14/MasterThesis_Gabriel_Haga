@@ -84,7 +84,7 @@ def run_pressure_analysis(folder, std_namefile, initial_step, step_angle, angles
         print(f"Exported: {export_path}")
 
 if __name__ == "__main__":
-    folder = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/08_Optimal_multi_vibe_mod/Opt_point4/Post"
+    folder = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/02_Optimal_anhedral_lim/02_Optimal_solution_unswept_thrust_post"
     std_namefile = "post_results_viz_no_wake"
     
     initial_step = 216
@@ -99,7 +99,7 @@ if __name__ == "__main__":
     # angles = np.array([190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360])
     
     name_out = os.path.join(folder_out, name_out)
-    radial_pos1 = np.array([1.625])
+    radial_pos1 = np.array([2.3])
     for radial_pos in radial_pos1:
         run_pressure_analysis(folder, std_namefile, initial_step, angle_step, angles, inclination_angle, radial_pos, name_out)
         

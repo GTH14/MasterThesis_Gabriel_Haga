@@ -118,9 +118,9 @@ if not(os.path.isdir(solver_folder)):
 if not(os.path.isdir(post_folder)):
     os.mkdir(post_folder)
     
-pitch_angle = -0.4
+# pitch_angle = -0.4
 
-x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder, pitch_angle=pitch_angle)
+x ,mesh_grid, z = mf.mesh_files_thick_camber_coeffs(mesh_params, dict_geo["Mesh information"]["mesh_file"], input_folder)
 connectivty_matrix = mf.create_connectivity_matrix(mesh_params["number_points_chord"],
                                             mesh_params["number_points_radial"])
 

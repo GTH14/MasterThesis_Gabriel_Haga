@@ -189,7 +189,7 @@ numerator_power =  (1/2*rho*np.pi*(radius+offset_radius)**5*rot_rate**3)
 
 loads,times = afun.load_extract(file_name, start_index=216, end_index=10)
 coeff_thrust = np.mean(loads[:, 2])/numerator_thrust
-coeff_power = np.mean(-loads[:, 5]*(radius+offset_radius))/numerator_thrust
+coeff_power = np.mean(-loads[:, 5]*rot_rate)/numerator_power
 
 amplitude_fx = np.max(loads[:,0])-np.min(loads[:,0])
 amplitude_fy = np.max(loads[:,1])-np.min(loads[:,1])

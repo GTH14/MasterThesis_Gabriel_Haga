@@ -29,7 +29,7 @@ plt.legend()
 
 n_radial = [10, 12, 15, 17, 20, 22]
 runtime_radial = [30.246833086013794, 38.38381600379944, 52.44700074195862, 63.43745541572571, 80.35265016555786, 93.91787958145142]
-plt.figure(2)
+plt.figure(2)   
 plt.scatter(n_radial, runtime_radial, label=r'Data points')
 
 # Compute linear fit (trend line)

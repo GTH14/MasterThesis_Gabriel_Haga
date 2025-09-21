@@ -7,7 +7,7 @@ plt.rcParams.update(plt.rcParamsDefault)
 plt.rcParams.update({
     "text.usetex": True,
     "font.family": "serif",
-    "font.size": 14
+    "font.size": 16
 })
 
 width = 8
@@ -23,8 +23,8 @@ radial_positions =np.array([0, 0.1, 0.2    , 0.31875, 0.4375 , 0.55625, 0.675  ,
 lift_dist = np.nan*np.zeros((len(angles), len(radial_positions)))
 
 # base_file_name = "/home/HT/ge92sos/Results/03_Optimization/2025-05-09__14_44_49_analysis_results/pressure_dists/pressure_dist_"
-base_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/01_Point_post/pressure_dists/pressure_dist_"
-save_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/Images/02_Multi_00_Point_plot_sec_lift.pdf"
+base_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/Individual2_untwisted_post/pressure_dists/pressure_dist_"
+save_file_name = "C:/Users/hagag/TUM/MA/13_Analysis_Optimal_Results/07_Optimal_multi_objective/Images/02_Multi_02_untwisted_plot_sec_lift.pdf"
 
 
 for index_rad, radial_pos in enumerate(radial_positions[2:]):
@@ -44,27 +44,32 @@ radial_pos_mesh, angles_mesh = np.meshgrid(radial_positions, angles)
 fig, ax = plt.subplots(subplot_kw=dict(projection='polar'), figsize=(width, height))
 # ax.scatter(radial_pos_mesh, angles_mesh, lift_dist)
 
-tick_list1 = [-3000, 0, 3000, 6000, 9000, 12000, 15000, 18000, 21000]
-tick_list = np.arange(-3000, 22000, 1500)
+# tick_list1 = [-2500, 0, 2500, 5000, 7500, 10000, 12500, 15000, 17500, 20000]
+# tick_list = np.arange(-2500, 21000, 1250)
+
+tick_list = [-3000, 0, 3000, 6000, 9000, 12000, 15000, 18000, 21000]
+levels_list = np.arange(-3000, 22000, 1500)
 x = radial_pos_mesh*np.cos(np.radians(angles_mesh))
 y = radial_pos_mesh*np.sin(np.radians(angles_mesh))
-cax = ax.contourf(np.radians(angles_mesh), radial_pos_mesh, lift_dist, cmap = 'jet', levels=tick_list)
+cax = ax.contourf(np.radians(angles_mesh), radial_pos_mesh, lift_dist, cmap = 'jet', levels = levels_list)
 # ax.set_ylim([0, 2])
+ax.set_theta_offset(-np.pi/2)
+ax.set_rlabel_position(113)
 ax.set_yticks([0, 0.5, 1, 1.5, 2])
 ax.set_xlabel(r"Azimuth $[^{\circ}]$")
 # ax.yaxis.set_label_coords(x=0.9, y=10) 
-plt.text(0.75, 0.54,r"$r \ [m]$", transform=ax.transAxes, rotation=23,)
+plt.text(0.75, 0.54,r"$r \ [m]$", transform=ax.transAxes, rotation=23)
 # ax.set_ylabel(r"$r \ [m]$")
 # ax.set_ylabel(r"$r \ [m]$", rotation=22)
-cbar = fig.colorbar(cax, ax=ax, ticks=tick_list1)
+cbar = fig.colorbar(cax, ax=ax, ticks = tick_list)
 cbar.set_label(r"\textbf{Lift} $\mathbf{[N/m]}$")
 
 ax.set_title(r"\textbf{Lift distribution for the optimal solution}")
 
-# fig.show()
 
 fig.savefig(save_file_name, backend = 'pgf')
-# plt.show()
+
+# plt.show() 
 # radius = 2.3
 # rho = 1.225
 # rot_rate = 62
