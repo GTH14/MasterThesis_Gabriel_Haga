@@ -1,0 +1,9 @@
+FROM ubuntu:24.04
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends \
+        build-essential ca-certificates cmake gfortran git python3-venv \
+        libblas-dev liblapack-dev libopenblas-dev libcgns-dev libhdf5-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work
